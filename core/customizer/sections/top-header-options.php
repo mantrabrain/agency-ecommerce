@@ -211,7 +211,7 @@ $wp_customize->add_control('agency_ecommerce_theme_options[login_text]',
 );
 
 
-if (class_exists('WooCommerce')) {
+if ('' !== agency_ecommerce_store_platform()) {
 
 
 	// Setting show_wishlist.

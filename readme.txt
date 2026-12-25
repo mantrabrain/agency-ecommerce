@@ -3,14 +3,14 @@ Contributors: mantrabrain
 Requires at least:  4.5
 Tested up to:       7.1
 Requires PHP:       5.4
-Version:            2.1.4
-Stable tag:         2.1.4
+Version:            2.2.0
+Stable tag:         2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
-Agency Ecommerce is a powerful, dynamic and highly customized WordPress multipurpose WooCommerce compatible e-commerce theme. This theme is fully compatible with most popular WordPress ecommerce plugin WooCommerce and it is widget based theme and have many advanced widgets for online store. Sticky sidebars, header navigation, flexible header and footer, flexible sidebar options, WooCommerce cart and checkout template, advance slider widget, WooCommerce product and category widget are main feature of this theme. Besides that this theme is fully mobile responsive and fully translation ready with  a lot of customization options . You can make different type of online store using this theme, for example: fashion store, sport shop, baby store, jewelry store, kitchen online shop, food selling website, different type of toy store, digital product store, affiliate store and any kind of product selling site. You can check theme details and demo from here. ( Details:  https://mantrabrain.com/themes/agency-ecommerce/ ), ( Demo: https://demo.mantrabrain.com/agency-ecommerce/ )
+Agency Ecommerce is a powerful, dynamic and highly customized WordPress multipurpose WooCommerce compatible e-commerce theme. This theme is fully compatible with the Ambikly eCommerce plugin and with the most popular WordPress ecommerce plugin WooCommerce, and it is widget based theme and have many advanced widgets for online store. Sticky sidebars, header navigation, flexible header and footer, flexible sidebar options, WooCommerce cart and checkout template, advance slider widget, WooCommerce product and category widget are main feature of this theme. Besides that this theme is fully mobile responsive and fully translation ready with  a lot of customization options . You can make different type of online store using this theme, for example: fashion store, sport shop, baby store, jewelry store, kitchen online shop, food selling website, different type of toy store, digital product store, affiliate store and any kind of product selling site. You can check theme details and demo from here. ( Details:  https://mantrabrain.com/themes/agency-ecommerce/ ), ( Demo: https://demo.mantrabrain.com/agency-ecommerce/ )
 
 == Installation ==
 
@@ -69,21 +69,62 @@ Elegant Themes (https://github.com/pprince/etlinefont-bower), [GPLv3](https://ww
 == Images ==
 
 
-* Image used in screenshot, License CC0 Public Domain
-- https://pxhere.com/en/photo/1448349
-- https://pxhere.com/en/photo/1418560
-- https://pxhere.com/en/photo/1427193
-- https://pxhere.com/en/photo/1424075
-- https://pxhere.com/en/photo/1418997
-- https://pxhere.com/en/photo/1418247
-- https://pxhere.com/en/photo/1388108
-- WooCommerce product images
+* Images used in the screenshot. None of them comes with the theme.
+License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+
+- Floor lamp near a wall, photo by David van Dijk, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg
+
+- Round table in a bright room, photo by Nirzar Pangarkar, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Round_table_in_a_bright_room_(Unsplash).jpg
+
+- Flat lampshade, photo by chuttersnap, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Flat_lampshade_(Unsplash).jpg
+
+- Copper tea kettles, photo by Athena Lam, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Copper_tea_kettles_(Unsplash).jpg
+
+- Potted Succulents, photo by Noom Peerapong, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Potted_Succulents_(Unsplash).jpg
+
+- Large ceramic bottles, photo by Jessica Ruscello, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg
 
 
 * Other Image
 - Copyright (C) 2019, mantrabrain, GPLv2](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Changelog ==
+
+= 2.2.0 | 2026/12/25 =
+* Added - Ambikly eCommerce compatibility: header cart with drawer, product search, account link, breadcrumb, page banner, shop sidebar and matching colors
+* Added - AE - Ambikly Products and AE - Ambikly Categories widgets; the featured slider can show Ambikly products
+* Added - WooCommerce product and category widgets already placed on a site show Ambikly products after a move from WooCommerce to Ambikly
+* Added - Ambikly Store section in the Customizer
+* Added - Ambikly in the recommended plugins and on the theme options page
+* Added - Modern design, under Theme Options > Design Style. New sites start with it; sites that already use the theme keep the Classic design until they choose Modern
+* Added - Plugins can add a design with the agency_ecommerce_designs filter
+* Fixed - A shared Customizer preview stopped with an error for visitors who were not signed in
+* Added - Shop list view for Ambikly with category, description and stock, and a clearer grid view
+* Added - Landing Page template and nine block patterns for home, about, contact and help pages
+* Added - Opening photo pattern, and icons for the store benefits pattern
+* Improved - Product page of Ambikly on wide screens: photos on the left, buying options and the description next to them
+* Improved - In the Modern design keyboard focus is a clear ring in the text color, and a click with the mouse draws none
+* Fixed - A post without an author showed an icon with no name
+* Fixed - Security: the copy settings request on admin screens did not check who sent it
+* Fixed - PHP 8 error in the category tab of the WooCommerce products widget
+* Fixed - PHP 8.5 deprecation notices and the early translation notice since WordPress 6.7
+* Fixed - Icons that disappeared with the Font Awesome update
+* Fixed - Grid and list view buttons on the shop page did nothing
+* Fixed - A custom primary color did not reach WooCommerce notices
+* Fixed - The RTL stylesheet was never loaded, and sliders were blank on RTL sites
+* Fixed - The activate button for the demo importer on the theme options page
+* Fixed - The banner of the blog page showed the name of its first post
+* Fixed - PHP 8 error when a widget with a multiple choice was saved with nothing chosen
+* Improved - Header on phones and tablets, product details under the add to cart button, prices with a struck amount
+* Improved - Empty sidebars no longer leave a blank column; product widgets and sliders without products, and social icons without a link, are no longer shown to visitors
+* Improved - One main heading per page, labels for icon links, keyboard focus and reduced motion
+* Improved - The primary color is a CSS variable, --ae-primary; minified scripts are loaded unless SCRIPT_DEBUG is on
 
 = 2.1.4 | 2026/08/23 =
 * Update - Tested and verified against WordPress 7.1. Every WordPress function the theme calls was cross-checked against the 7.1 codebase; none are deprecated or removed.

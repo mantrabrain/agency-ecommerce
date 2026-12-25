@@ -8,8 +8,26 @@ class Agency_Ecommerce_Widgets
         $this->includes();
         add_action('widgets_init', array($this, 'register_sidebar'));
         add_action('widgets_init', array($this, 'init_widgets'));
+        add_filter('widget_types_to_hide_from_legacy_widget_block', array($this, 'hide_legacy_widgets'));
 
+    }
 
+    /**
+     * Keeps the stand-ins for the WooCommerce widgets out of the block
+     * inserter: placed ones work, new ones should be the Ambikly widgets.
+     *
+     * @param array $widget_types Widget ids to hide.
+     * @return array
+     * @since 2.2.0
+     */
+    public function hide_legacy_widgets($widget_types)
+    {
+        if (!agency_ecommerce_is_woocommerce_active() && agency_ecommerce_is_ambikly_active()) {
+            $widget_types[] = 'agency-ecommerce-advanced-products';
+            $widget_types[] = 'agency-ecommerce-woo-categories';
+        }
+
+        return $widget_types;
     }
 
     public function register_sidebar()
@@ -24,7 +42,7 @@ class Agency_Ecommerce_Widgets
             'after_title' => '</h3>',
         ));
 
-        if (class_exists('WooCommerce')) {
+        if (agency_ecommerce_is_woocommerce_active() || agency_ecommerce_is_ambikly_active()) {
 
             register_sidebar(array(
                 'name' => esc_html__('Shop Sidebar', 'agency-ecommerce'),
@@ -151,6 +169,21 @@ class Agency_Ecommerce_Widgets
 
             register_widget('Agency_Ecommerce_Woo_Products_Widget');
 
+        } elseif (agency_ecommerce_is_ambikly_active()) {
+
+            // The WooCommerce widgets already placed on a site that has moved
+            // to Ambikly keep their id and settings, and show Ambikly's products.
+            register_widget('Agency_Ecommerce_Ambikly_Legacy_Categories_Widget');
+
+            register_widget('Agency_Ecommerce_Ambikly_Legacy_Products_Widget');
+
+        }
+
+        if (agency_ecommerce_is_ambikly_active()) {
+
+            register_widget('Agency_Ecommerce_Ambikly_Products_Widget');
+
+            register_widget('Agency_Ecommerce_Ambikly_Categories_Widget');
 
         }
 
@@ -176,6 +209,13 @@ class Agency_Ecommerce_Widgets
             require get_template_directory() . '/core/widgets/agency-ecommerce-woo-categories-widget.php';
         }
 
+
+        if (agency_ecommerce_is_ambikly_active()) {
+
+            require get_template_directory() . '/core/widgets/agency-ecommerce-ambikly-products-widget.php';
+
+            require get_template_directory() . '/core/widgets/agency-ecommerce-ambikly-categories-widget.php';
+        }
 
         //Features Widget
         require get_template_directory() . '/core/widgets/agency-ecommerce-features-widget.php';

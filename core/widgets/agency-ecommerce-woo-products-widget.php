@@ -95,7 +95,57 @@ if (!class_exists('Agency_Ecommerce_Woo_Products_Widget')) :
 
             $background_color = sanitize_hex_color($valid_widget_instance['background_color']);
 
-            $show_category_tab = (boolean)($valid_widget_instance['show_category_tab']);
+            $show_category_tab = (bool) ($valid_widget_instance['show_category_tab']);
+
+            $meta_query = WC()->query->get_meta_query();
+
+            $tax_query = WC()->query->get_tax_query();
+
+            if ('featured' == $valid_widget_instance['product_type']) {
+
+                $tax_query[] = array(
+                    'taxonomy' => 'product_visibility',
+                    'field' => 'name',
+                    'terms' => 'featured',
+                    'operator' => 'IN',
+                );
+
+            } else {
+
+                if (!(count($valid_widget_instance['product_category']) == 1 && $valid_widget_instance['product_category'][0] == 0)) {
+                    $tax_query[] = array(
+                        'taxonomy' => 'product_cat',
+                        'field' => 'id',
+                        'terms' => $valid_widget_instance['product_category'],
+                        'operator' => 'IN',
+                    );
+                }
+
+            }
+
+            $query_args = array(
+                'post_type' => 'product',
+                'post_status' => 'publish',
+                'ignore_sticky_posts' => 1,
+                'posts_per_page' => absint($valid_widget_instance['number_of_products']),
+                'meta_query' => $meta_query,
+                'no_found_rows' => true,
+            );
+
+            if (!((count($valid_widget_instance['product_category']) == 1 && $valid_widget_instance['product_category'][0] == 0)) || 'featured' == $valid_widget_instance['product_type']) {
+
+                $query_args['tax_query'] = $tax_query;
+
+            }
+
+            global $woocommerce_loop;
+
+            $woo_products = new WP_Query($query_args);
+
+            // No heading over an empty list for visitors.
+            if (!$woo_products->have_posts() && !current_user_can('edit_theme_options')) {
+                return;
+            }
 
             $args['before_widget'] = str_replace('class="', 'style="background:' . $background_color . ' " class="', $args['before_widget']);
 
@@ -153,55 +203,6 @@ if (!class_exists('Agency_Ecommerce_Woo_Products_Widget')) :
                 );
 
                 $carousel_args_encoded = wp_json_encode($carousel_args);
-
-                $meta_query = WC()->query->get_meta_query();
-
-                $tax_query = WC()->query->get_tax_query();
-
-
-                if ('featured' == $valid_widget_instance['product_type']) {
-
-                    $tax_query[] = array(
-                        'taxonomy' => 'product_visibility',
-                        'field' => 'name',
-                        'terms' => 'featured',
-                        'operator' => 'IN',
-                    );
-
-                } else {
-
-                    if (!(count($valid_widget_instance['product_category']) == 1 && $valid_widget_instance['product_category'][0] == 0)) {
-                        $tax_query[] = array(
-                            'taxonomy' => 'product_cat',
-                            'field' => 'id',
-                            'terms' => $valid_widget_instance['product_category'],
-                            'operator' => 'IN',
-                        );
-                    }
-
-                }
-
-                $query_args = array(
-                    'post_type' => 'product',
-                    'post_status' => 'publish',
-                    'ignore_sticky_posts' => 1,
-                    'posts_per_page' => absint($valid_widget_instance['number_of_products']),
-                    'meta_query' => $meta_query,
-                    'no_found_rows' => true,
-                );
-
-                if (!((count($valid_widget_instance['product_category']) == 1 && $valid_widget_instance['product_category'][0] == 0)) || 'featured' == $valid_widget_instance['product_type']) {
-
-                    $query_args['tax_query'] = $tax_query;
-
-                }
-
-
-                global $woocommerce_loop;
-
-
-                $woo_products = new WP_Query($query_args);
-
 
                 if ($woo_products->have_posts()) :?>
 
@@ -280,7 +281,7 @@ if (!class_exists('Agency_Ecommerce_Woo_Products_Widget')) :
 
                     $term = get_term_by('id', $cat_id, 'product_cat');
 
-                    if (count($term) > 0 && is_array($term)) {
+                    if ($term && !is_wp_error($term)) {
 
                         array_push($categories, $term);
                     }

@@ -98,7 +98,7 @@ class Agency_Ecommerce_Miscellaneous_Hooks
 		}
 		?>
 		<div class="payment-image">
-			<img src="<?php echo esc_attr($footer_payment_image); ?>"/>
+			<img src="<?php echo esc_url($footer_payment_image); ?>" alt="<?php esc_attr_e('Accepted payment methods', 'agency-ecommerce'); ?>"/>
 		</div>
 		<?php
 	}

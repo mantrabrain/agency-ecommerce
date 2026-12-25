@@ -23,7 +23,15 @@ if (!function_exists('agency_ecommerce_sanitize_select')) :
         $input = sanitize_text_field($input);
 
         // Get list of choices from the control associated with the setting.
-        $choices = $setting->manager->get_control($setting->id)->choices;
+        $control = $setting->manager->get_control($setting->id);
+
+        // A shared Customizer preview has no controls for a visitor. The value
+        // was checked against them when the preview was saved.
+        if (!$control) {
+            return $input;
+        }
+
+        $choices = (array) $control->choices;
 
         // If the input is a valid key, return it; otherwise, return the default.
         return (array_key_exists($input, $choices) ? $input : $setting->default);

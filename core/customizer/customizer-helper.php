@@ -209,7 +209,7 @@ if (!function_exists('agency_ecommerce_is_show_product_excerpt_on_shop')) :
     function agency_ecommerce_is_show_product_excerpt_on_shop($control)
     {
 
-        return (boolean)$control->manager->get_setting('agency_ecommerce_theme_options[show_product_excerpt]')->value();
+        return (bool) $control->manager->get_setting('agency_ecommerce_theme_options[show_product_excerpt]')->value();
 
     }
 
@@ -230,7 +230,7 @@ if (!function_exists('agency_ecommerce_is_sticky_add_to_cart_enable')) :
     function agency_ecommerce_is_sticky_add_to_cart_enable($control)
     {
 
-        return (boolean)$control->manager->get_setting('agency_ecommerce_theme_options[sticky_add_to_cart]')->value();
+        return (bool) $control->manager->get_setting('agency_ecommerce_theme_options[sticky_add_to_cart]')->value();
 
     }
 

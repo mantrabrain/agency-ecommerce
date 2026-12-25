@@ -117,7 +117,7 @@ if (!class_exists('Agency_Ecommerce_CTA_Widget')) :
 
             $valid_widget_instance = Agency_Ecommerce_Widget_Validation::instance()->validate($instance, $this->widget_fields());
             $title = apply_filters('widget_title', empty($valid_widget_instance['title']) ? '' : $valid_widget_instance['title'], $valid_widget_instance, $this->id_base);
-            $parallax_background = (boolean)($valid_widget_instance['parallax_background']);
+            $parallax_background = (bool) ($valid_widget_instance['parallax_background']);
             $parallax_background_class = $parallax_background ? 'mb-parallax' : '';
 
 

@@ -15,23 +15,35 @@ if (!is_page_template('templates/home-template.php')) {
     <?php
     $site_identity = agency_ecommerce_get_option('site_identity');
 
-    $show_bottom_header = (boolean)agency_ecommerce_get_option('show_bottom_header');
+    $show_bottom_header = (bool) agency_ecommerce_get_option('show_bottom_header');
 
     $class = 'feature-slider-widget-area';
 
-    $special_menu_show_only_on_hover = (boolean)agency_ecommerce_get_option('special_menu_show_only_on_hover');
+    $special_menu_show_only_on_hover = (bool) agency_ecommerce_get_option('special_menu_show_only_on_hover');
 
     $special_menu_alignment = agency_ecommerce_get_option('special_menu_alignment');
 
     $special_menu_alignment_class = $special_menu_alignment . '-alignment';
 
     $class .= 'special-menu' == $site_identity && $show_bottom_header && !$special_menu_show_only_on_hover ? ' has-special-menu ' . $special_menu_alignment_class : '';
+
+    ob_start();
+
+    if (is_active_sidebar('woo-featured-slider')) {
+        dynamic_sidebar('woo-featured-slider');
+    }
+
+    $slider = trim(ob_get_clean());
+
+    // The special menu stands open beside the slider. Without a slider it
+    // would cover what comes next, so the stylesheet closes it.
+    $class .= '' === $slider && !current_user_can('edit_theme_options') ? ' ae-no-slider' : '';
     ?>
     <div class="<?php echo esc_attr($class); ?>">
         <div class="container">
-            <?php if (is_active_sidebar('woo-featured-slider')) {
-                dynamic_sidebar('woo-featured-slider');
-            } else {
+            <?php if ('' !== $slider) {
+                echo $slider; // phpcs:ignore WordPress.Security.EscapeOutput -- Widget output.
+            } elseif (current_user_can('edit_theme_options')) {
                 agency_ecommerce_widget_not_found_message(esc_html__('No widgets found. Please add feature slider widget to Featured Slider Widget Area.', 'agency-ecommerce'));
 
             } ?>

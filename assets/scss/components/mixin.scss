@@ -1,4 +1,10 @@
-$primary_color: #0188cc;
+// The Customizer's primary colour arrives as --ae-primary (core/dynamic.php).
+// The static value is the default, and what colour functions work from.
+$primary_default: #0188cc;
+$primary_color: var(--ae-primary, #{$primary_default});
+$primary_color_light: var(--ae-primary-light, #{lighten($primary_default, 10)});
+$primary_color_dark: var(--ae-primary-dark, #{darken($primary_default, 10)});
+$primary_color_darker: var(--ae-primary-darker, #{darken($primary_default, 20)});
 $secondary_color: #444;
 $alternative_color: #2e2e2e;
 $white_color: #ffffff;

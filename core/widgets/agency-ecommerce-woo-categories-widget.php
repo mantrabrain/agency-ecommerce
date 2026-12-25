@@ -100,6 +100,22 @@ if (!class_exists('Agency_Ecommerce_Woo_Categories_Widget')) :
 
             }
 
+            $terms = array();
+
+            foreach ($product_category as $term_id) {
+
+                $term_details = get_term_by('id', $term_id, 'product_cat');
+
+                if ($term_details) {
+                    $terms[$term_id] = $term_details;
+                }
+            }
+
+            // No heading over an empty list for visitors.
+            if (empty($terms) && !current_user_can('edit_theme_options')) {
+                return;
+            }
+
             $disable_carousel = $valid_widget_instance['disable_carousel'];
 
             $background_color = $valid_widget_instance['background_color'];
@@ -171,65 +187,60 @@ if (!class_exists('Agency_Ecommerce_Woo_Categories_Widget')) :
                             <?php echo (1 != $disable_carousel) ? 'data-slick-attr=\'' . $carousel_args_encoded . '\'' : '' ?>>
                             <?php
 
-                            foreach ($product_category as $term_id) {
+                            foreach ($terms as $term_id => $term_details) {
 
                                 $taxonomy = 'product_cat';
 
-                                $term_details = get_term_by('id', $term_id, $taxonomy);
+                                $term_title = $term_details->name;
 
-                                if (!empty($term_details)) {
+                                $term_link = get_term_link($term_id, $taxonomy);
 
-                                    $term_title = $term_details->name;
+                                $thumbnail_id = get_term_meta($term_id, 'thumbnail_id', true);
 
-                                    $term_link = get_term_link($term_id, $taxonomy);
+                                $image_url = wp_get_attachment_image_src($thumbnail_id, 'shop_catalog');
 
-                                    $thumbnail_id = get_term_meta($term_id, 'thumbnail_id', true);
+                                if (!empty($image_url)) {
 
-                                    $image_url = wp_get_attachment_image_src($thumbnail_id, 'shop_catalog');
+                                    $cat_image = $image_url[0];
 
-                                    if (!empty($image_url)) {
+                                } else {
 
-                                        $cat_image = $image_url[0];
+                                    $cat_image = wc_placeholder_img_src();
 
-                                    } else {
-
-                                        $cat_image = wc_placeholder_img_src();
-
-                                    }
-
-                                    $lazy_image = get_template_directory_uri() . '/assets/images/placeholder/agency-ecommerce-300-300.png';
-
-                                    if ($disable_carousel) {
-                                        $lazy_image = $cat_image;
-                                    }
-                                    ?>
-
-                                    <li class="product-cat product">
-                                        <div class="ae-woo-block-wrap">
-                                            <div class="product-thumb-wrap">
-                                                <img src="<?php echo esc_url($lazy_image) ?>"
-                                                    <?php echo (1 != $disable_carousel) ? 'data-lazy="' . esc_url($cat_image) . '"' : ''; ?>
-                                                     alt="<?php echo esc_attr($term_title); ?>">
-
-
-                                            </div>
-                                            <div class="product-info-wrap">
-                                                <a href="<?php echo esc_url($term_link); ?>"><h4
-                                                            class="featured-cat-title"><?php echo esc_html($term_title); ?><?php if (1 == $valid_widget_instance['show_counts']) { ?>
-                                                            <span class="count"><?php echo ' (' . absint($term_details->count) . ')'; ?></span><?php } ?>
-                                                    </h4></a>
-                                                <?php if (!empty($valid_widget_instance['view_details'])) { ?>
-                                                    <div class="view-details-wrap">
-                                                        <a href="<?php echo esc_url($term_link); ?>"
-                                                           class="button btn-view-details"><?php echo esc_html($valid_widget_instance['view_details']) ?></a>
-                                                    </div>
-                                                <?php } ?>
-                                            </div>
-                                        </div>
-                                    </li>
-
-                                    <?php
                                 }
+
+                                $lazy_image = get_template_directory_uri() . '/assets/images/placeholder/agency-ecommerce-300-300.png';
+
+                                if ($disable_carousel) {
+                                    $lazy_image = $cat_image;
+                                }
+                                ?>
+
+                                <li class="product-cat product">
+                                    <div class="ae-woo-block-wrap">
+                                        <div class="product-thumb-wrap">
+                                            <img src="<?php echo esc_url($lazy_image) ?>"
+                                                <?php echo (1 != $disable_carousel) ? 'data-lazy="' . esc_url($cat_image) . '"' : ''; ?>
+                                                 alt="<?php echo esc_attr($term_title); ?>">
+
+
+                                        </div>
+                                        <div class="product-info-wrap">
+                                            <a href="<?php echo esc_url($term_link); ?>"><h4
+                                                        class="featured-cat-title"><?php echo esc_html($term_title); ?><?php if (1 == $valid_widget_instance['show_counts']) { ?>
+                                                        <span class="count"><?php echo ' (' . absint($term_details->count) . ')'; ?></span><?php } ?>
+                                                </h4></a>
+                                            <?php if (!empty($valid_widget_instance['view_details'])) { ?>
+                                                <div class="view-details-wrap">
+                                                    <a href="<?php echo esc_url($term_link); ?>"
+                                                       class="button btn-view-details"><?php echo esc_html($valid_widget_instance['view_details']) ?></a>
+                                                </div>
+                                            <?php } ?>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <?php
 
                             } ?>
 

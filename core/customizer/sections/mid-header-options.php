@@ -51,7 +51,7 @@ $wp_customize->add_control('agency_ecommerce_theme_options[mid_header_site_ident
 );
 
 
-if (class_exists('WooCommerce')) {
+if ('' !== agency_ecommerce_store_platform()) {
 
 	// Setting show_mid_header_cart.
 	$wp_customize->add_setting('agency_ecommerce_theme_options[show_mid_header_cart]',

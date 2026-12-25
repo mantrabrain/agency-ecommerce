@@ -19,6 +19,11 @@ function agency_ecommerce_register_required_plugins()
 	$plugins = array(
 
 		array(
+			'name' => esc_html__('Ambikly eCommerce', 'agency-ecommerce'),
+			'slug' => 'ambikly',
+			'required' => false,
+		),
+		array(
 			'name' => esc_html__('WooCommerce', 'agency-ecommerce'),
 			'slug' => 'woocommerce',
 			'required' => false,
@@ -30,6 +35,14 @@ function agency_ecommerce_register_required_plugins()
 		),
 
 	);
+
+	// A store needs one store plugin. Once a site runs on Ambikly alone,
+	// WooCommerce is no longer suggested to it.
+	if (agency_ecommerce_is_ambikly_active() && !agency_ecommerce_is_woocommerce_active()) {
+		unset($plugins[1]);
+	}
+
+	$plugins = apply_filters('agency_ecommerce_tgmpa_plugins', array_values($plugins));
 
 	$config = array(
 		'id' => 'agency-ecommerce',

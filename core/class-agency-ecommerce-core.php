@@ -84,6 +84,10 @@ if (!class_exists('Agency_Ecommerce_Core')) :
 			// Load helper functions.
 			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/helper/helper-main.php';
 
+			// Store plugins: which one runs, and its pages.
+			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/commerce/commerce-functions.php';
+			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/commerce/class-agency-ecommerce-ambikly.php';
+
 			// Custom template tags for this theme.
 			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/template-tags.php';
 
@@ -95,6 +99,9 @@ if (!class_exists('Agency_Ecommerce_Core')) :
 
 			// Load hooks.
 			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/class-agency-ecommerce-hooks.php';
+
+			// Classic or Modern.
+			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/design.php';
 
 			// Load dynamic css.
 			require_once AGENCY_ECOMMERCE_THEME_DIR . '/core/dynamic.php';

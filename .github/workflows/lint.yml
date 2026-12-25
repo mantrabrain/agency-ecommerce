@@ -16,7 +16,7 @@ jobs:
         # parse on old PHP as well as on a current release. php -l also surfaces
         # compile-time deprecations, which is how the form_single() signature
         # problem was caught.
-        php: ['5.6', '7.4', '8.4']
+        php: ['5.6', '7.4', '8.4', '8.5']
     steps:
       - name: Checkout code
         uses: actions/checkout@v4

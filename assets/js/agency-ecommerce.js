@@ -9,6 +9,8 @@
 			var $this = this;
 			$(document).ready(function ($) {
 				$this.initAccessibility();
+				// Slick has to be told; it shows an empty slider otherwise.
+				var isRtl = $('html').attr('dir') === 'rtl';
 				$.each($('.main-slider'), function () {
 					var isDisabled = $(this).attr('data-disable');
 					if (isDisabled != 1) {
@@ -16,7 +18,7 @@
 							prevArrow: '<i class="prev fa fa-angle-left"></i>',
 							nextArrow: '<i class="next fa fa-angle-right"></i>',
 							autoplay: true,
-
+							rtl: isRtl
 						});
 					}
 				});
@@ -60,21 +62,14 @@
 							attr_json.slidesToShow = 1;
 							delete attr_json.responsive;
 						}
+						attr_json.rtl = isRtl;
 						$this_element.slick(attr_json);
 					}
 				});
 
-				/*$('.ae-list-items').slick({
-					lazyLoad: 'ondemand'
-				});*/
-
-				/*$('.ae-advance-posts-section.ae-slick-init .ae-inner').slick({
-					slidesToShow: 3,
-				}).on('setPosition', function (event, slick) {
-					slick.$slides.css('height', slick.$slideTrack.height() + 'px');
-				});*/
 				$('#main-nav').meanmenu({
 					meanScreenWidth: "1050",
+					meanRevealPosition: isRtl ? 'left' : 'right',
 					meanMenuOpen: '<span></span><span></span><span></span>'
 				});
 				$this.initScrollToTop();
@@ -89,10 +84,6 @@
 
 				$this.searchHolderHeight();
 				$this.specialMenuChildToggle();
-
-				/* $('.ae-product-cat-tab li').on('click', function () {
-					 $this.activeProductCategoryTab($(this));
-				 })*/
 			});
 
 			$(window).resize(function ($) {
@@ -111,27 +102,40 @@
 		},
 		listGridView: function () {
 
-			var wrapper = $('.ae-list-grid-switcher');
-			var class_name = '';
-			wrapper.find('a').on('click', function () {
-				var type = $(this).attr('data-type');
+			var storageKey = 'ae-shop-view';
 
-				switch (type) {
-					case "list":
-						class_name = "ae-list-view";
-						break;
-					case "grid":
-						class_name = "ae-grid-view";
-						break;
-					default:
-						class_name = "ae-grid-view";
-						break;
-				}
-				if (class_name != '') {
+			var setView = function (switcher, type) {
+				var isList = type === 'list';
+				var wrapper = switcher.closest('.site-main, #primary, #content').first();
 
-					$(this).closest('#shop-wrap').attr('class', '').addClass(class_name);
-					$(this).closest('.ae-list-grid-switcher').find('a').removeClass('selected');
-					$(this).addClass('selected');
+				wrapper.toggleClass('ae-list-view', isList).toggleClass('ae-grid-view', !isList);
+
+				switcher.find('a').each(function () {
+					var isSelected = ($(this).attr('data-type') === 'list') === isList;
+					$(this).toggleClass('selected', isSelected).attr('aria-pressed', isSelected ? 'true' : 'false');
+				});
+			};
+
+			$('.ae-list-grid-switcher').each(function () {
+				var switcher = $(this);
+
+				switcher.find('a').on('click', function (e) {
+					e.preventDefault();
+					var type = $(this).attr('data-type');
+					setView(switcher, type);
+
+					// Remembered for the next shop page. Storage can be blocked.
+					try {
+						window.localStorage.setItem(storageKey, type);
+					} catch (err) {
+					}
+				});
+
+				try {
+					if (window.localStorage.getItem(storageKey) === 'list') {
+						setView(switcher, 'list');
+					}
+				} catch (err) {
 				}
 			});
 		},
@@ -148,7 +152,8 @@
 			});
 
 			$scroll_obj.click(function () {
-				$('html, body').animate({scrollTop: 0}, 600);
+				var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				$('html, body').animate({scrollTop: 0}, reduceMotion ? 0 : 600);
 				return false;
 			});
 		},
@@ -162,6 +167,8 @@
 
 					search_holder.removeClass('open');
 
+					$(this).attr('aria-expanded', 'false');
+
 					search_holder.find(".search-btn i").removeClass('fa-close');
 
 
@@ -169,7 +176,11 @@
 
 					search_holder.addClass('open');
 
+					$(this).attr('aria-expanded', 'true');
+
 					search_holder.find(".search-btn i").addClass('fa-close');
+
+					search_holder.find('.search-field').trigger('focus');
 
 				}
 
@@ -222,12 +233,11 @@
 		},
 		initCategoryMenu: function () {
 			var specialMenu = $('.special-menu-container');
-			specialMenu.find('a.special-menu').on('click', function () {
-				if ($(this).parent('li').hasClass('active')) {
-					$(this).parent('li').removeClass('active');
-				} else {
-					$(this).parent('li').addClass('active');
-				}
+			specialMenu.find('a.special-menu').on('click', function (e) {
+				e.preventDefault();
+				var item = $(this).parent('li');
+				item.toggleClass('active');
+				$(this).attr('aria-expanded', item.hasClass('active') ? 'true' : 'false');
 			});
 			specialMenu.find('ul.special-menu-wrapper.dropdown-enable ul.special-sub-menu').find('li.menu-item-has-children>a').append('<button type="button" class="ae-special-menu-toggle-child"><span class="fa fa-angle-right"></span></button>');
 		},

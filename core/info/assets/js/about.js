@@ -32,8 +32,15 @@ jQuery(document).ready(function ($) {
     });
 
     $('#plugin-filter .box-plugins').on('click', '.activate-now', function (e) {
-        e.preventDefault();
         var button = $(this);
+
+        // This installs the demo importer. Other cards activate their own
+        // plugin, through WordPress or by following the link.
+        if (button.attr('data-slug') !== 'mantrabrain-starter-sites') {
+            return;
+        }
+
+        e.preventDefault();
         button.addClass('button installing updating-message');
         var params = {
             data: {
@@ -51,7 +58,7 @@ jQuery(document).ready(function ($) {
                 var button = extra_params.button;
                 var sites_url = button.closest('.rcp').attr('data-sites-url');
                 var view_sites = button.closest('.rcp').attr('data-view-site-text');
-                $('.rcp .plugin-detail').hide();
+                button.closest('.rcp').find('.plugin-detail').hide();
                 button.attr('href', sites_url);
                 button.attr('class', 'view-site-library');
                 button.text(view_sites);

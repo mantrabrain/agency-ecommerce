@@ -30,12 +30,13 @@ if (!function_exists('agency_ecommerce_posted_on')) :
             '<a href="' . esc_url(get_permalink()) . '" rel="bookmark">' . $time_string . '</a>'
         );
 
-        $byline = sprintf(
+        // A post whose author was deleted has no name to show.
+        $byline = '' === (string) get_the_author() ? '' : sprintf(
             '%s',
             '<span class="author vcard"><a class="url fn n" href="' . esc_url(get_author_posts_url(get_the_author_meta('ID'))) . '">' . esc_html(get_the_author()) . '</a></span>'
         );
 
-        echo '<span class="posted-on">' . $posted_on . '</span><span class="byline"> ' . $byline . '</span>'; // WPCS: XSS OK.
+        echo '<span class="posted-on">' . $posted_on . '</span>' . ('' !== $byline ? '<span class="byline"> ' . $byline . '</span>' : ''); // WPCS: XSS OK.
 
         // Hide category and tag text for pages.
         if ('post' === get_post_type()) {
@@ -121,7 +122,7 @@ if (!function_exists('agency_ecommerce_post_thumbnail')) :
             return;
         }
 
-        if (agency_ecommerce_is_advance_breadcrumb() && (boolean)agency_ecommerce_get_option('override_background_by_featured_image') && is_single()) {
+        if (agency_ecommerce_is_advance_breadcrumb() && (bool) agency_ecommerce_get_option('override_background_by_featured_image') && is_single()) {
             return;
         }
         if (is_singular()) :
@@ -133,7 +134,7 @@ if (!function_exists('agency_ecommerce_post_thumbnail')) :
 
         <?php else : ?>
             <div class="featured-thumb post-thumbnail">
-                <a class="post-thumbnail-img" href="<?php the_permalink(); ?>" aria-hidden="true">
+                <a class="post-thumbnail-img" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
                     <?php
                     the_post_thumbnail('post-thumbnail', array(
                         'alt' => the_title_attribute(array(
@@ -158,6 +159,12 @@ if (!function_exists('agency_ecommerce_get_page_title_for_breadcrumb')) {
             $title = get_the_archive_title();
         }
 
+        // The blog page's own name, not the name of its first post.
+        if (is_home() && !is_front_page()) {
+
+            $title = single_post_title('', false);
+        }
+
         if (function_exists('is_shop') && class_exists('WooCommerce')) {
 
             if (is_shop()) {
@@ -171,6 +178,13 @@ if (!function_exists('agency_ecommerce_get_page_title_for_breadcrumb')) {
 
             }
 
+        }
+
+        if (class_exists('Agency_Ecommerce_Ambikly') && '' !== agency_ecommerce_ambikly_page()) {
+
+            $store_title = Agency_Ecommerce_Ambikly::instance()->banner_title();
+
+            $title = '' !== $store_title ? esc_html($store_title) : $title;
         }
 
         if ($is_remove_filter) {
@@ -188,7 +202,8 @@ if (!function_exists('agency_ecommerce_get_page_title_for_breadcrumb')) {
         }
         if (is_search()) {
 
-            $title = 'Search results for: ' . get_search_query();
+            /* translators: %s: what was searched for */
+            $title = sprintf(esc_html__('Search results for: %s', 'agency-ecommerce'), get_search_query());
         }
 
 

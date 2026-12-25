@@ -53,7 +53,7 @@ class Agency_Ecommerce_Mid_Header_Hooks
 
     }
     public function agency_ecommerce_before_mid_header_action(){
-    	$show_mid_header = (boolean)agency_ecommerce_get_option('show_mid_header');
+    	$show_mid_header = (bool) agency_ecommerce_get_option('show_mid_header');
         if (!$show_mid_header) {
             return;
         }
@@ -63,7 +63,7 @@ class Agency_Ecommerce_Mid_Header_Hooks
             <?php
     }
     public function agency_ecommerce_after_mid_header_action(){
-    	$show_mid_header = (boolean)agency_ecommerce_get_option('show_mid_header');
+    	$show_mid_header = (bool) agency_ecommerce_get_option('show_mid_header');
         if (!$show_mid_header) {
             return;
         }
@@ -73,53 +73,18 @@ class Agency_Ecommerce_Mid_Header_Hooks
 
     public function agency_ecommerce_mid_header_action()
     {
-    	$show_mid_header = (boolean)agency_ecommerce_get_option('show_mid_header');
+    	$show_mid_header = (bool) agency_ecommerce_get_option('show_mid_header');
         if (!$show_mid_header) {
             return;
         }
         ?>
         <div class="site-branding">
-                    <?php
-
-                    $site_identity = agency_ecommerce_get_option('mid_header_site_identity');
-
-                    if ('logo-only' == $site_identity) {
-
-                        agency_ecommerce_the_custom_logo();
-
-                    } elseif ('logo-desc' == $site_identity) {
-
-                        agency_ecommerce_the_custom_logo();
-
-                        $description = get_bloginfo('description', 'display');
-
-                        if ($description || is_customize_preview()) : ?>
-
-                            <h3 class="site-description"><?php echo $description; /* WPCS: xss ok. */ ?></h3>
-
-                        <?php
-                        endif;
-
-                    } else { ?>
-
-                        <h2 class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>"
-                                                  rel="home"><?php bloginfo('name'); ?></a></h2>
-
-                        <?php
-                        $description = get_bloginfo('description', 'display');
-
-                        if ($description || is_customize_preview()) : ?>
-
-                            <h3 class="site-description"><?php echo $description; /* WPCS: xss ok. */ ?></h3>
-
-                        <?php
-                        endif;
-                    } ?>
-                </div><!-- .site-branding -->
+            <?php agency_ecommerce_branding(agency_ecommerce_get_option('mid_header_site_identity')); ?>
+        </div><!-- .site-branding -->
 
         <div class="ae-search-holder">
             <?php
-            $show_mid_search = (boolean)agency_ecommerce_get_option('show_mid_search');
+            $show_mid_search = (bool) agency_ecommerce_get_option('show_mid_search');
             if($show_mid_search){
                 agency_ecommerce_product_searchbox();
             }
@@ -132,7 +97,7 @@ class Agency_Ecommerce_Mid_Header_Hooks
             $show_cart = agency_ecommerce_get_option('show_mid_header_cart');
             $cart_icon = agency_ecommerce_get_option('mid_header_cart_icon');
 
-            if (true == $show_cart && !empty($cart_icon) && class_exists('WooCommerce')) {
+            if (true == $show_cart && !empty($cart_icon) && '' !== agency_ecommerce_store_platform()) {
 
                 $cart_config = array(
                     'icon' => $cart_icon

@@ -21,6 +21,8 @@ $wp_customize->add_panel('agency_ecommerce_theme_option_panel',
 );
 #============= Theme Option Panel ==================
 
+require_once trailingslashit(get_template_directory()) . '/core/customizer/sections/design-options.php';
+
 
 require_once trailingslashit(get_template_directory()) . '/core/customizer/sections/top-header-options.php';
 
@@ -32,9 +34,17 @@ require_once trailingslashit(get_template_directory()) . '/core/customizer/secti
 
 require_once trailingslashit(get_template_directory()) . '/core/customizer/sections/layout-options.php';
 
-if (class_exists('WooCommerce')) {
+if ('' !== agency_ecommerce_store_platform()) {
 
 	require_once trailingslashit(get_template_directory()) . '/core/customizer/sections/search-text-options.php';
+}
+
+if (agency_ecommerce_is_ambikly_active()) {
+
+	require_once trailingslashit(get_template_directory()) . '/core/customizer/sections/ambikly-options.php';
+}
+
+if (agency_ecommerce_is_woocommerce_active()) {
 
 	require_once trailingslashit(get_template_directory()) . '/core/customizer/sections/shop-page-options.php';
 

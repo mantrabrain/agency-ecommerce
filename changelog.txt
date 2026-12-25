@@ -1,3 +1,33 @@
+= 2.2.0 | 2026/12/25 =
+* Added - Ambikly eCommerce compatibility: header cart with drawer, product search, account link, breadcrumb, page banner, shop sidebar and matching colors
+* Added - AE - Ambikly Products and AE - Ambikly Categories widgets; the featured slider can show Ambikly products
+* Added - WooCommerce product and category widgets already placed on a site show Ambikly products after a move from WooCommerce to Ambikly
+* Added - Ambikly Store section in the Customizer
+* Added - Ambikly in the recommended plugins and on the theme options page
+* Added - Modern design, under Theme Options > Design Style. New sites start with it; sites that already use the theme keep the Classic design until they choose Modern
+* Added - Plugins can add a design with the agency_ecommerce_designs filter
+* Fixed - A shared Customizer preview stopped with an error for visitors who were not signed in
+* Added - Shop list view for Ambikly with category, description and stock, and a clearer grid view
+* Added - Landing Page template and nine block patterns for home, about, contact and help pages
+* Added - Opening photo pattern, and icons for the store benefits pattern
+* Improved - Product page of Ambikly on wide screens: photos on the left, buying options and the description next to them
+* Improved - In the Modern design keyboard focus is a clear ring in the text color, and a click with the mouse draws none
+* Fixed - A post without an author showed an icon with no name
+* Fixed - Security: the copy settings request on admin screens did not check who sent it
+* Fixed - PHP 8 error in the category tab of the WooCommerce products widget
+* Fixed - PHP 8.5 deprecation notices and the early translation notice since WordPress 6.7
+* Fixed - Icons that disappeared with the Font Awesome update
+* Fixed - Grid and list view buttons on the shop page did nothing
+* Fixed - A custom primary color did not reach WooCommerce notices
+* Fixed - The RTL stylesheet was never loaded, and sliders were blank on RTL sites
+* Fixed - The activate button for the demo importer on the theme options page
+* Fixed - The banner of the blog page showed the name of its first post
+* Fixed - PHP 8 error when a widget with a multiple choice was saved with nothing chosen
+* Improved - Header on phones and tablets, product details under the add to cart button, prices with a struck amount
+* Improved - Empty sidebars no longer leave a blank column; product widgets and sliders without products, and social icons without a link, are no longer shown to visitors
+* Improved - One main heading per page, labels for icon links, keyboard focus and reduced motion
+* Improved - The primary color is a CSS variable, --ae-primary; minified scripts are loaded unless SCRIPT_DEBUG is on
+
 = 2.1.4 | 2026/08/23 =
 * Update - WordPress 7.1 compatibility tested and verified
 * Fixed - PHP 8 deprecation notice from an optional parameter declared before a required one in the widget base class

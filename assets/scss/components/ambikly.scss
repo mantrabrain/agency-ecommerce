@@ -1,0 +1,274 @@
+/*--------------------------------------------------------------
+ ## Ambikly store
+ --------------------------------------------------------------*/
+
+/* The trail above the page already says where the product is. */
+.ae-hide-ambikly-breadcrumb .ambikly-product-detail > .ambikly-breadcrumb {
+  display: none;
+}
+
+/* The store pages bring their own spacing. */
+.ae-ambikly-page .entry-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* The theme's grey button text cannot be read on a filled button. */
+.ambikly-account__login-card input[type="submit"].button-primary {
+  color: var(--ambikly-accent-contrast, $white_color);
+}
+
+/* The theme's separator is made for articles; here a line is a line. */
+.ambikly-checkout hr:not(.is-style-wide):not(.is-style-dots),
+.ambikly-cart hr:not(.is-style-wide):not(.is-style-dots) {
+  background: var(--ambikly-border, #e5e7eb);
+  border: 0;
+  height: 1px;
+  max-width: none;
+  overflow: hidden;
+  width: 100%;
+  &::before {
+    display: none;
+  }
+}
+
+/* Header cart: the theme's badge, not the plugin's button. */
+.ae-ambikly-cart.ae-ambikly-cart {
+  .ambikly-mini-cart__trigger {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+    height: auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 0 10px 0 0;
+    width: auto;
+  }
+  .ambikly-mini-cart__count {
+    border: 0;
+    box-shadow: none;
+    display: block;
+    min-width: 17px;
+    padding: 0;
+  }
+}
+
+.ae-ambikly-widget-wrapper {
+  padding: 20px 0;
+  .ambikly-category-grid,
+  .ambikly-shop {
+    margin: 0;
+  }
+  .ambikly-category-grid__list {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* The theme's own search field rule makes this one spill out of its box. */
+.ambikly-shop .ambikly-shop__search input[type="search"] {
+  box-sizing: border-box;
+  padding: 8px 44px 8px 12px;
+}
+
+/* ---- Shop: what the theme adds to a product card -------------- */
+.ambikly-product-card .ae-card-category,
+.ambikly-product-card .ae-card-text,
+.ambikly-product-card .ae-card-stock {
+  display: none;
+  margin: 0;
+}
+
+/* Attributes are often named in lower case. */
+.ambikly-filter__toggle > span:first-child {
+  display: inline-block;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+/* ---- Shop: list view ------------------------------------------ */
+.ambikly-shop.ambikly-shop[data-view="list"] {
+  .ambikly-shop__grid {
+    gap: 0;
+  }
+  .ambikly-product-card {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ambikly-border, #e5e7eb);
+    border-radius: 0;
+    box-shadow: none;
+    column-gap: 28px;
+    padding: 28px 0;
+    &:first-child {
+      padding-top: 0;
+    }
+  }
+  .ambikly-product-card__media {
+    flex: 0 0 220px;
+  }
+  /* Name and details in the middle, price and buttons at the end. The rows
+     are fixed so that a product without a rating leaves no gap. */
+  .ambikly-product-card__body {
+    align-content: start;
+    column-gap: 32px;
+    display: grid;
+    gap: 0 32px;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-rows: repeat(6, auto) 1fr;
+    padding: 4px 0 0;
+    > * {
+      grid-column: 1;
+    }
+  }
+  .ae-card-category,
+  .ae-card-text,
+  .ae-card-stock {
+    display: block;
+  }
+  .ae-card-category {
+    color: var(--ambikly-text-muted, #5f6673);
+    font-size: 14px;
+    grid-row: 1;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .ambikly-product-card__title {
+    font-size: 20px;
+    grid-row: 2;
+    line-height: 1.35;
+    margin: 0;
+    min-height: 0;
+  }
+  .ambikly-product-card__rating {
+    grid-row: 3;
+    margin: 6px 0 0;
+  }
+  .ae-card-text {
+    color: var(--ambikly-text-soft, #4b5260);
+    font-size: 15px;
+    grid-row: 4;
+    line-height: 1.6;
+    margin-top: 10px;
+    max-width: 60ch;
+  }
+  .ambikly-product-card__options {
+    grid-row: 5;
+    margin: 12px 0 0;
+  }
+  .ae-card-stock {
+    align-items: center;
+    display: flex;
+    font-size: 14px;
+    gap: 8px;
+    grid-row: 6;
+    line-height: 1.4;
+    margin-top: 14px;
+    &::before {
+      background: currentColor;
+      border-radius: 50%;
+      content: "";
+      height: 7px;
+      width: 7px;
+    }
+    &.is-in-stock {
+      color: #17683f;
+    }
+    &.is-out-of-stock {
+      color: #a3261b;
+    }
+  }
+  .ambikly-product-card__price {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    strong {
+      font-size: 22px;
+      font-weight: 600;
+    }
+  }
+  .ambikly-product-card__actions {
+    align-self: start;
+    flex-direction: column;
+    gap: 8px;
+    grid-column: 2;
+    grid-row: 3 / span 5;
+    margin: 0;
+    max-width: none;
+    padding: 14px 0 0;
+    .ambikly-btn {
+      box-sizing: border-box;
+      flex: 0 0 auto;
+      width: 100%;
+    }
+    /* Buy first, look second. */
+    > a.ambikly-btn--outline {
+      order: 2;
+    }
+  }
+  .ambikly-product-card__extras {
+    grid-row: 7;
+    margin: 12px 0 0;
+  }
+
+  @media (max-width: 1050px) {
+    .ambikly-product-card__media {
+      flex-basis: 190px;
+    }
+  }
+
+  /* Phones: price under the name, and the button across the text. */
+  @media (max-width: 640px) {
+    .ambikly-product-card {
+      column-gap: 16px;
+      padding: 20px 0;
+    }
+    .ambikly-product-card__media {
+      flex-basis: 116px;
+    }
+    .ambikly-product-card__body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      padding: 0;
+      > * {
+        grid-column: 1;
+        grid-row: auto;
+      }
+    }
+    .ae-card-category {
+      order: 1;
+    }
+    .ambikly-product-card__title {
+      font-size: 17px;
+      order: 2;
+    }
+    .ambikly-product-card__rating {
+      order: 3;
+    }
+    .ambikly-product-card__price {
+      margin-top: 4px;
+      order: 4;
+      strong {
+        font-size: 17px;
+      }
+    }
+    .ambikly-product-card__options {
+      order: 5;
+    }
+    .ae-card-stock {
+      margin-top: 8px;
+      order: 6;
+    }
+    .ambikly-product-card__actions {
+      order: 7;
+      padding-top: 12px;
+      > a.ambikly-btn--outline:not(:only-child) {
+        display: none;
+      }
+    }
+    .ae-card-text {
+      display: none;
+    }
+  }
+}

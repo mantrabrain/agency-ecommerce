@@ -2,9 +2,9 @@
 # This file is distributed under the GNU General Public License v2 or later.=!>
 msgid ""
 msgstr ""
-"Project-Id-Version: Agency Ecommerce 2.1.3\n"
+"Project-Id-Version: Agency Ecommerce 2.2.0\n"
 "Report-Msgid-Bugs-To: mantrabrain@gmail.com\n"
-"POT-Creation-Date: 2026-01-03 12:07:04+00:00\n"
+"POT-Creation-Date: 2026-12-25 08:57:48+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -41,130 +41,139 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
-#: core/class-agency-ecommerce-core.php:148
+#: core/class-agency-ecommerce-core.php:155
 msgid "Top Header Menu"
 msgstr ""
 
-#: core/class-agency-ecommerce-core.php:149
+#: core/class-agency-ecommerce-core.php:156
 msgid "Primary Menu"
 msgstr ""
 
-#: core/class-agency-ecommerce-core.php:150
+#: core/class-agency-ecommerce-core.php:157
 msgid "Special Menu( Display Beside Primary Menu)"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:18
+#: core/class-agency-ecommerce-widgets.php:36
 msgid "Blog Sidebar"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:20
+#: core/class-agency-ecommerce-widgets.php:38
 msgid "Add widgets here to appear in Sidebar."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:30
+#: core/class-agency-ecommerce-widgets.php:48
+#: core/customizer/sections/ambikly-options.php:45
 #: core/customizer/sections/shop-page-options.php:20
 msgid "Shop Sidebar"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:32
+#: core/class-agency-ecommerce-widgets.php:50
 msgid "Widgets added here will appear in sidebar of shop pages only."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:42
+#: core/class-agency-ecommerce-widgets.php:60
 msgid "Slider Widget Area"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:44
+#: core/class-agency-ecommerce-widgets.php:62
 msgid "Featured slider below navigation"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:51
+#: core/class-agency-ecommerce-widgets.php:69
 msgid "Homepage Full Width (Before HomePage Widget Area)"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:53
+#: core/class-agency-ecommerce-widgets.php:71
 msgid ""
 "Add widgets here to appear (full width )in before Home Page Widget Area. "
 "Some Specific widget will support full widget."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:60
+#: core/class-agency-ecommerce-widgets.php:78
 msgid "Homepage Widget Area"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:62
+#: core/class-agency-ecommerce-widgets.php:80
 msgid "Add widgets here to appear in Home Page Widget Area."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:69
+#: core/class-agency-ecommerce-widgets.php:87
 msgid "Homepage Sidebar Widget Area"
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:71
+#: core/class-agency-ecommerce-widgets.php:89
 msgid "Add widgets here to appear in Home Page Sidebar Widget Area."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:78
+#: core/class-agency-ecommerce-widgets.php:96
 msgid "Homepage Full Width (After HomePage Sidebar."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:80
+#: core/class-agency-ecommerce-widgets.php:98
 msgid ""
 "Add widgets here to appear (full width )in after Home Page Sidebar widget "
 "area. Some Specific widget will support full widget."
 msgstr ""
 
-#: core/class-agency-ecommerce-widgets.php:88
-#: core/class-agency-ecommerce-widgets.php:97
 #: core/class-agency-ecommerce-widgets.php:106
 #: core/class-agency-ecommerce-widgets.php:115
+#: core/class-agency-ecommerce-widgets.php:124
+#: core/class-agency-ecommerce-widgets.php:133
 #. translators: 1: footer id
 msgid "Top Footer %d"
+msgstr ""
+
+#: core/commerce/class-agency-ecommerce-ambikly.php:84
+msgid "In stock"
+msgstr ""
+
+#: core/commerce/class-agency-ecommerce-ambikly.php:84
+msgid "Out of stock"
 msgstr ""
 
 #: core/customizer/controls/icon-picker/icon-picker.php:27
 msgid "Font Awesome"
 msgstr ""
 
-#: core/customizer/core.php:67
+#: core/customizer/core.php:99
 msgid "Login / Register"
 msgstr ""
 
-#: core/customizer/core.php:74
+#: core/customizer/core.php:106
 msgid "Search Products"
 msgstr ""
 
-#: core/customizer/core.php:75 core/helper/helper-main.php:246
+#: core/customizer/core.php:107 core/helper/helper-main.php:294
 msgid "Select Category"
 msgstr ""
 
-#: core/customizer/core.php:93
+#: core/customizer/core.php:125
 #: core/customizer/sections/bottom-header-options.php:48
 msgid "Special Menu"
 msgstr ""
 
-#: core/customizer/core.php:98
+#: core/customizer/core.php:130
 msgid "Read More"
 msgstr ""
 
-#: core/customizer/core.php:124
+#: core/customizer/core.php:161
 msgid "Continue Shopping"
 msgstr ""
 
-#: core/customizer/core.php:127
+#: core/customizer/core.php:164
 msgid "Copyright &copy; All rights reserved."
 msgstr ""
 
-#: core/customizer/core.php:132 core/template-functions.php:302
-#: core/template-functions.php:322 core/vendor/breadcrumbs/breadcrumbs.php:266
+#: core/customizer/core.php:169 core/template-functions.php:302
+#: core/vendor/breadcrumbs/breadcrumbs.php:266
 msgid "Home"
 msgstr ""
 
-#: core/customizer/core.php:140
+#: core/customizer/core.php:177
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
-#: core/customizer/core.php:142
+#: core/customizer/core.php:179
 msgid "It looks like nothing was found at this location. Maybe try a search?"
 msgstr ""
 
@@ -188,8 +197,76 @@ msgstr ""
 msgid "Disable focus outline"
 msgstr ""
 
+#: core/customizer/sections/ambikly-options.php:5
+msgid "Ambikly Store"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:22
+msgid "Store used by the header and slider"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:23
+msgid ""
+"WooCommerce and Ambikly are both active. This decides which one the cart, "
+"product search, account link and featured slider use."
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:28
+msgid "Automatic (WooCommerce)"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:29
+#: core/tgmpa/tgmpa-agency-ecommerce.php:27
+msgid "WooCommerce"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:30
+msgid "Ambikly"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:46
+msgid ""
+"For the shop and product pages. Ambikly shows its own product filters "
+"beside the products when there is no sidebar. The sidebar appears once the "
+"Shop Sidebar widget area has widgets."
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:51
+#: core/customizer/sections/layout-options.php:41
+#: core/customizer/sections/shop-page-options.php:25
+#: core/customizer/sections/woo-cart-options.php:65
+#: core/customizer/sections/woo-checkout-options.php:46
+msgid "Left Sidebar"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:52
+#: core/customizer/sections/layout-options.php:42
+#: core/customizer/sections/shop-page-options.php:26
+#: core/customizer/sections/woo-cart-options.php:66
+#: core/customizer/sections/woo-checkout-options.php:47
+msgid "Right Sidebar"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:53
+#: core/customizer/sections/layout-options.php:43
+#: core/customizer/sections/shop-page-options.php:27
+#: core/customizer/sections/woo-cart-options.php:67
+#: core/customizer/sections/woo-checkout-options.php:48
+msgid "No Sidebar"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:67
+msgid "Use the theme's primary color and corners"
+msgstr ""
+
+#: core/customizer/sections/ambikly-options.php:68
+msgid ""
+"A color or corner size changed in Ambikly's Storefront Appearance settings "
+"is kept."
+msgstr ""
+
 #: core/customizer/sections/bottom-header-options.php:7
-#: core/info/about/class-agency-ecommerce-about.php:446
+#: core/info/about/class-agency-ecommerce-about.php:452
 msgid "Bottom Header"
 msgstr ""
 
@@ -326,8 +403,20 @@ msgstr ""
 msgid "Enable/disable parallax background"
 msgstr ""
 
+#: core/customizer/sections/design-options.php:5
+#: core/customizer/sections/design-options.php:20
+msgid "Design Style"
+msgstr ""
+
+#: core/customizer/sections/design-options.php:21
+msgid ""
+"Modern has a calmer header, larger type and more space. Classic is the "
+"design from before version 2.2.0. Your content and settings stay the same "
+"in both."
+msgstr ""
+
 #: core/customizer/sections/footer-options.php:5
-#: core/info/about/class-agency-ecommerce-about.php:451
+#: core/info/about/class-agency-ecommerce-about.php:457
 msgid "Footer"
 msgstr ""
 
@@ -355,27 +444,6 @@ msgstr ""
 msgid "Global Layout"
 msgstr ""
 
-#: core/customizer/sections/layout-options.php:41
-#: core/customizer/sections/shop-page-options.php:25
-#: core/customizer/sections/woo-cart-options.php:65
-#: core/customizer/sections/woo-checkout-options.php:46
-msgid "Left Sidebar"
-msgstr ""
-
-#: core/customizer/sections/layout-options.php:42
-#: core/customizer/sections/shop-page-options.php:26
-#: core/customizer/sections/woo-cart-options.php:66
-#: core/customizer/sections/woo-checkout-options.php:47
-msgid "Right Sidebar"
-msgstr ""
-
-#: core/customizer/sections/layout-options.php:43
-#: core/customizer/sections/shop-page-options.php:27
-#: core/customizer/sections/woo-cart-options.php:67
-#: core/customizer/sections/woo-checkout-options.php:48
-msgid "No Sidebar"
-msgstr ""
-
 #: core/customizer/sections/layout-options.php:57
 #: core/widgets/agency-ecommerce-advance-posts-widget.php:54
 msgid "Excerpt Length"
@@ -390,7 +458,7 @@ msgid "Read More Text"
 msgstr ""
 
 #: core/customizer/sections/mid-header-options.php:7
-#: core/info/about/class-agency-ecommerce-about.php:441
+#: core/info/about/class-agency-ecommerce-about.php:447
 msgid "Mid Header"
 msgstr ""
 
@@ -555,7 +623,7 @@ msgid "Please enter font awesome icon text here."
 msgstr ""
 
 #: core/customizer/sections/top-header-options.php:5
-#: core/info/about/class-agency-ecommerce-about.php:436
+#: core/info/about/class-agency-ecommerce-about.php:442
 msgid "Top Header"
 msgstr ""
 
@@ -663,21 +731,41 @@ msgstr ""
 msgid "Theme Options"
 msgstr ""
 
-#: core/helper/helper-main.php:190
+#: core/design.php:26
+msgid "Modern"
+msgstr ""
+
+#: core/design.php:27
+msgid "Classic"
+msgstr ""
+
+#. Theme Name of the plugin/theme
+msgid "Agency Ecommerce"
+msgstr ""
+
+#: core/helper/helper-main.php:206
 #. translators: 1: page name, 2: shortcode
 msgid "%1$s page does not contain %2$s shortcode."
 msgstr ""
 
-#: core/helper/helper-main.php:195
+#: core/helper/helper-main.php:211
 #. translators: 1: page name
 msgid "%s page is not set."
 msgstr ""
 
-#: core/helper/helper-main.php:391
+#: core/helper/helper-main.php:414 core/helper/helper-main.php:463
+msgid "View your shopping cart"
+msgstr ""
+
+#: core/helper/helper-main.php:490
+msgid "View your wishlist"
+msgstr ""
+
+#: core/helper/helper-main.php:551
 msgid "No widgets found. Please add widgets to this widget area."
 msgstr ""
 
-#: core/helper/helper-main.php:401
+#: core/helper/helper-main.php:561
 #. translators: 1: link to WP admin new post page.
 msgid "<a href=\"%1$s\">Get started here</a>."
 msgstr ""
@@ -687,242 +775,287 @@ msgstr ""
 msgid "%1$s by %2$s"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-top-header-hooks.php:131
+#: core/hooks/class-agency-ecommerce-miscellaneous-hooks.php:101
+msgid "Accepted payment methods"
+msgstr ""
+
+#: core/hooks/class-agency-ecommerce-top-header-hooks.php:113
 msgid "Log Out"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:223
+#: core/hooks/class-agency-ecommerce-top-header-hooks.php:167
+msgid "Search products"
+msgstr ""
+
+#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:216
 msgid "Grid View"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:225
+#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:218
 msgid "List View"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:299
-msgid "You&rsquo; re viewing:"
+#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:292
+msgid "You&rsquo;re viewing:"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:32
-msgid "Agency Ecommerce Options"
-msgstr ""
-
-#: core/info/about/class-agency-ecommerce-about.php:205
+#: core/info/about/class-agency-ecommerce-about.php:204
 msgid ""
 "Thanks for installing %s. To fully take advantage of the best our theme can "
 "offer, click on get started "
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:220
+#: core/info/about/class-agency-ecommerce-about.php:219
 msgid " plugins"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:220
+#: core/info/about/class-agency-ecommerce-about.php:219
 msgid " plugin"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:226
+#: core/info/about/class-agency-ecommerce-about.php:225
 msgid "Clicking on get started will install & activate %s."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:229
+#: core/info/about/class-agency-ecommerce-about.php:228
 msgid "Get started with %s"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:242
+#: core/info/about/class-agency-ecommerce-about.php:241
 msgid "General"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:243
-#: core/info/about/class-agency-ecommerce-about.php:382
+#: core/info/about/class-agency-ecommerce-about.php:242
+#: core/info/about/class-agency-ecommerce-about.php:384
 msgid "Changelog"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:261
+#: core/info/about/class-agency-ecommerce-about.php:260
 msgid "Learn more about Agency Ecommerce theme &#187;"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:299
+#: core/info/about/class-agency-ecommerce-about.php:269
+msgid "Agency Ecommerce Options"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:301
 msgid "Processing..."
 msgstr ""
 
-#. Theme Name of the plugin/theme
-msgid "Agency Ecommerce"
-msgstr ""
-
-#: core/info/about/class-agency-ecommerce-about.php:416
+#: core/info/about/class-agency-ecommerce-about.php:422
 msgid "Logo & Site Identity"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:421
+#: core/info/about/class-agency-ecommerce-about.php:427
 msgid "Global Layouts"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:426
+#: core/info/about/class-agency-ecommerce-about.php:432
 msgid "Breadcrumbs"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:431
+#: core/info/about/class-agency-ecommerce-about.php:437
 msgid "Global Colors"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:462
+#: core/info/about/class-agency-ecommerce-about.php:468
 msgid "Links to Customizer Settings"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:491
+#: core/info/about/class-agency-ecommerce-about.php:497
 msgid "Join Mantra Brain Community!"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:493
+#: core/info/about/class-agency-ecommerce-about.php:499
 msgid ""
 "Join our facebook community group so that you can post question and help "
 "each other."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:495
+#: core/info/about/class-agency-ecommerce-about.php:501
 msgid "Join our facebook community group"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:508
-#: core/info/about/class-agency-ecommerce-about.php:512
+#: core/info/about/class-agency-ecommerce-about.php:514
+#: core/info/about/class-agency-ecommerce-about.php:518
 msgid "Agency Ecommerce Documentation"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:510
+#: core/info/about/class-agency-ecommerce-about.php:516
 msgid "Agency Ecommerce theme documentations and tutorial."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:529
+#: core/info/about/class-agency-ecommerce-about.php:536
+msgid "Recommended: Ambikly eCommerce"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:539
+msgid ""
+"Ambikly is a free store plugin that this theme is built to work with. The "
+"header cart, product search, homepage widgets, slider and colors all follow "
+"your Ambikly store."
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:541
+msgid ""
+"Your store runs on WooCommerce, which this theme supports as before. You do "
+"not need both plugins."
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:546
+#: core/tgmpa/tgmpa-agency-ecommerce.php:22
+msgid "Ambikly eCommerce"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:547
+msgid "Install Ambikly"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:548
+msgid "Open Ambikly"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:563
+msgid "View Site Library / Install Demo"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:566
+msgid "Go to Agency Ecommerce Options"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:573
 msgid "Demo Import"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:532
+#: core/info/about/class-agency-ecommerce-about.php:576
 msgid ""
 "<strong>Mantra Brain Starter Sites</strong> is free WordPress plugin from "
 "which you can import ready made site within few clicks."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:559
-msgid "View Site Library / Install Demo"
+#: core/info/about/class-agency-ecommerce-about.php:577
+#: core/info/class-agency-ecommerce-theme-information.php:9
+msgid "Mantra Brain Starter Sites"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:569
-msgid "Go to Agency Ecommerce Options"
-msgstr ""
-
-#: core/info/about/class-agency-ecommerce-about.php:579
+#: core/info/about/class-agency-ecommerce-about.php:577
 msgid "Install Importer Plugin"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:604
-msgid "Active Now"
+#: core/info/about/class-agency-ecommerce-about.php:605
+#: core/tgmpa/class-tgm-plugin-activation.php:398
+#: core/tgmpa/tgmpa-agency-ecommerce.php:135
+msgid "Please contact the administrator of this site for help."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:621
+#: core/info/about/class-agency-ecommerce-about.php:615
+msgid "Activate Now"
+msgstr ""
+
+#: core/info/about/class-agency-ecommerce-about.php:637
 msgid "Details"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:673
+#: core/info/about/class-agency-ecommerce-about.php:680
 msgid "Parallax Footer"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:674
+#: core/info/about/class-agency-ecommerce-about.php:681
 msgid "Parallax footer"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:678
+#: core/info/about/class-agency-ecommerce-about.php:685
 msgid "Advanced Color Customization"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:679
+#: core/info/about/class-agency-ecommerce-about.php:686
 msgid "Advance color customization options."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:683
+#: core/info/about/class-agency-ecommerce-about.php:690
 msgid "Typography Options"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:684
+#: core/info/about/class-agency-ecommerce-about.php:691
 msgid "Typography option"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:688
-#: core/info/about/class-agency-ecommerce-about.php:689
+#: core/info/about/class-agency-ecommerce-about.php:695
+#: core/info/about/class-agency-ecommerce-about.php:696
 msgid "Banner Widget"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:693
-#: core/info/about/class-agency-ecommerce-about.php:694
+#: core/info/about/class-agency-ecommerce-about.php:700
+#: core/info/about/class-agency-ecommerce-about.php:701
 msgid "Brands Widget"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:698
-#: core/info/about/class-agency-ecommerce-about.php:699
+#: core/info/about/class-agency-ecommerce-about.php:705
+#: core/info/about/class-agency-ecommerce-about.php:706
 msgid "Product Block Widget"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:703
+#: core/info/about/class-agency-ecommerce-about.php:710
 msgid "Footer Credit"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:704
+#: core/info/about/class-agency-ecommerce-about.php:711
 msgid "You can change footer credit."
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:708
+#: core/info/about/class-agency-ecommerce-about.php:715
 msgid "Advanced Theme Hooks"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:709
+#: core/info/about/class-agency-ecommerce-about.php:716
 msgid "Theme Hooks for developer"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:713
+#: core/info/about/class-agency-ecommerce-about.php:720
 msgid "Flexible Container & Sidebar Width"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:714
+#: core/info/about/class-agency-ecommerce-about.php:721
 msgid "You can change sidebar & container width"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:718
+#: core/info/about/class-agency-ecommerce-about.php:725
 msgid "Header Color Customization"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:719
+#: core/info/about/class-agency-ecommerce-about.php:726
 msgid "You can customize header color"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:723
+#: core/info/about/class-agency-ecommerce-about.php:730
 msgid "Home Page Widget Title Layout"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:724
+#: core/info/about/class-agency-ecommerce-about.php:731
 msgid "Homepage widget title layout"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:728
+#: core/info/about/class-agency-ecommerce-about.php:735
 msgid "Box/Full width"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:729
+#: core/info/about/class-agency-ecommerce-about.php:736
 msgid "Box/Full width layout options"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:733
+#: core/info/about/class-agency-ecommerce-about.php:740
 msgid "Premium Support"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:734
+#: core/info/about/class-agency-ecommerce-about.php:741
 msgid "Premium support"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:743
+#: core/info/about/class-agency-ecommerce-about.php:750
 msgid "Agency Ecommerce Addons (Premium)"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:745
+#: core/info/about/class-agency-ecommerce-about.php:752
 msgid "Upgrade Now &rarr;"
 msgstr ""
 
@@ -935,7 +1068,6 @@ msgid "Theme Info"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-customizer-upsell.php:36
-#: core/template-functions.php:305 core/template-functions.php:325
 msgid "Support"
 msgstr ""
 
@@ -956,57 +1088,55 @@ msgstr ""
 msgid "Important Links"
 msgstr ""
 
-#: core/info/class-agency-ecommerce-theme-information.php:9
-msgid "Mantra Brain Starter Sites"
+#: core/template-functions.php:135
+msgid "Back to top"
 msgstr ""
 
-#: core/template-functions.php:303 core/template-functions.php:323
-msgid "Demo"
-msgstr ""
-
-#: core/template-functions.php:304 core/template-functions.php:324
-msgid "Docs"
-msgstr ""
-
-#: core/template-tags.php:58
+#: core/template-tags.php:59
 #. translators: %s: post title
 msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
 msgstr ""
 
-#: core/template-tags.php:94
+#: core/template-tags.php:95
 #. translators: %s: Name of current post. Only visible to screen readers
 msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr ""
 
+#: core/template-tags.php:206 core/vendor/breadcrumbs/breadcrumbs.php:270
+#. translators: %s: what was searched for
+#. Translators: %s is the search query.
+msgid "Search results for: %s"
+msgstr ""
+
 #: core/tgmpa/class-tgm-plugin-activation.php:328
-#: core/tgmpa/tgmpa-agency-ecommerce.php:53
+#: core/tgmpa/tgmpa-agency-ecommerce.php:66
 msgid "Install Required Plugins"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:329
-#: core/tgmpa/tgmpa-agency-ecommerce.php:54
+#: core/tgmpa/tgmpa-agency-ecommerce.php:67
 msgid "Install Plugins"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:331
-#: core/tgmpa/tgmpa-agency-ecommerce.php:56
+#: core/tgmpa/tgmpa-agency-ecommerce.php:69
 #. translators: %s: plugin name.
 msgid "Installing Plugin: %s"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:333
-#: core/tgmpa/tgmpa-agency-ecommerce.php:58
+#: core/tgmpa/tgmpa-agency-ecommerce.php:71
 #. translators: %s: plugin name.
 msgid "Updating Plugin: %s"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:334
-#: core/tgmpa/tgmpa-agency-ecommerce.php:59
+#: core/tgmpa/tgmpa-agency-ecommerce.php:72
 msgid "Something went wrong with the plugin API."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:371
-#: core/tgmpa/tgmpa-agency-ecommerce.php:96
+#: core/tgmpa/tgmpa-agency-ecommerce.php:109
 #. translators: 1: plugin name(s).
 msgid "Begin installing plugin"
 msgid_plural "Begin installing plugins"
@@ -1014,21 +1144,21 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:376
-#: core/tgmpa/tgmpa-agency-ecommerce.php:101
+#: core/tgmpa/tgmpa-agency-ecommerce.php:114
 msgid "Begin updating plugin"
 msgid_plural "Begin updating plugins"
 msgstr[0] ""
 msgstr[1] ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:381
-#: core/tgmpa/tgmpa-agency-ecommerce.php:106
+#: core/tgmpa/tgmpa-agency-ecommerce.php:119
 msgid "Begin activating plugin"
 msgid_plural "Begin activating plugins"
 msgstr[0] ""
 msgstr[1] ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:386
-#: core/tgmpa/tgmpa-agency-ecommerce.php:111
+#: core/tgmpa/tgmpa-agency-ecommerce.php:124
 msgid "Return to Required Plugins Installer"
 msgstr ""
 
@@ -1041,24 +1171,24 @@ msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:388
 #: core/tgmpa/class-tgm-plugin-activation.php:3223
-#: core/tgmpa/tgmpa-agency-ecommerce.php:112
+#: core/tgmpa/tgmpa-agency-ecommerce.php:125
 msgid "Plugin activated successfully."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:389
 #: core/tgmpa/class-tgm-plugin-activation.php:3010
-#: core/tgmpa/tgmpa-agency-ecommerce.php:113
+#: core/tgmpa/tgmpa-agency-ecommerce.php:126
 msgid "The following plugin was activated successfully:"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:391
-#: core/tgmpa/tgmpa-agency-ecommerce.php:115
+#: core/tgmpa/tgmpa-agency-ecommerce.php:128
 #. translators: 1: plugin name.
 msgid "No action taken. Plugin %1$s was already active."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:393
-#: core/tgmpa/tgmpa-agency-ecommerce.php:117
+#: core/tgmpa/tgmpa-agency-ecommerce.php:130
 #. translators: 1: plugin name.
 msgid ""
 "Plugin not activated. A higher version of %s is needed for this theme. "
@@ -1066,26 +1196,21 @@ msgid ""
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:395
-#: core/tgmpa/tgmpa-agency-ecommerce.php:119
+#: core/tgmpa/tgmpa-agency-ecommerce.php:132
 #. translators: 1: dashboard link.
 msgid "All plugins installed and activated successfully. %1$s"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:396
-#: core/tgmpa/tgmpa-agency-ecommerce.php:120
+#: core/tgmpa/tgmpa-agency-ecommerce.php:133
 msgid "Dismiss this notice"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:397
-#: core/tgmpa/tgmpa-agency-ecommerce.php:121
+#: core/tgmpa/tgmpa-agency-ecommerce.php:134
 msgid ""
 "There are one or more required or recommended plugins to install, update or "
 "activate."
-msgstr ""
-
-#: core/tgmpa/class-tgm-plugin-activation.php:398
-#: core/tgmpa/tgmpa-agency-ecommerce.php:122
-msgid "Please contact the administrator of this site for help."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:530
@@ -1345,29 +1470,25 @@ msgstr ""
 msgid "Installing Plugin %1$s (%2$d/%3$d)"
 msgstr ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:22
-msgid "WooCommerce"
-msgstr ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:27
+#: core/tgmpa/tgmpa-agency-ecommerce.php:32
 msgid "Mantrabrain Starter Sites"
 msgstr ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:61
+#: core/tgmpa/tgmpa-agency-ecommerce.php:74
 #. translators: 1: plugin name(s).
 msgid "This theme requires the following plugin: %1$s."
 msgid_plural "This theme requires the following plugins: %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:67
+#: core/tgmpa/tgmpa-agency-ecommerce.php:80
 #. translators: 1: plugin name(s).
 msgid "This theme recommends the following plugin: %1$s."
 msgid_plural "This theme recommends the following plugins: %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:73
+#: core/tgmpa/tgmpa-agency-ecommerce.php:86
 #. translators: 1: plugin name(s).
 msgid ""
 "The following plugin needs to be updated to its latest version to ensure "
@@ -1378,21 +1499,21 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:79
+#: core/tgmpa/tgmpa-agency-ecommerce.php:92
 #. translators: 1: plugin name(s).
 msgid "There is an update available for: %1$s."
 msgid_plural "There are updates available for the following plugins: %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:85
+#: core/tgmpa/tgmpa-agency-ecommerce.php:98
 #. translators: 1: plugin name(s).
 msgid "The following required plugin is currently inactive: %1$s."
 msgid_plural "The following required plugins are currently inactive: %1$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/tgmpa-agency-ecommerce.php:91
+#: core/tgmpa/tgmpa-agency-ecommerce.php:104
 #. translators: 1: plugin name(s).
 msgid "The following recommended plugin is currently inactive: %1$s."
 msgid_plural "The following recommended plugins are currently inactive: %1$s."
@@ -1409,11 +1530,6 @@ msgstr ""
 
 #: core/vendor/breadcrumbs/breadcrumbs.php:268
 msgid "Archives"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:270
-#. Translators: %s is the search query.
-msgid "Search results for: %s"
 msgstr ""
 
 #: core/vendor/breadcrumbs/breadcrumbs.php:272
@@ -1445,6 +1561,8 @@ msgid "AE - Advance Posts"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-advance-posts-widget.php:34
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:44
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:47
 #: core/widgets/agency-ecommerce-contact-widget.php:32
 #: core/widgets/agency-ecommerce-cta-widget.php:50
 #: core/widgets/agency-ecommerce-woo-categories-widget.php:37
@@ -1524,6 +1642,123 @@ msgstr ""
 
 #: core/widgets/agency-ecommerce-advertisement-widget.php:80
 msgid "Link Three"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:21
+msgid "AE - Ambikly Categories"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:22
+msgid "Widget to display categories of Ambikly."
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:46
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:53
+#: core/widgets/agency-ecommerce-woo-categories-widget.php:39
+#: core/widgets/agency-ecommerce-woo-categories-widget.php:42
+#: core/widgets/agency-ecommerce-woo-products-widget.php:45
+msgid "Product Category"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:50
+msgid "Show the categories inside"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:52
+msgid "Top level"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:57
+msgid "Number of categories"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:63
+#: core/widgets/agency-ecommerce-woo-categories-widget.php:58
+msgid "Show Counts"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:68
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:82
+#: core/widgets/agency-ecommerce-newsletter-widget.php:53
+#: core/widgets/agency-ecommerce-woo-categories-widget.php:66
+#: core/widgets/agency-ecommerce-woo-products-widget.php:70
+msgid "Background Color"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:137
+msgid "AE - WOO Categories (now Ambikly)"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-categories-widget.php:138
+msgid ""
+"Keeps category widgets made with WooCommerce working. Use AE - Ambikly "
+"Categories for new ones."
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:24
+msgid "AE - Ambikly Products"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:25
+msgid "Widget to display Ambikly products with advance options."
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:49
+#: core/widgets/agency-ecommerce-woo-products-widget.php:42
+msgid "Products"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:55
+#: core/widgets/agency-ecommerce-featured-slider-widget.php:105
+#: core/widgets/agency-ecommerce-woo-products-widget.php:299
+#: core/widgets/class-agency-ecommerce-widget-base.php:217
+msgid "All Categories"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:60
+#: core/widgets/agency-ecommerce-woo-products-widget.php:55
+msgid "Product Type"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:63
+#: core/widgets/agency-ecommerce-featured-slider-widget.php:34
+#: core/widgets/agency-ecommerce-woo-products-widget.php:34
+msgid "Latest"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:64
+#: core/widgets/agency-ecommerce-featured-slider-widget.php:35
+#: core/widgets/agency-ecommerce-woo-products-widget.php:35
+msgid "Featured"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:65
+msgid "On Sale"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:71
+#: core/widgets/agency-ecommerce-woo-products-widget.php:61
+msgid "Number of products "
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:77
+#: core/widgets/agency-ecommerce-woo-categories-widget.php:62
+#: core/widgets/agency-ecommerce-woo-products-widget.php:66
+msgid "Disable Carousel"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:165
+msgid "This widget has no products to show yet. Visitors do not see it."
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:204
+msgid "AE - WOO Products (now Ambikly)"
+msgstr ""
+
+#: core/widgets/agency-ecommerce-ambikly-products-widget.php:205
+msgid ""
+"Keeps product widgets made with WooCommerce working. Use AE - Ambikly "
+"Products for new ones."
 msgstr ""
 
 #: core/widgets/agency-ecommerce-contact-widget.php:22
@@ -1663,17 +1898,8 @@ msgstr ""
 msgid "AE - Featured Slider"
 msgstr ""
 
-#: core/widgets/agency-ecommerce-featured-slider-widget.php:34
-#: core/widgets/agency-ecommerce-woo-products-widget.php:34
-msgid "Latest"
-msgstr ""
-
-#: core/widgets/agency-ecommerce-featured-slider-widget.php:35
-#: core/widgets/agency-ecommerce-woo-products-widget.php:35
-msgid "Featured"
-msgstr ""
-
 #: core/widgets/agency-ecommerce-featured-slider-widget.php:40
+#: core/widgets/agency-ecommerce-featured-slider-widget.php:112
 msgid "Product Category for Left Slider"
 msgstr ""
 
@@ -1682,6 +1908,7 @@ msgid "Number of products for Left Slider"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-featured-slider-widget.php:55
+#: core/widgets/agency-ecommerce-featured-slider-widget.php:119
 msgid "Product Category for Right Slider"
 msgstr ""
 
@@ -1725,7 +1952,7 @@ msgstr ""
 msgid "Disable Slider Mode"
 msgstr ""
 
-#: core/widgets/agency-ecommerce-featured-slider-widget.php:300
+#: core/widgets/agency-ecommerce-featured-slider-widget.php:376
 msgid "Slider Title"
 msgstr ""
 
@@ -1813,12 +2040,6 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: core/widgets/agency-ecommerce-newsletter-widget.php:53
-#: core/widgets/agency-ecommerce-woo-categories-widget.php:66
-#: core/widgets/agency-ecommerce-woo-products-widget.php:70
-msgid "Background Color"
-msgstr ""
-
 #: core/widgets/agency-ecommerce-newsletter-widget.php:104
 msgid "newsletter"
 msgstr ""
@@ -1831,23 +2052,8 @@ msgstr ""
 msgid "AE - WOO Categories"
 msgstr ""
 
-#: core/widgets/agency-ecommerce-woo-categories-widget.php:39
-#: core/widgets/agency-ecommerce-woo-categories-widget.php:42
-#: core/widgets/agency-ecommerce-woo-products-widget.php:45
-msgid "Product Category"
-msgstr ""
-
 #: core/widgets/agency-ecommerce-woo-categories-widget.php:53
 msgid "View Details Text"
-msgstr ""
-
-#: core/widgets/agency-ecommerce-woo-categories-widget.php:58
-msgid "Show Counts"
-msgstr ""
-
-#: core/widgets/agency-ecommerce-woo-categories-widget.php:62
-#: core/widgets/agency-ecommerce-woo-products-widget.php:66
-msgid "Disable Carousel"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-woo-products-widget.php:22
@@ -1858,18 +2064,6 @@ msgstr ""
 msgid "AE - WOO Products"
 msgstr ""
 
-#: core/widgets/agency-ecommerce-woo-products-widget.php:42
-msgid "Products"
-msgstr ""
-
-#: core/widgets/agency-ecommerce-woo-products-widget.php:55
-msgid "Product Type"
-msgstr ""
-
-#: core/widgets/agency-ecommerce-woo-products-widget.php:61
-msgid "Number of products "
-msgstr ""
-
 #: core/widgets/agency-ecommerce-woo-products-widget.php:75
 msgid "Show category tab"
 msgstr ""
@@ -1878,30 +2072,161 @@ msgstr ""
 msgid "This option will work only if you disable carousel for this widget."
 msgstr ""
 
-#: core/widgets/agency-ecommerce-woo-products-widget.php:298
-#: core/widgets/class-agency-ecommerce-widget-base.php:209
-msgid "All Categories"
-msgstr ""
-
-#: core/widgets/class-agency-ecommerce-widget-base.php:229
+#: core/widgets/class-agency-ecommerce-widget-base.php:237
 #. translators: 1: taxonomy
 msgid "Taxonomy (%s) not found"
 msgstr ""
 
-#: core/widgets/class-agency-ecommerce-widget-base.php:258
+#: core/widgets/class-agency-ecommerce-widget-base.php:266
 msgid "Choose an image"
 msgstr ""
 
-#: core/widgets/class-agency-ecommerce-widget-base.php:259
+#: core/widgets/class-agency-ecommerce-widget-base.php:267
 msgid "Use image"
 msgstr ""
 
-#: core/widgets/class-agency-ecommerce-widget-base.php:260
+#: core/widgets/class-agency-ecommerce-widget-base.php:268
 msgid "Select an Image"
 msgstr ""
 
 #: header.php:41
 msgid "Skip to content"
+msgstr ""
+
+#: patterns/ambikly-categories.php:19
+msgid "Shop by category"
+msgstr ""
+
+#: patterns/ambikly-categories.php:21 patterns/ambikly-products.php:21
+msgid "View all products"
+msgstr ""
+
+#: patterns/ambikly-products.php:19
+msgid "New in the shop"
+msgstr ""
+
+#: patterns/benefits.php:20
+msgid "Delivery"
+msgstr ""
+
+#: patterns/benefits.php:22
+msgid "Say when an order ships and what it costs."
+msgstr ""
+
+#: patterns/benefits.php:27
+msgid "Payment"
+msgstr ""
+
+#: patterns/benefits.php:29
+msgid "Name the ways a customer can pay."
+msgstr ""
+
+#: patterns/benefits.php:34
+msgid "Returns"
+msgstr ""
+
+#: patterns/benefits.php:36
+msgid "Say how long a customer has to return an order."
+msgstr ""
+
+#: patterns/benefits.php:41
+msgid "Help"
+msgstr ""
+
+#: patterns/benefits.php:43
+msgid "Say how a customer reaches you."
+msgstr ""
+
+#: patterns/call-to-action.php:20
+msgid "Not sure which one to choose?"
+msgstr ""
+
+#: patterns/call-to-action.php:22
+msgid "Tell us what you need it for and we will suggest a few options."
+msgstr ""
+
+#: patterns/call-to-action.php:28
+msgid "Contact us"
+msgstr ""
+
+#: patterns/contact-details.php:20
+msgid "Visit us"
+msgstr ""
+
+#: patterns/contact-details.php:22
+msgid "Street, city and country"
+msgstr ""
+
+#: patterns/contact-details.php:27
+msgid "Call us"
+msgstr ""
+
+#: patterns/contact-details.php:29
+msgid "Phone number and the hours you answer it"
+msgstr ""
+
+#: patterns/contact-details.php:34
+msgid "Write to us"
+msgstr ""
+
+#: patterns/contact-details.php:36
+msgid "Email address"
+msgstr ""
+
+#: patterns/hero.php:20 patterns/opening.php:18
+msgid "Say what you sell in one line"
+msgstr ""
+
+#: patterns/hero.php:22 patterns/opening.php:20
+msgid "Add a sentence on what makes it worth buying here."
+msgstr ""
+
+#: patterns/hero.php:25 patterns/opening.php:23
+msgid "Shop now"
+msgstr ""
+
+#: patterns/opening.php:26
+msgid "About us"
+msgstr ""
+
+#: patterns/photo-and-text.php:25
+msgid "Tell the story behind the shop"
+msgstr ""
+
+#: patterns/photo-and-text.php:27
+msgid "A few sentences about what you sell, how you choose it and who it is for."
+msgstr ""
+
+#: patterns/photo-and-text.php:30
+msgid "Browse the shop"
+msgstr ""
+
+#: patterns/questions.php:18
+msgid "Frequently asked questions"
+msgstr ""
+
+#: patterns/questions.php:20
+msgid "How long does delivery take?"
+msgstr ""
+
+#: patterns/questions.php:21
+msgid "Give the usual time from order to doorstep."
+msgstr ""
+
+#: patterns/questions.php:24
+msgid "Can I return an item?"
+msgstr ""
+
+#: patterns/questions.php:25
+msgid "Explain the time limit and the condition the item must be in."
+msgstr ""
+
+#: patterns/questions.php:28
+msgid "How do I follow my order?"
+msgstr ""
+
+#: patterns/questions.php:29
+msgid "Say where the tracking details are sent."
 msgstr ""
 
 #: template-parts/content-none.php:16
@@ -1944,13 +2269,13 @@ msgstr ""
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr ""
 
-#: template-parts/home-widgets.php:35
+#: template-parts/home-widgets.php:47
 msgid ""
 "No widgets found. Please add feature slider widget to Featured Slider "
 "Widget Area."
 msgstr ""
 
-#: template-parts/home-widgets.php:72
+#: template-parts/home-widgets.php:84
 msgid "No widgets found. Please add widgets to Home Page Widget Area."
 msgstr ""
 
@@ -1962,18 +2287,18 @@ msgstr ""
 msgid ""
 "Agency Ecommerce is a powerful, dynamic and highly customized WordPress "
 "multipurpose WooCommerce compatible e-commerce theme. This theme is fully "
-"compatible with most popular WordPress ecommerce plugin WooCommerce and it "
-"is widget based theme and have many advanced widgets for online store. "
-"Sticky sidebars, header navigation, flexible header and footer, flexible "
-"sidebar options, WooCommerce cart and checkout template, advance slider "
-"widget, WooCommerce product and category widget are main feature of this "
-"theme. Besides that this theme is fully mobile responsive and fully "
-"translation ready with  a lot of customization options . You can make "
-"different type of online store using this theme, for example: fashion "
-"store, sport shop, baby store, jewelry store, kitchen online shop, food "
-"selling website, different type of toy store, digital product store, "
-"affiliate store and any kind of product selling site. You can check theme "
-"details and demo from here. ( Details:  "
+"compatible with the Ambikly eCommerce plugin and with the most popular "
+"WordPress ecommerce plugin WooCommerce, and it is widget based theme and "
+"have many advanced widgets for online store. Sticky sidebars, header "
+"navigation, flexible header and footer, flexible sidebar options, "
+"WooCommerce cart and checkout template, advance slider widget, WooCommerce "
+"product and category widget are main feature of this theme. Besides that "
+"this theme is fully mobile responsive and fully translation ready with  a "
+"lot of customization options . You can make different type of online store "
+"using this theme, for example: fashion store, sport shop, baby store, "
+"jewelry store, kitchen online shop, food selling website, different type of "
+"toy store, digital product store, affiliate store and any kind of product "
+"selling site. You can check theme details and demo from here. ( Details:  "
 "https://mantrabrain.com/themes/agency-ecommerce/ ), ( Demo: "
 "https://demo.mantrabrain.com/agency-ecommerce/ )"
 msgstr ""
@@ -1988,6 +2313,10 @@ msgstr ""
 
 #. Template Name of the plugin/theme
 msgid "Home Page Template"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "Landing Page (full width, no title)"
 msgstr ""
 
 #: comments.php:32
@@ -2014,37 +2343,45 @@ msgctxt "Playfair Display font: on or off"
 msgid "on"
 msgstr ""
 
-#: core/helper/helper-main.php:76
+#: core/helper/helper-main.php:57
+#. translators: If there are characters in your language that are not supported
+#. by Instrument Sans, translate this to 'off'. Do not translate into your own
+#. language.
+msgctxt "Instrument Sans font: on or off"
+msgid "on"
+msgstr ""
+
+#: core/helper/helper-main.php:92
 msgctxt "page setting"
 msgid "Shop base"
 msgstr ""
 
-#: core/helper/helper-main.php:80
+#: core/helper/helper-main.php:96
 msgctxt "page setting"
 msgid "Cart"
 msgstr ""
 
-#: core/helper/helper-main.php:84
+#: core/helper/helper-main.php:100
 msgctxt "page setting"
 msgid "Checkout"
 msgstr ""
 
-#: core/helper/helper-main.php:88
+#: core/helper/helper-main.php:104
 msgctxt "page setting"
 msgid "My account"
 msgstr ""
 
-#: core/helper/helper-main.php:234
+#: core/helper/helper-main.php:293
 msgctxt "placeholder"
 msgid "Search Products &hellip;"
 msgstr ""
 
-#: core/helper/helper-main.php:285
+#: core/helper/helper-main.php:322
 msgctxt "submit button"
 msgid "Search"
 msgstr ""
 
-#: core/template-tags.php:43 core/template-tags.php:84
+#: core/template-tags.php:44 core/template-tags.php:85
 #. translators: used between list items, there is a space after the comma
 msgctxt "list item separator"
 msgid ", "

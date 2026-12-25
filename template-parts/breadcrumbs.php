@@ -6,7 +6,7 @@
  */
 
 // Bail if front page.
-if (is_front_page() || is_page_template('templates/home-template.php')) {
+if (is_front_page() || is_page_template(array('templates/home-template.php', 'templates/landing-template.php'))) {
 	return;
 }
 
@@ -26,7 +26,7 @@ if (agency_ecommerce_is_advance_breadcrumb()) {
 
 
 	if (
-		(boolean)agency_ecommerce_get_option('override_background_by_featured_image')
+		(bool) agency_ecommerce_get_option('override_background_by_featured_image')
 		&& !is_archive()
 		&& !is_search()
 	) {
@@ -65,7 +65,7 @@ if (agency_ecommerce_is_advance_breadcrumb()) {
 
 $breadcrumb_class = $breadcrumb_type;
 
-$breadcrumb_class .= (boolean)agency_ecommerce_get_option('make_parallax_background_breadcrumb') ? ' mb-parallax' : '';
+$breadcrumb_class .= (bool) agency_ecommerce_get_option('make_parallax_background_breadcrumb') ? ' mb-parallax' : '';
 
 ?>
 
@@ -88,11 +88,19 @@ $breadcrumb_class .= (boolean)agency_ecommerce_get_option('make_parallax_backgro
 
 			if (agency_ecommerce_is_advance_breadcrumb()) {
 
-				echo '<h1 class="heading-title page-title entry-title">' . wp_kses(agency_ecommerce_get_page_title_for_breadcrumb(), array(
+				// A product page of Ambikly has its own h1, the product's name.
+				$heading_tag = agency_ecommerce_ambikly_current_product() ? 'p' : 'h1';
 
-						'span' => array('class')
+				printf(
+					'<%1$s class="heading-title page-title%2$s">%3$s</%1$s>',
+					$heading_tag,
+					'h1' === $heading_tag ? ' entry-title' : '',
+					wp_kses(agency_ecommerce_get_page_title_for_breadcrumb(), array(
 
-					)) . '</h1>';
+						'span' => array('class' => array())
+
+					))
+				);
 			}
 
 			agency_ecommerce_breadcrumb_trail($breadcrumb_args);

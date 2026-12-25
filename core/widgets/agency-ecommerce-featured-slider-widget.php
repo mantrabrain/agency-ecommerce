@@ -100,7 +100,57 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
 
             );
 
+            if ('ambikly' === agency_ecommerce_store_platform()) {
+
+                $categories = array('' => esc_html__('All Categories', 'agency-ecommerce')) + agency_ecommerce_ambikly_categories();
+
+                // Ambikly's categories take the place of WooCommerce's. Those
+                // stay saved: update() only writes the fields listed here.
+                $ambikly_fields = array(
+                    'ambikly_left_category' => array(
+                        'name' => 'ambikly_left_category',
+                        'title' => esc_html__('Product Category for Left Slider', 'agency-ecommerce'),
+                        'type' => 'select',
+                        'options' => $categories,
+                        'default' => '',
+                    ),
+                    'ambikly_right_category' => array(
+                        'name' => 'ambikly_right_category',
+                        'title' => esc_html__('Product Category for Right Slider', 'agency-ecommerce'),
+                        'type' => 'select',
+                        'options' => $categories,
+                        'default' => '',
+                    ),
+                );
+
+                unset($fields['left_product_category'], $fields['right_product_category']);
+
+                $fields = $ambikly_fields + $fields;
+            }
+
             return $fields;
+        }
+
+        /**
+         * Shows the Ambikly category that stands in for a saved WooCommerce one.
+         *
+         * @param array $instance Saved settings.
+         */
+        public function form($instance)
+        {
+            if ('ambikly' === agency_ecommerce_store_platform()) {
+
+                foreach (array('left', 'right') as $side) {
+
+                    if (!isset($instance['ambikly_' . $side . '_category']) && !empty($instance[$side . '_product_category'])) {
+
+                        $category_ids = agency_ecommerce_ambikly_ids_for_woo_categories($instance[$side . '_product_category']);
+                        $instance['ambikly_' . $side . '_category'] = empty($category_ids) ? '' : reset($category_ids);
+                    }
+                }
+            }
+
+            return parent::form($instance);
         }
 
         function widget($args, $instance)
@@ -108,10 +158,6 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
             $valid_widget_instance = Agency_Ecommerce_Widget_Validation::instance()->validate($instance, $this->widget_fields());
 
             $title = apply_filters('widget_title', empty($valid_widget_instance['title']) ? '' : $valid_widget_instance['title'], $valid_widget_instance, $this->id_base);
-
-            $left_product_category = $valid_widget_instance['left_product_category'];
-
-            $left_number_of_products = $valid_widget_instance['left_number_of_products'];
 
             $right_number_of_rows = $valid_widget_instance['right_number_of_rows'];
 
@@ -148,6 +194,15 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
                 $feature_slider_wrap_class .= ' flipped';
             }
 
+            $left_slides = $this->get_slides($valid_widget_instance, $instance, 'left');
+
+            $right_slides = $hide_right_slider ? array() : $this->get_slides($valid_widget_instance, $instance, 'right');
+
+            // Without products the site's owner sees sample slides; visitors see no slider.
+            if (empty($left_slides) && empty($right_slides) && !current_user_can('edit_theme_options')) {
+                return;
+            }
+
             echo $args['before_widget'];
             ?>
             <div class="<?php echo esc_attr($feature_slider_wrap_class); ?>">
@@ -156,46 +211,15 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
                 <div class="main-slider-wrap">
                     <div class="main-slider" data-disable="<?php echo $disable_slider_mode ? true : false ?>">
 
-                        <?php
-                        $is_woocommerce_active = true;
-                        $left_query_args = $this->get_query_args($valid_widget_instance, 'left_product');
-                        $left_slider_query = new WP_Query($left_query_args);
-                        if ($left_slider_query->have_posts()):
-                            while ($left_slider_query->have_posts()): $left_slider_query->the_post();
-                                $this->slider_item($valid_widget_instance);
-                            endwhile;
-
-                        else:
-                            $this->default_slider_item($valid_widget_instance);
-                            $this->default_slider_item($valid_widget_instance);
-
-                        endif;
-                        wp_reset_postdata();
-                        ?>
+                        <?php $this->print_slides($left_slides, $valid_widget_instance, 2); ?>
                     </div>
                 </div>
-                <?php if (!(boolean)$hide_right_slider) { ?>
+                <?php if (!(bool) $hide_right_slider) { ?>
                     <div class="slider-section-right">
                         <div class="verticle-slider row-<?php echo esc_attr($right_number_of_rows) ?>"
                              data-rows="<?php echo absint($right_rows) ?>"
                              data-disable="<?php echo $disable_slider_mode ? true : false ?>">
-                            <?php
-                            $is_woocommerce_active = true;
-
-                            $right_query_args = $this->get_query_args($valid_widget_instance, 'right_product');
-                            $right_slider_query = new WP_Query($right_query_args);
-                            if ($right_slider_query->have_posts()):
-                                while ($right_slider_query->have_posts()): $right_slider_query->the_post();
-                                    $this->slider_item($valid_widget_instance);
-                                endwhile;
-                            else:
-                                $this->default_slider_item($valid_widget_instance);
-                                $this->default_slider_item($valid_widget_instance);
-                                $this->default_slider_item($valid_widget_instance);
-                            endif;
-                            wp_reset_postdata();
-                            ?>
-
+                            <?php $this->print_slides($right_slides, $valid_widget_instance, 3); ?>
                         </div>
                     </div>
                 <?php } ?>
@@ -206,6 +230,85 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
             <?php
             echo $args['after_widget'];
 
+        }
+
+        /**
+         * The slides of one side, from the store plugin in use.
+         *
+         * @param array $settings Validated settings.
+         * @param array $instance Settings as saved.
+         * @param string $side left or right.
+         * @return array Each with title, url and image.
+         * @since 2.2.0
+         */
+        public function get_slides($settings, $instance, $side)
+        {
+            $slides = array();
+            $platform = agency_ecommerce_store_platform();
+
+            if ('ambikly' === $platform) {
+
+                $categories = array();
+                $category_key = 'ambikly_' . $side . '_category';
+
+                if (!empty($instance[$category_key])) {
+                    $categories = array($instance[$category_key]);
+                } elseif (!isset($instance[$category_key]) && !empty($instance[$side . '_product_category'])) {
+                    $categories = agency_ecommerce_ambikly_ids_for_woo_categories($instance[$side . '_product_category']);
+                }
+
+                $products = agency_ecommerce_ambikly_products(array(
+                    'number' => $settings[$side . '_number_of_products'],
+                    'categories' => $categories,
+                ));
+
+                foreach ($products as $product) {
+                    $slides[] = array(
+                        'title' => $product['name'],
+                        'url' => \Ambikly\Frontend\Storefront::productUrl($product),
+                        'image' => (string) $product['image'],
+                    );
+                }
+
+            } elseif ('woocommerce' === $platform) {
+
+                $query = new WP_Query($this->get_query_args($settings, $side . '_product'));
+
+                while ($query->have_posts()) {
+                    $query->the_post();
+
+                    $image = has_post_thumbnail() ? wp_get_attachment_image_src(get_post_thumbnail_id(), 'full') : false;
+
+                    $slides[] = array(
+                        'title' => get_the_title(),
+                        'url' => get_permalink(),
+                        'image' => $image ? $image[0] : '',
+                    );
+                }
+
+                wp_reset_postdata();
+            }
+
+            return apply_filters('agency_ecommerce_featured_slider_slides', $slides, $side, $settings);
+        }
+
+        /**
+         * @param array $slides Slides from get_slides().
+         * @param array $settings Validated settings.
+         * @param int $samples How many sample slides stand in for none.
+         * @since 2.2.0
+         */
+        private function print_slides($slides, $settings, $samples)
+        {
+            foreach ($slides as $slide) {
+                $this->slide($slide, $settings);
+            }
+
+            if (empty($slides) && current_user_can('edit_theme_options')) {
+                for ($i = 0; $i < $samples; $i++) {
+                    $this->default_slider_item($settings);
+                }
+            }
         }
 
         public function get_query_args($valid_widget_instance, $type = 'left_product')
@@ -251,65 +354,62 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
             return $query_args;
         }
 
+        /**
+         * Prints the current post of the loop as a slide.
+         *
+         * @param array $valid_widget_instance Validated settings.
+         */
         public function slider_item($valid_widget_instance)
         {
-            $image_url = '';
-            if (has_post_thumbnail()) {
+            $image = has_post_thumbnail() ? wp_get_attachment_image_src(get_post_thumbnail_id(), 'full') : false;
 
-                $image_url_array = wp_get_attachment_image_src(get_post_thumbnail_id(), 'full');
-                $image_url = isset($image_url_array[0]) ? $image_url_array[0] : '';
-            }
-            $image_url = empty($image_url) ? get_template_directory_uri() . '/assets/images/placeholder/agency-ecommerce-1400-653.jpg' : $image_url;
-
-            $bg_image_style = 'background-image:url(' . (esc_url($image_url)) . ');background-repeat:no-repeat;background-size:cover;background-position:center;';
-            ?>
-            <div class="slide-item" style="<?php echo $bg_image_style; ?>">
-                <a class="ae-overlay"
-                   href="<?php the_permalink() ?>"
-                   title="<?php the_title_attribute() ?>"></a>
-                <div class="slider-desc">
-                    <div class="slider-details">
-                        <div class="slide-title">
-                            <a href="<?php the_permalink() ?>"
-                               title="<?php the_title_attribute() ?>">
-                                <?php the_title() ?></a>
-                        </div>
-                    </div>
-                    <div class="slider-buttons">
-                        <a href="<?php the_permalink() ?>"
-                           class="slider-button primary" title="<?php the_title_attribute() ?>">
-                            <?php echo esc_html($valid_widget_instance['shop_now_text']) ?></a>
-                    </div>
-                </div>
-            </div>
-            <?php
+            $this->slide(array(
+                'title' => get_the_title(),
+                'url' => get_permalink(),
+                'image' => $image ? $image[0] : '',
+            ), $valid_widget_instance);
         }
 
         public function default_slider_item($valid_widget_instance)
         {
-            $image_url = get_template_directory_uri() . '/assets/images/placeholder/agency-ecommerce-1400-653.jpg';
-            $bg_image_style = 'background-image:url(' . esc_url($image_url) . ');background-repeat:no-repeat;background-size:cover;background-position:center;';
+            $this->slide(array(
+                'title' => esc_html__('Slider Title', 'agency-ecommerce'),
+                'url' => '#',
+                'image' => '',
+            ), $valid_widget_instance);
+        }
 
+        /**
+         * @param array $slide title, url and image.
+         * @param array $valid_widget_instance Validated settings.
+         * @since 2.2.0
+         */
+        private function slide($slide, $valid_widget_instance)
+        {
+            $image_url = !empty($slide['image']) ? $slide['image'] : get_template_directory_uri() . '/assets/images/placeholder/agency-ecommerce-1400-653.jpg';
+
+            $bg_image_style = 'background-image:url(' . esc_url($image_url) . ');background-repeat:no-repeat;background-size:cover;background-position:center;';
             ?>
-            <div class="slide-item" style="<?php echo $bg_image_style; ?>">
-                <a class="ae-overlay"
-                   href="#"></a>
+            <div class="slide-item" style="<?php echo esc_attr($bg_image_style); ?>">
+                <a class="ae-overlay" href="<?php echo esc_url($slide['url']); ?>" tabindex="-1" aria-hidden="true"></a>
                 <div class="slider-desc">
                     <div class="slider-details">
                         <div class="slide-title">
-                            <a href="#"><?php echo esc_html__('Slider Title', 'agency-ecommerce'); ?></a>
+                            <a href="<?php echo esc_url($slide['url']); ?>"><?php echo wp_kses_post($slide['title']); ?></a>
                         </div>
                     </div>
-                    <div class="slider-buttons">
-                        <a href="#"
-                           class="slider-button primary">
-                            <?php echo esc_html($valid_widget_instance['shop_now_text']) ?></a>
-                    </div>
+                    <?php if (!empty($valid_widget_instance['shop_now_text'])) { ?>
+                        <div class="slider-buttons">
+                            <a href="<?php echo esc_url($slide['url']); ?>" class="slider-button primary"
+                               aria-label="<?php echo esc_attr($valid_widget_instance['shop_now_text'] . ': ' . wp_strip_all_tags($slide['title'])); ?>">
+                                <?php echo esc_html($valid_widget_instance['shop_now_text']) ?></a>
+                        </div>
+                    <?php } ?>
                 </div>
             </div>
             <?php
-
         }
+
     }
 
 endif;

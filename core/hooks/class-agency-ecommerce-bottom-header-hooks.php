@@ -45,7 +45,7 @@ class Agency_Ecommerce_Bottom_Header_Hooks
 
     public function hooks()
     {
-        $show_bottom_header = (boolean)agency_ecommerce_get_option('show_bottom_header');
+        $show_bottom_header = (bool) agency_ecommerce_get_option('show_bottom_header');
 
         if (!$show_bottom_header) {
             return;
@@ -80,7 +80,7 @@ class Agency_Ecommerce_Bottom_Header_Hooks
 
                 $branding_class = 'special-menu-container';
 
-                $special_menu_show_only_on_hover = (boolean)agency_ecommerce_get_option('special_menu_show_only_on_hover');
+                $special_menu_show_only_on_hover = (bool) agency_ecommerce_get_option('special_menu_show_only_on_hover');
 
                 if ($special_menu_show_only_on_hover) {
 
@@ -91,43 +91,13 @@ class Agency_Ecommerce_Bottom_Header_Hooks
 
             <div class="<?php echo esc_attr($branding_class) ?>">
                 <?php
-
-
-                if ('logo-only' == $site_identity) {
-
-                    agency_ecommerce_the_custom_logo();
-
-                } elseif ('logo-desc' == $site_identity) {
-
-                    agency_ecommerce_the_custom_logo();
-
-                    $description = get_bloginfo('description', 'display');
-
-                    if ($description || is_customize_preview()) : ?>
-
-                        <h3 class="site-description"><?php echo $description; /* WPCS: xss ok. */ ?></h3>
-
-                    <?php
-                    endif;
-
-                } elseif ('special-menu' == $site_identity) {
+                if ('special-menu' == $site_identity) {
 
                     agency_ecommerce_special_menu();
 
-                } else { ?>
+                } else {
 
-                    <h2 class="site-title"><a href="<?php echo esc_url(home_url('/')); ?>"
-                                              rel="home"><?php bloginfo('name'); ?></a></h2>
-
-                    <?php
-                    $description = get_bloginfo('description', 'display');
-
-                    if ($description || is_customize_preview()) : ?>
-
-                        <h3 class="site-description"><?php echo $description; /* WPCS: xss ok. */ ?></h3>
-
-                    <?php
-                    endif;
+                    agency_ecommerce_branding($site_identity);
                 } ?>
             </div><!-- .site-branding -->
 

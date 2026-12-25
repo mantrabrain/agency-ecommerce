@@ -10,17 +10,9 @@
 ?>
 
 <aside id="sidebar-primary" class="widget-area sidebar primary-sidebar" role="complementary">
-	<?php 
+	<?php
 
-	if( class_exists( 'WooCommerce' ) && is_woocommerce() ){
-
-		dynamic_sidebar( 'shop-sidebar' ); 
-
-	}else{
-
-		dynamic_sidebar( 'sidebar-1' ); 
-
-	}
+	dynamic_sidebar( agency_ecommerce_current_sidebar() );
 
 	?>
 </aside><!-- #secondary -->

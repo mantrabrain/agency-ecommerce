@@ -46,7 +46,7 @@ class Agency_Ecommerce_Top_Header_Hooks
     public function hooks()
     {
         // Top header status.
-        $show_top_header = (boolean)agency_ecommerce_get_option('show_top_header');
+        $show_top_header = (bool) agency_ecommerce_get_option('show_top_header');
         if (!$show_top_header) {
             return;
         }
@@ -92,29 +92,11 @@ class Agency_Ecommerce_Top_Header_Hooks
                 <div class="top-right">
                     <?php
 
-                    $show_social_icons = (boolean)agency_ecommerce_get_option('show_social_icons');
+                    $show_social_icons = (bool) agency_ecommerce_get_option('show_social_icons');
 
                     if (true === $show_social_icons) {
 
-                        ?>
-                        <div class="top-header-social-icons">
-
-                            <?php
-                            $number_of_social_icon = agency_ecommerce_number_of_social_icon();
-                            echo '<ul>';
-                            for ($num_icon = 1; $num_icon <= $number_of_social_icon; $num_icon++) {
-                                $icon_link = agency_ecommerce_get_option('social_icon_link_' . $num_icon);
-                                $icon = agency_ecommerce_get_option('social_icon_' . $num_icon);
-                                $icon = trim(str_replace('fa ', '', $icon));
-                                echo '<li><a href="' . esc_url($icon_link) . '" target="_blank">';
-                                echo '<i class="fa ' . esc_attr($icon) . '"></i>';
-                                echo '</a></li>';
-                            }
-                            echo '</ul>';
-                            ?>
-
-                        </div>
-                        <?php
+                        $this->social_icons();
                     }
 
                     // Login/Register
@@ -140,7 +122,7 @@ class Agency_Ecommerce_Top_Header_Hooks
                             ?>
 
                             <div class="top-account-wrapper logged-out">
-                                <a href="<?php echo esc_url(get_permalink(get_option('woocommerce_myaccount_page_id'))); ?>">
+                                <a href="<?php echo esc_url(agency_ecommerce_account_url()); ?>">
                                     <i class="fa <?php echo esc_attr($login_icon); ?>" aria-hidden="true"></i>
                                     <span class="top-log-in"><?php echo esc_html($login_text); ?></span>
                                 </a>
@@ -167,7 +149,7 @@ class Agency_Ecommerce_Top_Header_Hooks
                     $show_cart = agency_ecommerce_get_option('show_cart');
                     $cart_icon = agency_ecommerce_get_option('cart_icon');
 
-                    if (true == $show_cart && !empty($cart_icon) && class_exists('WooCommerce')) {
+                    if (true == $show_cart && !empty($cart_icon) && '' !== agency_ecommerce_store_platform()) {
 
                         $cart_config = array(
                             'icon' => $cart_icon
@@ -177,11 +159,12 @@ class Agency_Ecommerce_Top_Header_Hooks
 
                     $show_top_search = agency_ecommerce_get_option('show_top_search');
 
-                    if (true === $show_top_search && class_exists('WooCommerce')) { ?>
+                    if (true === $show_top_search && '' !== agency_ecommerce_store_platform()) { ?>
 
                         <div class="search-holder">
 
-                            <a href="#" class="search-btn"><i class="fa fa-search"></i></a>
+                            <a href="#" class="search-btn" role="button" aria-expanded="false"
+                               aria-label="<?php esc_attr_e('Search products', 'agency-ecommerce'); ?>"><i class="fa fa-search" aria-hidden="true"></i></a>
 
                             <?php
                             $options = array(//'css' => 'visibility:hidden;'
@@ -195,6 +178,38 @@ class Agency_Ecommerce_Top_Header_Hooks
             </div>
         </div>
         <?php
+    }
+
+    /**
+     * The social icons that have been given an address. An icon without one
+     * would be a link to the page it is on.
+     *
+     * @since 2.2.0
+     */
+    private function social_icons()
+    {
+        $items = '';
+        $number_of_social_icon = agency_ecommerce_number_of_social_icon();
+
+        for ($num_icon = 1; $num_icon <= $number_of_social_icon; $num_icon++) {
+
+            $icon_link = agency_ecommerce_get_option('social_icon_link_' . $num_icon);
+
+            if (empty($icon_link)) {
+                continue;
+            }
+
+            $icon = trim(str_replace('fa ', '', agency_ecommerce_get_option('social_icon_' . $num_icon)));
+            $host = preg_replace('/^www\./', '', (string) wp_parse_url($icon_link, PHP_URL_HOST));
+
+            $items .= '<li><a href="' . esc_url($icon_link) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr('' !== $host ? $host : $icon_link) . '">';
+            $items .= '<i class="fa ' . esc_attr($icon) . '" aria-hidden="true"></i>';
+            $items .= '</a></li>';
+        }
+
+        if ('' !== $items) {
+            echo '<div class="top-header-social-icons"><ul>' . $items . '</ul></div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above.
+        }
     }
 
     public function agency_ecommerce_top_header_store_information_action()

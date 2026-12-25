@@ -105,9 +105,9 @@
 						background-image: -webkit-gradient(linear,
 							left bottom,
 							left top,
-							color-stop(0.0, lighten($primary_color, 10)),
+							color-stop(0.0, $primary_color_light),
 							color-stop(0.50, $primary_color),
-							color-stop(1, darken($primary_color, 20)));
+							color-stop(1, $primary_color_darker));
 					}
 
 					li {

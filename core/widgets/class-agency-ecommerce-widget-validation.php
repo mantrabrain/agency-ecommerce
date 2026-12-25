@@ -105,9 +105,12 @@ if (!class_exists('Agency_Ecommerce_Widget_Validation')) {
                     $updated_value = esc_url_raw($field_value);
                     break;
                 case 'select':
-                    $is_multiple = isset($widget_field['is_multiple']) && (boolean)$widget_field['is_multiple'] ? true : false;
+                    $is_multiple = isset($widget_field['is_multiple']) && (bool) $widget_field['is_multiple'] ? true : false;
 
                     if ($is_multiple) {
+
+                        // Nothing chosen arrives as an empty string.
+                        $field_value = is_array($field_value) ? $field_value : array_filter(array($field_value));
 
                         $array = array_map('sanitize_text_field', wp_unslash($field_value));
 
@@ -120,7 +123,7 @@ if (!class_exists('Agency_Ecommerce_Widget_Validation')) {
                     break;
                 case 'dropdown_categories':
 
-                    $is_multiple = isset($widget_field['args']) && isset($widget_field['args']['multiple']) ? (boolean)($widget_field['args']['multiple']) : false;
+                    $is_multiple = isset($widget_field['args']) && isset($widget_field['args']['multiple']) ? (bool) ($widget_field['args']['multiple']) : false;
 
                     if ($is_multiple) {
 
@@ -138,7 +141,9 @@ if (!class_exists('Agency_Ecommerce_Widget_Validation')) {
                 case 'icon-picker':
                     $updated_value = sanitize_text_field($field_value);
                     $icons = array_keys(agency_ecommerce_font_awesome_icon_list());
-                    $updated_value = in_array($updated_value, $icons) ? $updated_value : '';
+                    // Also icons saved under a Font Awesome 4 name, which the
+                    // current list no longer has but the page still shows.
+                    $updated_value = in_array($updated_value, $icons, true) || preg_match('/^(?:fa[srb]? )?fa-[a-z0-9-]+$/', $updated_value) ? $updated_value : '';
                     break;
                 case 'repeator':
 

@@ -74,7 +74,7 @@ class Agency_Ecommerce_WooCommerce_Hooks
         add_filter('woocommerce_cross_sells_columns', array($this, 'woocommerce_cross_sells_columns'));
 
 
-        $hide_list_grid_view = (boolean)agency_ecommerce_get_option('hide_list_grid_view');
+        $hide_list_grid_view = (bool) agency_ecommerce_get_option('hide_list_grid_view');
 
 
         // Shop List View and Grid View
@@ -82,7 +82,7 @@ class Agency_Ecommerce_WooCommerce_Hooks
             add_action('woocommerce_before_shop_loop', array($this, 'before_shop_loop'), 35);
         }
 
-        $show_product_excerpt = (boolean)agency_ecommerce_get_option('show_product_excerpt');
+        $show_product_excerpt = (bool) agency_ecommerce_get_option('show_product_excerpt');
 
         // Show excerpt or not
         if (!$hide_list_grid_view || $show_product_excerpt) {
@@ -91,7 +91,7 @@ class Agency_Ecommerce_WooCommerce_Hooks
 
         }
 
-        $is_sticky_add_to_cart = (boolean)agency_ecommerce_get_option('sticky_add_to_cart');
+        $is_sticky_add_to_cart = (bool) agency_ecommerce_get_option('sticky_add_to_cart');
 
         if ($is_sticky_add_to_cart) {
             add_action('agency_ecommerce_after_footer', array($this, 'sticky_single_add_to_cart'), 15);
@@ -179,14 +179,7 @@ class Agency_Ecommerce_WooCommerce_Hooks
     public function woocommerce_sidebar()
     {
 
-        $shop_layout = agency_ecommerce_get_option('shop_layout');
-
-        $shop_layout = apply_filters('agency_ecommerce_filter_theme_global_layout', $shop_layout);
-
-        // Include sidebar.
-        if ('no-sidebar' !== $shop_layout) {
-            get_sidebar();
-        }
+        agency_ecommerce_add_sidebar();
     }
 
     public function new_loop_shop_per_page($cols)
@@ -220,9 +213,9 @@ class Agency_Ecommerce_WooCommerce_Hooks
     {
         echo '<div class="ae-list-grid-switcher">';
 
-        echo '<a title="' . esc_attr__('Grid View', 'agency-ecommerce') . '" href="#" data-type="grid" class="ae-grid-view selected"><i class="fa fa-th"></i></a>';
+        echo '<a title="' . esc_attr__('Grid View', 'agency-ecommerce') . '" aria-label="' . esc_attr__('Grid View', 'agency-ecommerce') . '" href="#" role="button" aria-pressed="true" data-type="grid" class="ae-grid-view selected"><i class="fa fa-th" aria-hidden="true"></i></a>';
 
-        echo '<a title="' . esc_attr__('List View', 'agency-ecommerce') . '" href="#" data-type="list" class="ae-list-view"><i class="fa fa-bars"></i></a>';
+        echo '<a title="' . esc_attr__('List View', 'agency-ecommerce') . '" aria-label="' . esc_attr__('List View', 'agency-ecommerce') . '" href="#" role="button" aria-pressed="false" data-type="list" class="ae-list-view"><i class="fa fa-bars" aria-hidden="true"></i></a>';
 
         echo '</div>';
 
@@ -234,7 +227,7 @@ class Agency_Ecommerce_WooCommerce_Hooks
 
         if (is_shop()) {
 
-            $show_product_excerpt = (boolean)agency_ecommerce_get_option('show_product_excerpt');
+            $show_product_excerpt = (bool) agency_ecommerce_get_option('show_product_excerpt');
 
             $woo_shop_excerpt_length = (int)agency_ecommerce_get_option('woo_shop_excerpt_length');
 
@@ -296,7 +289,7 @@ class Agency_Ecommerce_WooCommerce_Hooks
                 <div class="ae-sticky-add-to-cart__content">
                     <?php echo wp_kses_post(woocommerce_get_product_thumbnail()); ?>
                     <div class="ae-sticky-add-to-cart__content-product-info">
-                        <span class="ae-sticky-add-to-cart__content-title"><?php esc_html_e('You&rsquo; re viewing:', 'agency-ecommerce'); ?>
+                        <span class="ae-sticky-add-to-cart__content-title"><?php esc_html_e('You&rsquo;re viewing:', 'agency-ecommerce'); ?>
                             <strong><?php the_title(); ?></strong></span>
                         <span class="ae-sticky-add-to-cart__content-price"><?php echo wp_kses_post($product->get_price_html()); ?></span>
                         <?php echo wp_kses_post(wc_get_rating_html($product->get_average_rating())); ?>

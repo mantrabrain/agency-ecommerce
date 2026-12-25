@@ -29,8 +29,6 @@ class Agency_Ecommerce_About
 
 			self::$_instance->from_plugin = $from_plugin;
 
-			self::$_instance->title = esc_html__('Agency Ecommerce Options', 'agency-ecommerce');
-
 			self::$_instance->setup();
 
 			add_action('admin_menu', array(self::$_instance, 'add_menu'), 5);
@@ -41,6 +39,7 @@ class Agency_Ecommerce_About
 			add_action('agency_ecommerce_about_main', array(self::$_instance, 'box_links'), 15);
 			add_action('agency_ecommerce_about_main', array(self::$_instance, 'premium_features'), 16);
 
+			add_action('agency_ecommerce_about_sidebar', array(self::$_instance, 'box_ambikly'), 5);
 			add_action('agency_ecommerce_about_sidebar', array(self::$_instance, 'box_plugins'), 10);
 			add_action('agency_ecommerce_about_sidebar', array(self::$_instance, 'box_community'), 25);
 			add_action('agency_ecommerce_about_sidebar', array(self::$_instance, 'box_documentation'), 30);
@@ -266,6 +265,9 @@ class Agency_Ecommerce_About
 
 	function add_menu()
 	{
+		// Not when the file loads: translations are not available that early.
+		$this->title = esc_html__('Agency Ecommerce Options', 'agency-ecommerce');
+
 		add_theme_page(
 			$this->title,
 			$this->title,
@@ -392,15 +394,19 @@ class Agency_Ecommerce_About
 	function admin_init()
 	{
 		// Action for copy options.
-		if (isset($_POST['copy_from']) && isset($_POST['copy_to'])) {
-			$from = sanitize_text_field($_POST['copy_from']);
-			$to = sanitize_text_field($_POST['copy_to']);
+		// admin_init also runs for logged-out admin-ajax.php and admin-post.php
+		// requests, so the capability and nonce checks are what protect this.
+		if (isset($_POST['copy_from']) && isset($_POST['copy_to']) && current_user_can('edit_theme_options')) {
+			check_admin_referer('agency_ecommerce_copy_options', 'agency_ecommerce_copy_nonce');
+
+			$from = sanitize_text_field(wp_unslash($_POST['copy_from']));
+			$to = sanitize_text_field(wp_unslash($_POST['copy_to']));
 			if ($from && $to) {
 				$mods = get_option('theme_mods_' . $from);
 				update_option('theme_mods_' . $to, $mods);
 				$url = wp_unslash($_SERVER['REQUEST_URI']);
 				$url = add_query_arg(array('copied' => 1), $url);
-				wp_redirect($url);
+				wp_safe_redirect($url);
 				die();
 			}
 		}
@@ -517,11 +523,49 @@ class Agency_Ecommerce_About
 	}
 
 	/**
+	 * Recommend Ambikly as the store plugin.
+	 *
+	 * @since 2.2.0
+	 */
+	function box_ambikly()
+	{
+		?>
+		<div class="mb-about-box box-plugins box-ambikly">
+			<div class="mb-about-box-top">
+				<span class="dashicons dashicons-cart"></span>
+				<?php esc_html_e('Recommended: Ambikly eCommerce', 'agency-ecommerce'); ?></div>
+
+			<div class="mb-about-box-content">
+				<p><?php esc_html_e('Ambikly is a free store plugin that this theme is built to work with. The header cart, product search, homepage widgets, slider and colors all follow your Ambikly store.', 'agency-ecommerce'); ?></p>
+				<?php if (agency_ecommerce_is_woocommerce_active() && !agency_ecommerce_is_ambikly_active()) { ?>
+					<p><?php esc_html_e('Your store runs on WooCommerce, which this theme supports as before. You do not need both plugins.', 'agency-ecommerce'); ?></p>
+				<?php }
+
+				$this->plugin_button(
+					'ambikly',
+					esc_html__('Ambikly eCommerce', 'agency-ecommerce'),
+					esc_html__('Install Ambikly', 'agency-ecommerce'),
+					esc_html__('Open Ambikly', 'agency-ecommerce'),
+					admin_url('admin.php?page=ambikly')
+				);
+				?>
+			</div>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Display recommend plugins
 	 */
 	function box_plugins()
 	{
-
+		if (class_exists('Mantrabrain_Starter_Sites')) {
+			$view_site_txt = esc_html__('View Site Library / Install Demo', 'agency-ecommerce');
+			$sites_url = add_query_arg(array('page' => 'starter-sites'), admin_url('themes.php'));
+		} else {
+			$view_site_txt = esc_html__('Go to Agency Ecommerce Options', 'agency-ecommerce');
+			$sites_url = add_query_arg(array('page' => 'agency-ecommerce-options'), admin_url('themes.php'));
+		}
 		?>
 		<div class="mb-about-box box-plugins">
 			<div class="mb-about-box-top">
@@ -530,107 +574,70 @@ class Agency_Ecommerce_About
 
 			<div class="mb-about-box-content">
 				<p><?php _e('<strong>Mantra Brain Starter Sites</strong> is free WordPress plugin from which you can import ready made site within few clicks.', 'agency-ecommerce'); ?></p>
-				<?php
-
-				$plugin_slug = 'mantrabrain-starter-sites';
-				$plugin_info = array(
-					'name' => 'mantrabrain-starter-sites',
-					'active_filename' => 'mantrabrain-starter-sites/mantrabrain-starter-sites.php',
-				);
-
-				$plugin_info = wp_parse_args(
-					$plugin_info,
-					array(
-						'name' => '',
-						'active_filename' => '',
-					)
-				);
-				$status = is_dir(WP_PLUGIN_DIR . '/' . $plugin_slug);
-				$button_class = 'install-now';
-				if ($plugin_info['active_filename']) {
-					$active_file_name = $plugin_info['active_filename'];
-				} else {
-					$active_file_name = $plugin_slug . '/' . $plugin_slug . '.php';
-				}
-
-
-				if (class_exists('Mantrabrain_Starter_Sites')) {
-
-					$view_site_txt = esc_html__('View Site Library / Install Demo', 'agency-ecommerce');
-					$sites_url = add_query_arg(
-						array(
-							'page' => 'starter-sites',
-						),
-						admin_url('themes.php')
-					);
-
-				} else {
-
-					$view_site_txt = esc_html__('Go to Agency Ecommerce Options', 'agency-ecommerce');
-					$sites_url = add_query_arg(
-						array(
-							'page' => 'agency-ecommerce-options',
-						),
-						admin_url('admin.php')
-					);
-				}
-
-				if (!is_plugin_active($active_file_name)) {
-					$button_txt = esc_html__('Install Importer Plugin', 'agency-ecommerce');
-					if (!$status) {
-						$install_url = wp_nonce_url(
-							add_query_arg(
-								array(
-									'action' => 'install-plugin',
-									'plugin' => $plugin_slug,
-								),
-								network_admin_url('update.php')
-							),
-							'install-plugin_' . $plugin_slug
-						);
-
-					} else {
-						$install_url = add_query_arg(
-							array(
-								'action' => 'active',
-								'plugin' => ($active_file_name),
-								'plugin_status' => 'all',
-								'paged' => '1',
-								'_wpnonce' => wp_create_nonce('activate-plugin_' . $active_file_name),
-							),
-							network_admin_url('plugins.php')
-						);
-						$button_class = 'activate-now button-primary';
-						$button_txt = esc_html__('Active Now', 'agency-ecommerce');
-					}
-
-					$detail_link = add_query_arg(
-						array(
-							'tab' => 'plugin-information',
-							'plugin' => $plugin_slug,
-							'TB_iframe' => 'true',
-							'width' => '772',
-							'height' => '349',
-
-						),
-						network_admin_url('plugin-install.php')
-					);
-
-					echo '<div class="rcp" data-sites-url="' . esc_url($sites_url) . '" data-view-site-text="' . esc_attr($view_site_txt) . '">';
-					echo '<p class="action-btn plugin-card-' . esc_attr($plugin_slug) . '"><a href="' . esc_url($install_url) . '" data-slug="' . esc_attr($plugin_slug) . '" class="' . esc_attr($button_class) . '">' . $button_txt . '</a></p>'; // WPCS: XSS OK.
-					echo '<a class="plugin-detail thickbox open-plugin-details-modal" href="' . esc_url($detail_link) . '">' . esc_html__('Details', 'agency-ecommerce') . '</a>';
-					echo '</div>';
-				} else {
-					echo '<div class="rcp" data-sites-url="' . esc_url($sites_url) . '" data-view-site-text="' . esc_attr($view_site_txt) . '">';
-					echo '<p ><a href="' . esc_url($sites_url) . '" data-slug="' . esc_attr($plugin_slug) . '" class="view-site-library">' . $view_site_txt . '</a></p>'; // // WPCS: XSS OK.
-					echo '</div>';
-				}
-
-				?>
-
+				<?php $this->plugin_button('mantrabrain-starter-sites', esc_html__('Mantra Brain Starter Sites', 'agency-ecommerce'), esc_html__('Install Importer Plugin', 'agency-ecommerce'), $view_site_txt, $sites_url); ?>
 			</div>
 		</div>
 		<?php
+	}
+
+	/**
+	 * A button that installs, activates or opens a plugin from WordPress.org.
+	 *
+	 * @param string $slug Plugin slug, also the name of its main file.
+	 * @param string $name Plugin name.
+	 * @param string $install_text Button text before it is installed.
+	 * @param string $open_text Link text once it is active.
+	 * @param string $open_url Where that link leads.
+	 * @since 2.2.0
+	 */
+	private function plugin_button($slug, $name, $install_text, $open_text, $open_url)
+	{
+		$file = $slug . '/' . $slug . '.php';
+
+		echo '<div class="rcp" data-sites-url="' . esc_url($open_url) . '" data-view-site-text="' . esc_attr($open_text) . '">';
+
+		if (is_plugin_active($file)) {
+
+			echo '<p><a href="' . esc_url($open_url) . '" data-slug="' . esc_attr($slug) . '" class="view-site-library">' . esc_html($open_text) . '</a></p>';
+
+		} elseif (!current_user_can('install_plugins')) {
+
+			echo '<p>' . esc_html__('Please contact the administrator of this site for help.', 'agency-ecommerce') . '</p>';
+
+		} else {
+
+			if (file_exists(WP_PLUGIN_DIR . '/' . $file)) {
+				$button_url = wp_nonce_url(
+					add_query_arg(array('action' => 'activate', 'plugin' => rawurlencode($file)), self_admin_url('plugins.php')),
+					'activate-plugin_' . $file
+				);
+				$button_class = 'activate-now button button-primary';
+				$button_text = esc_html__('Activate Now', 'agency-ecommerce');
+			} else {
+				$button_url = wp_nonce_url(
+					add_query_arg(array('action' => 'install-plugin', 'plugin' => $slug), self_admin_url('update.php')),
+					'install-plugin_' . $slug
+				);
+				$button_class = 'install-now button';
+				$button_text = $install_text;
+			}
+
+			$detail_url = add_query_arg(
+				array(
+					'tab' => 'plugin-information',
+					'plugin' => $slug,
+					'TB_iframe' => 'true',
+					'width' => '772',
+					'height' => '349',
+				),
+				self_admin_url('plugin-install.php')
+			);
+
+			echo '<p class="action-btn plugin-card-' . esc_attr($slug) . '"><a href="' . esc_url($button_url) . '" data-slug="' . esc_attr($slug) . '" data-plugin="' . esc_attr($file) . '" data-name="' . esc_attr($name) . '" class="' . esc_attr($button_class) . '">' . esc_html($button_text) . '</a></p>';
+			echo '<a class="plugin-detail thickbox open-plugin-details-modal" href="' . esc_url($detail_url) . '">' . esc_html__('Details', 'agency-ecommerce') . '</a>';
+		}
+
+		echo '</div>';
 	}
 
 	function get_plugin_file($plugin_slug)

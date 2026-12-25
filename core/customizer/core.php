@@ -27,7 +27,7 @@ if (!function_exists('agency_ecommerce_get_option')) :
 		$agency_ecommerce_default = agency_ecommerce_get_default_theme_options();
 
 		$default = (isset($agency_ecommerce_default[$key])) ? $agency_ecommerce_default[$key] : '';
-		$theme_options = get_theme_mod('agency_ecommerce_theme_options', $agency_ecommerce_default);
+		$theme_options = (array) get_theme_mod('agency_ecommerce_theme_options', $agency_ecommerce_default);
 		$theme_options = array_merge($agency_ecommerce_default, $theme_options);
 		$value = '';
 
@@ -52,8 +52,40 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 	 */
 	function agency_ecommerce_get_default_theme_options()
 	{
+		static $defaults = array();
+
+		// Translations are not available before after_setup_theme, and the
+		// theme reads a few switches earlier than that. Build once for each
+		// side of it, and once a language.
+		$locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+		$cache_key = did_action('after_setup_theme') ? $locale : 'early';
+
+		if (!isset($defaults[$cache_key])) {
+			$defaults[$cache_key] = agency_ecommerce_build_default_theme_options('early' !== $cache_key);
+		}
+
+		return apply_filters('agency_ecommerce_default_theme_options', $defaults[$cache_key]);
+	}
+
+endif;
+
+if (!function_exists('agency_ecommerce_build_default_theme_options')) :
+
+	/**
+	 * Build the default theme options.
+	 *
+	 * @param bool $translate Whether translations can be loaded yet. Texts are empty when they cannot.
+	 * @return array Default theme options.
+	 * @since 2.2.0
+	 *
+	 */
+	function agency_ecommerce_build_default_theme_options($translate = true)
+	{
 
 		$defaults = array();
+
+		// Design. Classic, so a site from before 2.2.0 keeps its look.
+		$defaults['design_style'] = 'classic';
 
 		//primary color
 		$defaults['primary_color'] = '#0188cc';
@@ -64,15 +96,15 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 		$defaults['top_left_type'] = 'store-info';
 		$defaults['show_social_icons'] = true;
 		$defaults['show_login_logout'] = true;
-		$defaults['login_text'] = esc_html__('Login / Register', 'agency-ecommerce');
+		$defaults['login_text'] = $translate ? esc_html__('Login / Register', 'agency-ecommerce') : '';
 		$defaults['login_icon'] = 'fa fa-user-o';
 		$defaults['show_cart'] = true;
 		$defaults['cart_icon'] = 'fa fa-shopping-cart';
 		$defaults['show_wishlist'] = false;
 		$defaults['wishlist_icon'] = 'fa fa-heart';
 		$defaults['show_top_search'] = true;
-		$defaults['search_products_text'] = esc_html__('Search Products', 'agency-ecommerce');
-		$defaults['select_category_text'] = esc_html__('Select Category', 'agency-ecommerce');
+		$defaults['search_products_text'] = $translate ? esc_html__('Search Products', 'agency-ecommerce') : '';
+		$defaults['select_category_text'] = $translate ? esc_html__('Select Category', 'agency-ecommerce') : '';
 
 		// Mid Header
 
@@ -90,12 +122,12 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 		$defaults['special_menu_show_only_on_hover'] = false;
 		$defaults['special_menu_alignment'] = 'left';
 		$defaults['special_menu_dropdown_enable'] = false;
-		$defaults['special_menu_text'] = esc_html__('Special Menu', 'agency-ecommerce');
+		$defaults['special_menu_text'] = $translate ? esc_html__('Special Menu', 'agency-ecommerce') : '';
 		// Layout.
 		$defaults['enable_sticky_sidebar'] = true;
 		$defaults['global_layout'] = 'right-sidebar';
 		$defaults['excerpt_length'] = 40;
-		$defaults['readmore_text'] = esc_html__('Read More', 'agency-ecommerce');
+		$defaults['readmore_text'] = $translate ? esc_html__('Read More', 'agency-ecommerce') : '';
 
 		// Shop page
 		$defaults['shop_layout'] = 'right-sidebar';
@@ -109,6 +141,11 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 		$defaults['hide_list_grid_view'] = false;
 
 
+		// Ambikly store
+		$defaults['store_platform'] = 'auto';
+		$defaults['ambikly_shop_layout'] = 'no-sidebar';
+		$defaults['ambikly_match_colors'] = true;
+
 		// Product Single
 		$defaults['sticky_add_to_cart'] = true;
 		$defaults['sticky_add_to_cart_position'] = 'top';
@@ -121,15 +158,15 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 		// Cart options
 		$defaults['woo_cart_template'] = 'ae-cart-tmpl-1';
 		$defaults['woo_cart_sidebar'] = 'no-sidebar';
-		$defaults['woo_continue_shopping_text'] = esc_html__('Continue Shopping', 'agency-ecommerce');
+		$defaults['woo_continue_shopping_text'] = $translate ? esc_html__('Continue Shopping', 'agency-ecommerce') : '';
 
 		// Footer.
-		$defaults['copyright_text'] = esc_html__('Copyright &copy; All rights reserved.', 'agency-ecommerce');
+		$defaults['copyright_text'] = $translate ? esc_html__('Copyright &copy; All rights reserved.', 'agency-ecommerce') : '';
 
 		// Breadcrumb.
 		$defaults['breadcrumb_type'] = 'advanced';
 		$defaults['show_page_title_on_breadcrumb'] = true;
-		$defaults['breadcrumb_text'] = esc_html__('Home', 'agency-ecommerce');
+		$defaults['breadcrumb_text'] = $translate ? esc_html__('Home', 'agency-ecommerce') : '';
 		$defaults['breadcrumb_background_image'] = '';
 		$defaults['override_background_by_featured_image'] = true;
 		$defaults['make_parallax_background_breadcrumb'] = true;
@@ -137,9 +174,9 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 
 		// 404
 
-		$defaults['404_page_title'] = esc_html__('Oops! That page can&rsquo;t be found.', 'agency-ecommerce');
+		$defaults['404_page_title'] = $translate ? esc_html__('Oops! That page can&rsquo;t be found.', 'agency-ecommerce') : '';
 
-		$defaults['404_page_content'] = esc_html__('It looks like nothing was found at this location. Maybe try a search?', 'agency-ecommerce');
+		$defaults['404_page_content'] = $translate ? esc_html__('It looks like nothing was found at this location. Maybe try a search?', 'agency-ecommerce') : '';
 
 		// accessiblity options
 
@@ -161,7 +198,7 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 
 		// End of social optiosn
 
-		return apply_filters('agency_ecommerce_default_theme_options', $defaults);
+		return $defaults;
 	}
 
 endif;
