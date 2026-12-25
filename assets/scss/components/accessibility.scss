@@ -51,3 +51,7 @@ input[type="submit"]:focus,
   -moz-outline-radius: inherit !important;
 
 }
+/* Older browsers do not know this element. */
+search {
+  display: block;
+}

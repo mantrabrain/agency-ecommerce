@@ -299,11 +299,12 @@ if (!function_exists('agency_ecommerce_product_searchbox')) {
 			$search_products_text = !empty($search_products_text) ? $search_products_text : _x('Search Products &hellip;', 'placeholder', 'agency-ecommerce');
 			$select_category_text = !empty($select_category_text) ? $select_category_text : __('Select Category', 'agency-ecommerce');
 
+			ob_start();
 			?>
 
-			<div class="product-search-wrapper">
+			<search class="product-search-wrapper">
 
-				<form role="search" method="get" action="<?php echo esc_url($form['action']); ?>">
+				<form method="get" action="<?php echo esc_url($form['action']); ?>">
 					<?php foreach ($form['hidden'] as $name => $value) { ?>
 						<input type="hidden" name="<?php echo esc_attr($name); ?>" value="<?php echo esc_attr($value); ?>"/>
 					<?php } ?>
@@ -330,8 +331,18 @@ if (!function_exists('agency_ecommerce_product_searchbox')) {
 				</form>
 
 
-			</div> <!-- .product-search-wrapper -->
-		<?php } ?>
+			</search> <!-- .product-search-wrapper -->
+			<?php
+
+			/**
+			 * The product search form of the header.
+			 *
+			 * @param string $html The form.
+			 * @param array $form What it was made from, see agency_ecommerce_product_search_form_data().
+			 * @since 2.2.0
+			 */
+			echo apply_filters('agency_ecommerce_product_search_form', ob_get_clean(), $form); // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped above.
+		} ?>
 
 		</div><?php
 	}

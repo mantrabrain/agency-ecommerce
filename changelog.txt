@@ -6,6 +6,7 @@
 * Added - Ambikly in the recommended plugins and on the theme options page
 * Added - Modern design, under Theme Options > Design Style. New sites start with it; sites that already use the theme keep the Classic design until they choose Modern
 * Added - Plugins can add a design with the agency_ecommerce_designs filter
+* Added - The product search form of the header can be changed with the agency_ecommerce_product_search_form filter
 * Fixed - A shared Customizer preview stopped with an error for visitors who were not signed in
 * Added - Shop list view for Ambikly with category, description and stock, and a clearer grid view
 * Added - Landing Page template and nine block patterns for home, about, contact and help pages
