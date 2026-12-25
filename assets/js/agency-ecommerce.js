@@ -72,6 +72,11 @@
 					meanRevealPosition: isRtl ? 'left' : 'right',
 					meanMenuOpen: '<span></span><span></span><span></span>'
 				});
+				// The button only holds three lines, so its name is given here.
+				var menuLabel = $('#main-nav').attr('data-menu-label');
+				if (menuLabel) {
+					$('.meanmenu-reveal').attr({'aria-label': menuLabel, 'role': 'button'});
+				}
 				$this.initScrollToTop();
 
 				$this.initCategoryMenu();

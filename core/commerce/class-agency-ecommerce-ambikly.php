@@ -210,6 +210,10 @@ if (!class_exists('Agency_Ecommerce_Ambikly')) :
                 return $needed;
             }
 
+            if ((is_404() || is_search()) && agency_ecommerce_is_modern()) {
+                return true;
+            }
+
             $home = array(
                 'home-page-fullwidth-before-widget-area',
                 'home-page-widget-area',

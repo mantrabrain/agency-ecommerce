@@ -27,6 +27,8 @@ get_header(); ?>
                     <?php get_search_form(); ?>
 
                 </div><!-- .page-content -->
+
+                <?php get_template_part('template-parts/store', '404'); ?>
             </section><!-- .error-404 -->
 
         </main><!-- #main -->

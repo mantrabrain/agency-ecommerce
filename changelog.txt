@@ -26,6 +26,12 @@
 * Improved - Header on phones and tablets, product details under the add to cart button, prices with a struck amount
 * Improved - Empty sidebars no longer leave a blank column; product widgets and sliders without products, and social icons without a link, are no longer shown to visitors
 * Improved - One main heading per page, labels for icon links, keyboard focus and reduced motion
+* Added - With Ambikly in the Modern design, the site search shows matching products first, and the page not found offers categories and products
+* Fixed - The site's name showed through the cart and filter panels on phones
+* Added - Contact and plan comparison styles for the landing page sections
+* Improved - Underlined links in section text and clearer breadcrumb colors in the Modern design
+* Fixed - The text of light store buttons turned white on hover
+* Improved - Text stays readable while Google fonts load; the menu button on phones has a name for screen readers
 * Improved - The primary color is a CSS variable, --ae-primary; minified scripts are loaded unless SCRIPT_DEBUG is on
 
 = 2.1.4 | 2026/08/23 =

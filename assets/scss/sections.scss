@@ -596,3 +596,84 @@ body:not(.ae-landing) .entry-content > .ae-cta.ae-section:last-child {
     --ae-gutter: 20px;
   }
 }
+
+/* Free and Pro side by side: pictures with a caption, and a table. */
+.ae-plans-cards {
+  .wp-block-columns {
+    gap: 24px;
+    margin: 0;
+  }
+  .wp-block-image {
+    margin: 0 0 18px;
+  }
+  .wp-block-image img {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--ae-line);
+    border-radius: 4px;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    object-position: top;
+    width: 100%;
+  }
+  h3.wp-block-heading {
+    margin: 0 0 6px;
+  }
+  p {
+    color: var(--ae-body);
+    margin: 0;
+  }
+}
+.ae-plans h1.wp-block-heading,
+.ae-contact h1.wp-block-heading {
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.ae-section.ae-plans-table {
+  padding-bottom: clamp(56px, 7vw, 96px) !important;
+  padding-top: 0 !important;
+}
+.ae-plans-table .wp-block-table {
+  margin: 0;
+  overflow-x: auto;
+  table {
+    border: 0;
+    border-collapse: collapse;
+    margin: 0;
+    width: 100%;
+  }
+  thead {
+    border-bottom: 2px solid var(--ae-ink);
+  }
+  th,
+  td {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ae-line);
+    color: var(--ae-ink);
+    padding: 16px 16px 16px 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  td + td {
+    color: var(--ae-body);
+  }
+  th:first-child,
+  td:first-child {
+    width: 56%;
+  }
+}
+.ae-contact h2.wp-block-heading {
+  font-size: 20px;
+  margin: 28px 0 6px;
+}
+
+/* A link inside a sentence is underlined, not only coloured. */
+.ae-facts p > a:not([class]),
+.ae-section .wp-block-column > p > a:not([class]),
+.ae-split p > a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

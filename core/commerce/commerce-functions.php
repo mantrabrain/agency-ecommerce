@@ -278,6 +278,7 @@ if (!function_exists('agency_ecommerce_ambikly_products')) :
      *     @type int    $number     How many.
      *     @type array  $categories Ambikly category ids; empty for all.
      *     @type string $type       latest, featured or sale.
+     *     @type string $search     Words to look for.
      * }
      * @return array Rows with at least id, name, slug and image.
      * @since 2.2.0
@@ -288,7 +289,7 @@ if (!function_exists('agency_ecommerce_ambikly_products')) :
             return array();
         }
 
-        $args = wp_parse_args($args, array('number' => 6, 'categories' => array(), 'type' => 'latest'));
+        $args = wp_parse_args($args, array('number' => 6, 'categories' => array(), 'type' => 'latest', 'search' => ''));
         $number = min(100, max(1, absint($args['number'])));
         $categories = array_filter(array_map('absint', (array) $args['categories']));
 
@@ -304,6 +305,10 @@ if (!function_exists('agency_ecommerce_ambikly_products')) :
             $query['featured'] = 1;
         } elseif ('sale' === $args['type']) {
             $query['on_sale'] = 1;
+        }
+
+        if ('' !== trim((string) $args['search'])) {
+            $query['search'] = trim((string) $args['search']);
         }
 
         // The store's own rule for leaving sold-out products off the shop.
@@ -404,6 +409,42 @@ if (!function_exists('agency_ecommerce_current_sidebar')) :
             || in_array(agency_ecommerce_ambikly_page(), array('shop', 'product'), true);
 
         return apply_filters('agency_ecommerce_current_sidebar', $is_shop ? 'shop-sidebar' : 'sidebar-1');
+    }
+
+endif;
+
+if (!function_exists('agency_ecommerce_ambikly_grid')) :
+
+    /**
+     * Ambikly's own product cards, for pages of the theme that show products.
+     *
+     * @param array $args See agency_ecommerce_ambikly_products().
+     * @return string HTML, empty when there is nothing to show.
+     * @since 2.2.0
+     */
+    function agency_ecommerce_ambikly_grid($args)
+    {
+        if (!agency_ecommerce_is_ambikly_active() || !WP_Block_Type_Registry::get_instance()->is_registered('ambikly/product-grid')) {
+            return '';
+        }
+
+        $ids = wp_list_pluck(agency_ecommerce_ambikly_products($args), 'id');
+
+        if (empty($ids)) {
+            return '';
+        }
+
+        return render_block(array(
+            'blockName' => 'ambikly/product-grid',
+            'attrs' => array(
+                'ids' => implode(',', array_map('absint', $ids)),
+                'columns' => 4,
+                'perPage' => count($ids),
+            ),
+            'innerBlocks' => array(),
+            'innerHTML' => '',
+            'innerContent' => array(),
+        ));
     }
 
 endif;

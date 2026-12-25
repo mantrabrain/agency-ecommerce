@@ -101,7 +101,8 @@ class Agency_Ecommerce_Bottom_Header_Hooks
                 } ?>
             </div><!-- .site-branding -->
 
-            <div id="main-nav" class="clear-fix">
+            <div id="main-nav" class="clear-fix"
+                 data-menu-label="<?php esc_attr_e('Menu', 'agency-ecommerce'); ?>">
                 <nav id="site-navigation" class="main-navigation" role="navigation">
                     <div class="wrap-menu-content">
                         <?php

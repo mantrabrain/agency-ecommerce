@@ -392,9 +392,10 @@
     clear: inherit;
     float: left;
   }
+  /* Above the header, and below a cart or filter panel that slides over it. */
   .site-branding {
     position: relative;
-    z-index: 99999999;
+    z-index: 99;
   }
 }
 

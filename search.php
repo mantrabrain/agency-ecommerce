@@ -13,6 +13,10 @@ get_header(); ?>
 		<main id="main" class="site-main" role="main">
 
 		<?php
+		$agency_ecommerce_grid = agency_ecommerce_is_modern() && ! is_paged() ? agency_ecommerce_ambikly_grid( array( 'number' => 8, 'search' => get_search_query( false ) ) ) : '';
+
+		get_template_part( 'template-parts/store', 'search', array( 'grid' => $agency_ecommerce_grid ) );
+
 		if ( have_posts() ) : ?>
 
 			<?php
@@ -25,7 +29,7 @@ get_header(); ?>
 
 			the_posts_pagination();
 
-		else :
+		elseif ( ! $agency_ecommerce_grid ) :
 
 			get_template_part( 'template-parts/content', 'none' );
 
