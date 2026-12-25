@@ -677,3 +677,376 @@ body:not(.ae-landing) .entry-content > .ae-cta.ae-section:last-child {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* A small line above a heading. */
+.ae-section p.ae-kicker {
+  color: var(--ae-primary, #0188cc);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+/* What customers wrote. The quotes line up at the top, the names below. */
+.ae-quotes {
+  h2.wp-block-heading {
+    margin-bottom: 28px;
+  }
+  .wp-block-columns {
+    align-items: stretch !important;
+    gap: 24px;
+    margin: 0;
+  }
+  .wp-block-quote.wp-block-quote {
+    background: #fff;
+    border: 0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin: 0;
+    padding: 32px;
+    &::before, &::after {
+      content: none;
+    }
+    p {
+      color: var(--ae-ink);
+      font-size: 18px;
+      font-style: normal;
+      line-height: 1.6;
+      margin: 0 0 24px;
+    }
+    cite {
+      color: var(--ae-muted);
+      display: block;
+      font-size: 15px;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0;
+      margin: auto 0 0;
+      text-transform: none;
+    }
+  }
+}
+
+/* One product, with its reasons in a list. */
+.ae-focus .wp-block-image img {
+  aspect-ratio: 1;
+}
+
+/* Numbered steps joined by a line. */
+.ae-steps {
+  counter-reset: ae-step;
+  h2.wp-block-heading {
+    margin-bottom: 32px;
+  }
+  .wp-block-columns {
+    gap: 32px;
+    margin: 0;
+  }
+  .wp-block-column {
+    counter-increment: ae-step;
+    position: relative;
+    &::before {
+      align-items: center;
+      background: var(--ae-ink);
+      border-radius: 50%;
+      color: #fff;
+      content: counter(ae-step);
+      display: flex;
+      font-size: 17px;
+      font-weight: 600;
+      height: 44px;
+      justify-content: center;
+      margin-bottom: 20px;
+      width: 44px;
+    }
+    &:not(:last-child)::after {
+      background: var(--ae-line);
+      content: "";
+      height: 1px;
+      left: 60px;
+      position: absolute;
+      right: -16px;
+      top: 22px;
+    }
+  }
+  p {
+    margin: 0;
+    max-width: 26em;
+  }
+}
+
+/* Names of brands. */
+.ae-brands.ae-section {
+  border-bottom: 1px solid var(--ae-line);
+  border-top: 1px solid var(--ae-line);
+  padding-bottom: 36px !important;
+  padding-top: 36px !important;
+  h2.wp-block-heading {
+    color: var(--ae-muted);
+    font-size: 15px;
+    letter-spacing: 0;
+    margin: 0 0 18px;
+  }
+  .ae-brands__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px clamp(28px, 5vw, 72px);
+    justify-content: space-between;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    color: var(--ae-ink);
+    font-size: clamp(20px, 1.9vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    &::before {
+      content: none;
+    }
+  }
+}
+
+/* One line across the page. */
+.ae-notice.ae-section.ae-section {
+  background: var(--ae-ink);
+  padding-bottom: 16px !important;
+  padding-top: 16px !important;
+  p {
+    color: #fff;
+    margin: 0;
+    text-align: center;
+  }
+  a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+body:not(.ae-landing) .entry-content > .ae-notice.ae-section.ae-section {
+  border-radius: 4px;
+  margin-bottom: 40px;
+  padding: 16px 24px !important;
+}
+
+/* Sections with a background or lines keep room inside an ordinary page. */
+body:not(.ae-landing) .entry-content > .ae-section--soft.ae-section.ae-section {
+  border-radius: 4px;
+  margin-bottom: 64px;
+  padding: clamp(24px, 3vw, 40px) !important;
+}
+body:not(.ae-landing) .entry-content > .ae-brands.ae-section.ae-section {
+  margin-bottom: 64px;
+  padding: 28px 0 !important;
+}
+
+/* Similar products side by side. */
+.ae-compare h2.wp-block-heading {
+  margin-bottom: 20px;
+}
+
+/*--------------------------------------------------------------
+ ## Block styles, chosen in the editor's Styles panel
+ --------------------------------------------------------------*/
+.wp-block-button.is-style-ae-link.is-style-ae-link .wp-block-button__link {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ae-ink);
+  font-weight: 600;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  &:hover, &:focus {
+    background: none;
+    color: var(--ae-primary, #0188cc);
+  }
+}
+
+ul.is-style-ae-ticks.is-style-ae-ticks {
+  list-style: none;
+  margin: 0 0 1.5em !important;
+  max-width: none;
+  padding: 0 !important;
+  li {
+    color: var(--ae-ink);
+    line-height: 1.5;
+    list-style: none;
+    margin: 0;
+    padding: 7px 0 7px 32px;
+    position: relative;
+    &::before {
+      border: solid var(--ae-primary, #0188cc);
+      border-width: 0 2px 2px 0;
+      content: "";
+      height: 12px;
+      left: 6px;
+      position: absolute;
+      top: 10px;
+      transform: rotate(45deg);
+      width: 6px;
+    }
+  }
+}
+
+:is(ul, ol).is-style-ae-plain.is-style-ae-plain {
+  list-style: none;
+  margin: 0 0 1.5em !important;
+  max-width: none;
+  padding: 0 !important;
+  li {
+    border-bottom: 1px solid var(--ae-line);
+    line-height: 1.5;
+    list-style: none;
+    margin: 0;
+    padding: 12px 0;
+    &::before {
+      content: none;
+    }
+  }
+}
+
+.wp-block-table.is-style-ae-lines {
+  margin: 0 0 1.5em;
+  overflow-x: auto;
+  table {
+    border: 0;
+    border-collapse: collapse;
+    margin: 0;
+    min-width: 560px;
+    width: 100%;
+  }
+  thead {
+    border: 0;
+  }
+  th, td {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--ae-line);
+    color: var(--ae-body);
+    line-height: 1.45;
+    padding: 16px 16px 16px 0;
+    text-align: start;
+    vertical-align: top;
+  }
+  th {
+    border-bottom: 2px solid var(--ae-ink);
+    color: var(--ae-ink);
+    font-weight: 600;
+  }
+  td:first-child {
+    color: var(--ae-ink);
+    font-weight: 600;
+  }
+}
+
+.wp-block-quote.is-style-ae-large.is-style-ae-large {
+  background: none;
+  border: 0;
+  margin: 0 0 1.5em;
+  padding: 0;
+  &::before, &::after {
+    content: none;
+  }
+  p {
+    color: var(--ae-ink);
+    font-size: clamp(24px, 2.6vw, 36px);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  cite {
+    color: var(--ae-muted);
+    display: block;
+    font-size: 16px;
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+.wp-block-image:is(.is-style-ae-portrait, .is-style-ae-square) img {
+  aspect-ratio: 4 / 5;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+.wp-block-image.is-style-ae-square img {
+  aspect-ratio: 1;
+}
+
+.wp-block-group:is(.is-style-ae-panel, .is-style-ae-frame) {
+  background: var(--ae-soft);
+  border-radius: 4px;
+  box-sizing: border-box;
+  margin-bottom: 1.5em;
+  padding: clamp(22px, 3vw, 40px);
+  > :last-child,
+  > .wp-block-group__inner-container > :last-child {
+    margin-bottom: 0;
+  }
+}
+.wp-block-group.is-style-ae-frame {
+  background: none;
+  border: 1px solid var(--ae-line);
+}
+
+.wp-block-separator.is-style-ae-short.is-style-ae-short {
+  background: var(--ae-ink);
+  border: 0;
+  height: 2px;
+  margin: 2em 0;
+  max-width: none;
+  opacity: 1;
+  width: 56px;
+  &::before, &::after {
+    content: none;
+  }
+}
+
+@media (max-width: 781px) {
+  .ae-steps .wp-block-column {
+    min-height: 44px;
+    padding-left: 64px;
+    &::before {
+      left: 0;
+      margin: 0;
+      position: absolute;
+      top: 0;
+    }
+    &:not(:last-child)::after {
+      bottom: -32px;
+      height: auto;
+      left: 22px;
+      right: auto;
+      top: 52px;
+      width: 1px;
+    }
+  }
+  .ae-brands.ae-section .ae-brands__list {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .wp-block-table.is-style-ae-lines {
+    table {
+      font-size: 15px;
+      min-width: 0;
+    }
+    th, td {
+      padding: 12px 8px 12px 0;
+    }
+  }
+}

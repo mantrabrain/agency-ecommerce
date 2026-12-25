@@ -213,6 +213,44 @@ if (!function_exists('agency_ecommerce_pattern_setup')) :
 endif;
 add_action('init', 'agency_ecommerce_pattern_setup', 9);
 
+if (!function_exists('agency_ecommerce_block_styles')) :
+
+    /**
+     * Looks to choose from in the Styles panel of WordPress's own blocks.
+     * Their CSS is in assets/scss/sections.scss.
+     *
+     * @since 2.2.0
+     */
+    function agency_ecommerce_block_styles()
+    {
+        if (!function_exists('register_block_style')) {
+            return;
+        }
+
+        $styles = array(
+            array('core/button', 'ae-link', __('Text link', 'agency-ecommerce')),
+            array('core/list', 'ae-ticks', __('Ticks', 'agency-ecommerce')),
+            array('core/list', 'ae-plain', __('Lines, no bullets', 'agency-ecommerce')),
+            array('core/table', 'ae-lines', __('Thin lines', 'agency-ecommerce')),
+            array('core/quote', 'ae-large', __('Large', 'agency-ecommerce')),
+            array('core/image', 'ae-portrait', __('Portrait', 'agency-ecommerce')),
+            array('core/image', 'ae-square', __('Square', 'agency-ecommerce')),
+            array('core/group', 'ae-panel', __('Soft panel', 'agency-ecommerce')),
+            array('core/group', 'ae-frame', __('Thin frame', 'agency-ecommerce')),
+            array('core/separator', 'ae-short', __('Short', 'agency-ecommerce')),
+        );
+
+        foreach ($styles as $style) {
+            register_block_style($style[0], array(
+                'name' => $style[1],
+                'label' => $style[2],
+            ));
+        }
+    }
+
+endif;
+add_action('init', 'agency_ecommerce_block_styles');
+
 if (!function_exists('agency_ecommerce_drop_store_patterns')) :
 
     /**
@@ -246,7 +284,12 @@ if (!function_exists('agency_ecommerce_editor_styles')) :
     function agency_ecommerce_editor_styles()
     {
         add_theme_support('editor-styles');
-        add_theme_support('responsive-embeds');
+
+        // A site on Classic keeps the size its videos have now.
+        if (agency_ecommerce_is_tidy()) {
+            add_theme_support('responsive-embeds');
+        }
+
         add_editor_style('assets/css/sections.css');
     }
 

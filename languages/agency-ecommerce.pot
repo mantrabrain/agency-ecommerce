@@ -1,39 +1,67 @@
-# <!=Copyright (C) 2026 mantrabrain
-# This file is distributed under the GNU General Public License v2 or later.=!>
+# Copyright (C) 2026 mantrabrain
+# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Agency Ecommerce 2.2.0\n"
-"Report-Msgid-Bugs-To: mantrabrain@gmail.com\n"
-"POT-Creation-Date: 2026-12-25 08:57:48+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/agency-ecommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
-"X-Generator: grunt-wp-i18n 1.0.3\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-25T10:56:44+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: agency-ecommerce\n"
 
-#: core/customizer/sections/shop-page-options.php:65
-msgid "2"
+#. Theme Name of the theme
+#: style.css
+#: core/design.php:208
+#: core/info/about/class-agency-ecommerce-about.php:360
+msgid "Agency Ecommerce"
 msgstr ""
 
-#: core/customizer/sections/shop-page-options.php:66
-msgid "3"
+#. Theme URI of the theme
+#: style.css
+msgid "https://mantrabrain.com/themes/agency-ecommerce/"
 msgstr ""
 
-#: core/customizer/sections/shop-page-options.php:67
-msgid "4"
+#. Description of the theme
+#: style.css
+msgid "Agency Ecommerce is a powerful, dynamic and highly customized WordPress multipurpose WooCommerce compatible e-commerce theme. This theme is fully compatible with the Ambikly eCommerce plugin and with the most popular WordPress ecommerce plugin WooCommerce, and it is widget based theme and have many advanced widgets for online store. Sticky sidebars, header navigation, flexible header and footer, flexible sidebar options, WooCommerce cart and checkout template, advance slider widget, WooCommerce product and category widget are main feature of this theme. Besides that this theme is fully mobile responsive and fully translation ready with  a lot of customization options . You can make different type of online store using this theme, for example: fashion store, sport shop, baby store, jewelry store, kitchen online shop, food selling website, different type of toy store, digital product store, affiliate store and any kind of product selling site. You can check theme details and demo from here. ( Details:  https://mantrabrain.com/themes/agency-ecommerce/ ), ( Demo: https://demo.mantrabrain.com/agency-ecommerce/ )"
 msgstr ""
 
-#: comments.php:41 comments.php:62
+#. Author of the theme
+#: style.css
+msgid "mantrabrain"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://www.mantrabrain.com/"
+msgstr ""
+
+#. translators: 1: number of comments, 2: post title
+#: comments.php:32
+#, php-format
+msgctxt "comments title"
+msgid "%1$s thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:41
+#: comments.php:62
 msgid "Comment navigation"
 msgstr ""
 
-#: comments.php:44 comments.php:65
+#: comments.php:44
+#: comments.php:65
 msgid "Older Comments"
 msgstr ""
 
-#: comments.php:45 comments.php:66
+#: comments.php:45
+#: comments.php:66
 msgid "Newer Comments"
 msgstr ""
 
@@ -84,9 +112,7 @@ msgid "Homepage Full Width (Before HomePage Widget Area)"
 msgstr ""
 
 #: core/class-agency-ecommerce-widgets.php:71
-msgid ""
-"Add widgets here to appear (full width )in before Home Page Widget Area. "
-"Some Specific widget will support full widget."
+msgid "Add widgets here to appear (full width )in before Home Page Widget Area. Some Specific widget will support full widget."
 msgstr ""
 
 #: core/class-agency-ecommerce-widgets.php:78
@@ -110,16 +136,15 @@ msgid "Homepage Full Width (After HomePage Sidebar."
 msgstr ""
 
 #: core/class-agency-ecommerce-widgets.php:98
-msgid ""
-"Add widgets here to appear (full width )in after Home Page Sidebar widget "
-"area. Some Specific widget will support full widget."
+msgid "Add widgets here to appear (full width )in after Home Page Sidebar widget area. Some Specific widget will support full widget."
 msgstr ""
 
+#. translators: 1: footer id
 #: core/class-agency-ecommerce-widgets.php:106
 #: core/class-agency-ecommerce-widgets.php:115
 #: core/class-agency-ecommerce-widgets.php:124
 #: core/class-agency-ecommerce-widgets.php:133
-#. translators: 1: footer id
+#, php-format
 msgid "Top Footer %d"
 msgstr ""
 
@@ -135,46 +160,52 @@ msgstr ""
 msgid "Font Awesome"
 msgstr ""
 
-#: core/customizer/core.php:99
+#: core/customizer/core.php:100
 msgid "Login / Register"
 msgstr ""
 
-#: core/customizer/core.php:106
+#: core/customizer/core.php:107
 msgid "Search Products"
 msgstr ""
 
-#: core/customizer/core.php:107 core/helper/helper-main.php:294
+#: core/customizer/core.php:108
+#: core/helper/helper-main.php:300
 msgid "Select Category"
 msgstr ""
 
-#: core/customizer/core.php:125
+#: core/customizer/core.php:126
 #: core/customizer/sections/bottom-header-options.php:48
 msgid "Special Menu"
 msgstr ""
 
-#: core/customizer/core.php:130
+#: core/customizer/core.php:131
 msgid "Read More"
 msgstr ""
 
-#: core/customizer/core.php:161
+#: core/customizer/core.php:162
 msgid "Continue Shopping"
 msgstr ""
 
-#: core/customizer/core.php:164
+#: core/customizer/core.php:165
 msgid "Copyright &copy; All rights reserved."
 msgstr ""
 
-#: core/customizer/core.php:169 core/template-functions.php:302
-#: core/vendor/breadcrumbs/breadcrumbs.php:266
+#: core/customizer/core.php:170
+#: core/template-functions.php:308
+#: core/template-functions.php:332
 msgid "Home"
 msgstr ""
 
-#: core/customizer/core.php:177
+#: core/customizer/core.php:178
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
-#: core/customizer/core.php:179
+#: core/customizer/core.php:180
 msgid "It looks like nothing was found at this location. Maybe try a search?"
+msgstr ""
+
+#: core/customizer/sections.php:18
+msgid "Theme Options"
 msgstr ""
 
 #: core/customizer/sections/404-options.php:5
@@ -206,9 +237,7 @@ msgid "Store used by the header and slider"
 msgstr ""
 
 #: core/customizer/sections/ambikly-options.php:23
-msgid ""
-"WooCommerce and Ambikly are both active. This decides which one the cart, "
-"product search, account link and featured slider use."
+msgid "WooCommerce and Ambikly are both active. This decides which one the cart, product search, account link and featured slider use."
 msgstr ""
 
 #: core/customizer/sections/ambikly-options.php:28
@@ -225,10 +254,7 @@ msgid "Ambikly"
 msgstr ""
 
 #: core/customizer/sections/ambikly-options.php:46
-msgid ""
-"For the shop and product pages. Ambikly shows its own product filters "
-"beside the products when there is no sidebar. The sidebar appears once the "
-"Shop Sidebar widget area has widgets."
+msgid "For the shop and product pages. Ambikly shows its own product filters beside the products when there is no sidebar. The sidebar appears once the Shop Sidebar widget area has widgets."
 msgstr ""
 
 #: core/customizer/sections/ambikly-options.php:51
@@ -260,9 +286,7 @@ msgid "Use the theme's primary color and corners"
 msgstr ""
 
 #: core/customizer/sections/ambikly-options.php:68
-msgid ""
-"A color or corner size changed in Ambikly's Storefront Appearance settings "
-"is kept."
+msgid "A color or corner size changed in Ambikly's Storefront Appearance settings is kept."
 msgstr ""
 
 #: core/customizer/sections/bottom-header-options.php:7
@@ -336,9 +360,7 @@ msgid "Show Special Menu only on hover on homepage."
 msgstr ""
 
 #: core/customizer/sections/bottom-header-options.php:128
-msgid ""
-"Show only on hover on homepage. If you uncheck this, special menu will show "
-"always on homepage."
+msgid "Show only on hover on homepage. If you uncheck this, special menu will show always on homepage."
 msgstr ""
 
 #: core/customizer/sections/bottom-header-options.php:146
@@ -390,9 +412,7 @@ msgid "Override background by featured image"
 msgstr ""
 
 #: core/customizer/sections/breadcrumb-options.php:100
-msgid ""
-"This option allows you to override above background image by featured image "
-"( if available )."
+msgid "This option allows you to override above background image by featured image ( if available )."
 msgstr ""
 
 #: core/customizer/sections/breadcrumb-options.php:118
@@ -409,10 +429,15 @@ msgid "Design Style"
 msgstr ""
 
 #: core/customizer/sections/design-options.php:21
-msgid ""
-"Modern has a calmer header, larger type and more space. Classic is the "
-"design from before version 2.2.0. Your content and settings stay the same "
-"in both."
+msgid "Modern has a calmer header, larger type and more space. Classic is the design from before version 2.2.0. Your content and settings stay the same in both."
+msgstr ""
+
+#: core/customizer/sections/design-options.php:37
+msgid "Classic: use the layout corrections"
+msgstr ""
+
+#: core/customizer/sections/design-options.php:38
+msgid "A shorter header on phones, no blank column beside an empty sidebar, and nothing shown for sliders, product widgets and social icons that have no content. Modern always has these."
 msgstr ""
 
 #: core/customizer/sections/footer-options.php:5
@@ -505,9 +530,7 @@ msgstr ""
 
 #: core/customizer/sections/mid-header-options.php:148
 #: core/customizer/sections/top-header-options.php:309
-msgid ""
-"You can change search text from Customizing ▸ Theme Options ▸Search Text "
-"Options"
+msgid "You can change search text from Customizing ▸ Theme Options ▸Search Text Options"
 msgstr ""
 
 #: core/customizer/sections/other-extra-options.php:16
@@ -527,9 +550,7 @@ msgid "Sticky add to cart"
 msgstr ""
 
 #: core/customizer/sections/product-single-page-options.php:21
-msgid ""
-"This option allows you to show/hide sticky add to cart on product single "
-"page."
+msgid "This option allows you to show/hide sticky add to cart on product single page."
 msgstr ""
 
 #: core/customizer/sections/product-single-page-options.php:38
@@ -588,6 +609,18 @@ msgstr ""
 msgid "Number of products shown per row"
 msgstr ""
 
+#: core/customizer/sections/shop-page-options.php:65
+msgid "2"
+msgstr ""
+
+#: core/customizer/sections/shop-page-options.php:66
+msgid "3"
+msgstr ""
+
+#: core/customizer/sections/shop-page-options.php:67
+msgid "4"
+msgstr ""
+
 #: core/customizer/sections/shop-page-options.php:81
 msgid "Disable Product Sorting Option"
 msgstr ""
@@ -608,13 +641,15 @@ msgstr ""
 msgid "Social Icons"
 msgstr ""
 
-#: core/customizer/sections/social-options.php:28
 #. translators: 1: Social icon link id
+#: core/customizer/sections/social-options.php:28
+#, php-format
 msgid "Social Icon Link - %d"
 msgstr ""
 
-#: core/customizer/sections/social-options.php:49
 #. translators: 1: Icon text id
+#: core/customizer/sections/social-options.php:49
+#, php-format
 msgid "Icon Text - %d"
 msgstr ""
 
@@ -672,9 +707,7 @@ msgid "Show Social Icons"
 msgstr ""
 
 #: core/customizer/sections/top-header-options.php:147
-msgid ""
-"(Go to Appearance >> Customize >>  Social Options and add your social links "
-"there.)"
+msgid "(Go to Appearance >> Customize >>  Social Options and add your social links there.)"
 msgstr ""
 
 #: core/customizer/sections/top-header-options.php:164
@@ -727,10 +760,6 @@ msgstr ""
 msgid "Checkout Sidebar"
 msgstr ""
 
-#: core/customizer/sections.php:18
-msgid "Theme Options"
-msgstr ""
-
 #: core/design.php:26
 msgid "Modern"
 msgstr ""
@@ -739,39 +768,131 @@ msgstr ""
 msgid "Classic"
 msgstr ""
 
-#. Theme Name of the plugin/theme
-msgid "Agency Ecommerce"
+#: core/design.php:231
+msgid "Text link"
 msgstr ""
 
-#: core/helper/helper-main.php:206
-#. translators: 1: page name, 2: shortcode
+#: core/design.php:232
+msgid "Ticks"
+msgstr ""
+
+#: core/design.php:233
+msgid "Lines, no bullets"
+msgstr ""
+
+#: core/design.php:234
+msgid "Thin lines"
+msgstr ""
+
+#: core/design.php:235
+#: patterns/comparison-table.php:20
+msgid "Large"
+msgstr ""
+
+#: core/design.php:236
+msgid "Portrait"
+msgstr ""
+
+#: core/design.php:237
+msgid "Square"
+msgstr ""
+
+#: core/design.php:238
+msgid "Soft panel"
+msgstr ""
+
+#: core/design.php:239
+msgid "Thin frame"
+msgstr ""
+
+#: core/design.php:240
+msgid "Short"
+msgstr ""
+
+#. translators: If there are characters in your language that are not supported by Open Sans, translate this to 'off'. Do not translate into your own language.
+#: core/helper/helper-main.php:44
+msgctxt "Open Sans font: on or off"
+msgid "on"
+msgstr ""
+
+#. translators: If there are characters in your language that are not supported by Playfair Display, translate this to 'off'. Do not translate into your own language.
+#: core/helper/helper-main.php:49
+msgctxt "Playfair Display font: on or off"
+msgid "on"
+msgstr ""
+
+#. translators: If there are characters in your language that are not supported by Instrument Sans, translate this to 'off'. Do not translate into your own language.
+#: core/helper/helper-main.php:57
+msgctxt "Instrument Sans font: on or off"
+msgid "on"
+msgstr ""
+
+#: core/helper/helper-main.php:93
+msgctxt "page setting"
+msgid "Shop base"
+msgstr ""
+
+#: core/helper/helper-main.php:97
+msgctxt "page setting"
+msgid "Cart"
+msgstr ""
+
+#: core/helper/helper-main.php:101
+msgctxt "page setting"
+msgid "Checkout"
+msgstr ""
+
+#: core/helper/helper-main.php:105
+msgctxt "page setting"
+msgid "My account"
+msgstr ""
+
+#: core/helper/helper-main.php:207
+#, php-format
 msgid "%1$s page does not contain %2$s shortcode."
 msgstr ""
 
-#: core/helper/helper-main.php:211
-#. translators: 1: page name
+#: core/helper/helper-main.php:212
+#, php-format
 msgid "%s page is not set."
 msgstr ""
 
-#: core/helper/helper-main.php:414 core/helper/helper-main.php:463
+#: core/helper/helper-main.php:299
+msgctxt "placeholder"
+msgid "Search Products &hellip;"
+msgstr ""
+
+#: core/helper/helper-main.php:328
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: core/helper/helper-main.php:420
+#: core/helper/helper-main.php:469
 msgid "View your shopping cart"
 msgstr ""
 
-#: core/helper/helper-main.php:490
+#: core/helper/helper-main.php:496
 msgid "View your wishlist"
 msgstr ""
 
-#: core/helper/helper-main.php:551
+#: core/helper/helper-main.php:557
 msgid "No widgets found. Please add widgets to this widget area."
 msgstr ""
 
-#: core/helper/helper-main.php:561
 #. translators: 1: link to WP admin new post page.
+#: core/helper/helper-main.php:567
+#, php-format
 msgid "<a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-miscellaneous-hooks.php:86
+#: core/hooks/class-agency-ecommerce-bottom-header-hooks.php:105
+msgid "Menu"
+msgstr ""
+
 #. translators: 1: theme name, 2: author link
+#: core/hooks/class-agency-ecommerce-miscellaneous-hooks.php:86
+#, php-format
 msgid "%1$s by %2$s"
 msgstr ""
 
@@ -787,22 +908,21 @@ msgstr ""
 msgid "Search products"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:216
+#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:225
 msgid "Grid View"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:218
+#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:227
 msgid "List View"
 msgstr ""
 
-#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:292
+#: core/hooks/class-agency-ecommerce-woocommerce-hooks.php:301
 msgid "You&rsquo;re viewing:"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:204
-msgid ""
-"Thanks for installing %s. To fully take advantage of the best our theme can "
-"offer, click on get started "
+#, php-format
+msgid "Thanks for installing %s. To fully take advantage of the best our theme can offer, click on get started "
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:219
@@ -814,10 +934,12 @@ msgid " plugin"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:225
+#, php-format
 msgid "Clicking on get started will install & activate %s."
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:228
+#, php-format
 msgid "Get started with %s"
 msgstr ""
 
@@ -867,9 +989,7 @@ msgid "Join Mantra Brain Community!"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:499
-msgid ""
-"Join our facebook community group so that you can post question and help "
-"each other."
+msgid "Join our facebook community group so that you can post question and help each other."
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:501
@@ -890,16 +1010,11 @@ msgid "Recommended: Ambikly eCommerce"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:539
-msgid ""
-"Ambikly is a free store plugin that this theme is built to work with. The "
-"header cart, product search, homepage widgets, slider and colors all follow "
-"your Ambikly store."
+msgid "Ambikly is a free store plugin that this theme is built to work with. The header cart, product search, homepage widgets, slider and colors all follow your Ambikly store."
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:541
-msgid ""
-"Your store runs on WooCommerce, which this theme supports as before. You do "
-"not need both plugins."
+msgid "Your store runs on WooCommerce, which this theme supports as before. You do not need both plugins."
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:546
@@ -928,9 +1043,7 @@ msgid "Demo Import"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:576
-msgid ""
-"<strong>Mantra Brain Starter Sites</strong> is free WordPress plugin from "
-"which you can import ready made site within few clicks."
+msgid "<strong>Mantra Brain Starter Sites</strong> is free WordPress plugin from which you can import ready made site within few clicks."
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-about.php:577
@@ -1068,6 +1181,7 @@ msgid "Theme Info"
 msgstr ""
 
 #: core/info/about/class-agency-ecommerce-customizer-upsell.php:36
+#: core/template-functions.php:335
 msgid "Support"
 msgstr ""
 
@@ -1092,19 +1206,36 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
-#: core/template-tags.php:59
+#: core/template-functions.php:333
+msgid "Demo"
+msgstr ""
+
+#: core/template-functions.php:334
+msgid "Docs"
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: core/template-tags.php:44
+#: core/template-tags.php:85
+msgctxt "list item separator"
+msgid ", "
+msgstr ""
+
 #. translators: %s: post title
+#: core/template-tags.php:59
+#, php-format
 msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
 msgstr ""
 
-#: core/template-tags.php:95
 #. translators: %s: Name of current post. Only visible to screen readers
+#: core/template-tags.php:95
+#, php-format
 msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr ""
 
-#: core/template-tags.php:206 core/vendor/breadcrumbs/breadcrumbs.php:270
 #. translators: %s: what was searched for
-#. Translators: %s is the search query.
+#: core/template-tags.php:206
+#, php-format
 msgid "Search results for: %s"
 msgstr ""
 
@@ -1118,15 +1249,17 @@ msgstr ""
 msgid "Install Plugins"
 msgstr ""
 
+#. translators: %s: plugin name.
 #: core/tgmpa/class-tgm-plugin-activation.php:331
 #: core/tgmpa/tgmpa-agency-ecommerce.php:69
-#. translators: %s: plugin name.
+#, php-format
 msgid "Installing Plugin: %s"
 msgstr ""
 
+#. translators: %s: plugin name.
 #: core/tgmpa/class-tgm-plugin-activation.php:333
 #: core/tgmpa/tgmpa-agency-ecommerce.php:71
-#. translators: %s: plugin name.
+#, php-format
 msgid "Updating Plugin: %s"
 msgstr ""
 
@@ -1135,9 +1268,62 @@ msgstr ""
 msgid "Something went wrong with the plugin API."
 msgstr ""
 
+#. translators: 1: plugin name(s).
+#: core/tgmpa/class-tgm-plugin-activation.php:335
+#: core/tgmpa/tgmpa-agency-ecommerce.php:74
+#, php-format
+msgid "This theme requires the following plugin: %1$s."
+msgid_plural "This theme requires the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: core/tgmpa/class-tgm-plugin-activation.php:341
+#: core/tgmpa/tgmpa-agency-ecommerce.php:80
+#, php-format
+msgid "This theme recommends the following plugin: %1$s."
+msgid_plural "This theme recommends the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: core/tgmpa/class-tgm-plugin-activation.php:347
+#: core/tgmpa/tgmpa-agency-ecommerce.php:86
+#, php-format
+msgid "The following plugin needs to be updated to its latest version to ensure maximum compatibility with this theme: %1$s."
+msgid_plural "The following plugins need to be updated to their latest version to ensure maximum compatibility with this theme: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: core/tgmpa/class-tgm-plugin-activation.php:353
+#: core/tgmpa/tgmpa-agency-ecommerce.php:92
+#, php-format
+msgid "There is an update available for: %1$s."
+msgid_plural "There are updates available for the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: core/tgmpa/class-tgm-plugin-activation.php:359
+#: core/tgmpa/tgmpa-agency-ecommerce.php:98
+#, php-format
+msgid "The following required plugin is currently inactive: %1$s."
+msgid_plural "The following required plugins are currently inactive: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: core/tgmpa/class-tgm-plugin-activation.php:365
+#: core/tgmpa/tgmpa-agency-ecommerce.php:104
+#, php-format
+msgid "The following recommended plugin is currently inactive: %1$s."
+msgid_plural "The following recommended plugins are currently inactive: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
 #: core/tgmpa/class-tgm-plugin-activation.php:371
 #: core/tgmpa/tgmpa-agency-ecommerce.php:109
-#. translators: 1: plugin name(s).
 msgid "Begin installing plugin"
 msgid_plural "Begin installing plugins"
 msgstr[0] ""
@@ -1179,25 +1365,28 @@ msgstr ""
 #: core/tgmpa/class-tgm-plugin-activation.php:3010
 #: core/tgmpa/tgmpa-agency-ecommerce.php:126
 msgid "The following plugin was activated successfully:"
-msgstr ""
+msgid_plural "The following plugins were activated successfully:"
+msgstr[0] ""
+msgstr[1] ""
 
+#. translators: 1: plugin name.
 #: core/tgmpa/class-tgm-plugin-activation.php:391
 #: core/tgmpa/tgmpa-agency-ecommerce.php:128
-#. translators: 1: plugin name.
+#, php-format
 msgid "No action taken. Plugin %1$s was already active."
 msgstr ""
 
+#. translators: 1: plugin name.
 #: core/tgmpa/class-tgm-plugin-activation.php:393
 #: core/tgmpa/tgmpa-agency-ecommerce.php:130
-#. translators: 1: plugin name.
-msgid ""
-"Plugin not activated. A higher version of %s is needed for this theme. "
-"Please update the plugin."
+#, php-format
+msgid "Plugin not activated. A higher version of %s is needed for this theme. Please update the plugin."
 msgstr ""
 
+#. translators: 1: dashboard link.
 #: core/tgmpa/class-tgm-plugin-activation.php:395
 #: core/tgmpa/tgmpa-agency-ecommerce.php:132
-#. translators: 1: dashboard link.
+#, php-format
 msgid "All plugins installed and activated successfully. %1$s"
 msgstr ""
 
@@ -1208,9 +1397,7 @@ msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:397
 #: core/tgmpa/tgmpa-agency-ecommerce.php:134
-msgid ""
-"There are one or more required or recommended plugins to install, update or "
-"activate."
+msgid "There are one or more required or recommended plugins to install, update or activate."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:530
@@ -1222,26 +1409,27 @@ msgid "Update Required"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:944
-msgid ""
-"The remote plugin package does not contain a folder with the desired slug "
-"and renaming did not work."
+msgid "The remote plugin package does not contain a folder with the desired slug and renaming did not work."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:944
 #: core/tgmpa/class-tgm-plugin-activation.php:950
-msgid ""
-"Please contact the plugin provider and ask them to package their plugin "
-"according to the WordPress guidelines."
+msgid "Please contact the plugin provider and ask them to package their plugin according to the WordPress guidelines."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:950
-msgid ""
-"The remote plugin package consists of more than one file, but the files are "
-"not packaged in a folder."
+msgid "The remote plugin package consists of more than one file, but the files are not packaged in a folder."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2025
+#: core/tgmpa/class-tgm-plugin-activation.php:1138
+#: core/tgmpa/class-tgm-plugin-activation.php:3006
+msgctxt "plugin A *and* plugin B"
+msgid "and"
+msgstr ""
+
 #. translators: %s: version number
+#: core/tgmpa/class-tgm-plugin-activation.php:2025
+#, php-format
 msgid "TGMPA v%s"
 msgstr ""
 
@@ -1289,26 +1477,50 @@ msgstr ""
 msgid "Update recommended"
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2443
+#. translators: 1: install status, 2: update status
+#: core/tgmpa/class-tgm-plugin-activation.php:2392
+#, php-format
+msgctxt "Install/Update Status"
+msgid "%1$s, %2$s"
+msgstr ""
+
 #. translators: 1: number of plugins.
+#: core/tgmpa/class-tgm-plugin-activation.php:2439
+#, php-format
+msgctxt "plugins"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: core/tgmpa/class-tgm-plugin-activation.php:2443
+#, php-format
 msgid "To Install <span class=\"count\">(%s)</span>"
 msgid_plural "To Install <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2447
 #. translators: 1: number of plugins.
+#: core/tgmpa/class-tgm-plugin-activation.php:2447
+#, php-format
 msgid "Update Available <span class=\"count\">(%s)</span>"
 msgid_plural "Update Available <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2451
 #. translators: 1: number of plugins.
+#: core/tgmpa/class-tgm-plugin-activation.php:2451
+#, php-format
 msgid "To Activate <span class=\"count\">(%s)</span>"
 msgid_plural "To Activate <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
+
+#: core/tgmpa/class-tgm-plugin-activation.php:2537
+msgctxt "as in: \"version nr unknown\""
+msgid "unknown"
+msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:2545
 msgid "Installed version:"
@@ -1346,18 +1558,21 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2659
 #. translators: %2$s: plugin name in screen reader markup
+#: core/tgmpa/class-tgm-plugin-activation.php:2659
+#, php-format
 msgid "Install %2$s"
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2664
 #. translators: %2$s: plugin name in screen reader markup
+#: core/tgmpa/class-tgm-plugin-activation.php:2664
+#, php-format
 msgid "Update %2$s"
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:2670
 #. translators: %2$s: plugin name in screen reader markup
+#: core/tgmpa/class-tgm-plugin-activation.php:2670
+#, php-format
 msgid "Activate %2$s"
 msgstr ""
 
@@ -1405,37 +1620,41 @@ msgstr ""
 msgid "Plugin activation failed."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3567
 #. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: core/tgmpa/class-tgm-plugin-activation.php:3567
+#, php-format
 msgid "Updating Plugin %1$s (%2$d/%3$d)"
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3570
 #. translators: 1: plugin name, 2: error message.
+#: core/tgmpa/class-tgm-plugin-activation.php:3570
+#, php-format
 msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3572
 #. translators: 1: plugin name.
+#: core/tgmpa/class-tgm-plugin-activation.php:3572
+#, php-format
 msgid "The installation of %1$s failed."
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:3576
-msgid ""
-"The installation and activation process is starting. This process may take "
-"a while on some hosts, so please be patient."
+msgid "The installation and activation process is starting. This process may take a while on some hosts, so please be patient."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3578
 #. translators: 1: plugin name.
+#: core/tgmpa/class-tgm-plugin-activation.php:3578
+#, php-format
 msgid "%1$s installed and activated successfully."
 msgstr ""
 
+#. translators: 1: plugin name.
 #: core/tgmpa/class-tgm-plugin-activation.php:3578
 #: core/tgmpa/class-tgm-plugin-activation.php:3586
 msgid "Show Details"
 msgstr ""
 
+#. translators: 1: plugin name.
 #: core/tgmpa/class-tgm-plugin-activation.php:3578
 #: core/tgmpa/class-tgm-plugin-activation.php:3586
 msgid "Hide Details"
@@ -1445,19 +1664,19 @@ msgstr ""
 msgid "All installations and activations have been completed."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3581
 #. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: core/tgmpa/class-tgm-plugin-activation.php:3581
+#, php-format
 msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
 msgstr ""
 
 #: core/tgmpa/class-tgm-plugin-activation.php:3584
-msgid ""
-"The installation process is starting. This process may take a while on some "
-"hosts, so please be patient."
+msgid "The installation process is starting. This process may take a while on some hosts, so please be patient."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3586
 #. translators: 1: plugin name.
+#: core/tgmpa/class-tgm-plugin-activation.php:3586
+#, php-format
 msgid "%1$s installed successfully."
 msgstr ""
 
@@ -1465,91 +1684,14 @@ msgstr ""
 msgid "All installations have been completed."
 msgstr ""
 
-#: core/tgmpa/class-tgm-plugin-activation.php:3589
 #. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: core/tgmpa/class-tgm-plugin-activation.php:3589
+#, php-format
 msgid "Installing Plugin %1$s (%2$d/%3$d)"
 msgstr ""
 
 #: core/tgmpa/tgmpa-agency-ecommerce.php:32
 msgid "Mantrabrain Starter Sites"
-msgstr ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:74
-#. translators: 1: plugin name(s).
-msgid "This theme requires the following plugin: %1$s."
-msgid_plural "This theme requires the following plugins: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:80
-#. translators: 1: plugin name(s).
-msgid "This theme recommends the following plugin: %1$s."
-msgid_plural "This theme recommends the following plugins: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:86
-#. translators: 1: plugin name(s).
-msgid ""
-"The following plugin needs to be updated to its latest version to ensure "
-"maximum compatibility with this theme: %1$s."
-msgid_plural ""
-"The following plugins need to be updated to their latest version to ensure "
-"maximum compatibility with this theme: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:92
-#. translators: 1: plugin name(s).
-msgid "There is an update available for: %1$s."
-msgid_plural "There are updates available for the following plugins: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:98
-#. translators: 1: plugin name(s).
-msgid "The following required plugin is currently inactive: %1$s."
-msgid_plural "The following required plugins are currently inactive: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/tgmpa/tgmpa-agency-ecommerce.php:104
-#. translators: 1: plugin name(s).
-msgid "The following recommended plugin is currently inactive: %1$s."
-msgid_plural "The following recommended plugins are currently inactive: %1$s."
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:264
-msgid "Browse:"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:267
-msgid "404 Not Found"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:268
-msgid "Archives"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:272
-#. Translators: %s is the page number.
-msgid "Page %s"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:274
-#. Translators: %s is the page number.
-msgid "Comment Page %s"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:276
-#. Translators: Minute archive title. %s is the minute time format.
-msgid "Minute %s"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:278
-#. Translators: Weekly archive title. %s is the week date format.
-msgid "Week %s"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-advance-posts-widget.php:22
@@ -1583,9 +1725,7 @@ msgid "Exclude Categories"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-advance-posts-widget.php:49
-msgid ""
-"Enter category id seperated with comma. Posts from these categories will be "
-"excluded from latest post listing."
+msgid "Enter category id seperated with comma. Posts from these categories will be excluded from latest post listing."
 msgstr ""
 
 #: core/widgets/agency-ecommerce-advance-posts-widget.php:51
@@ -1690,9 +1830,7 @@ msgid "AE - WOO Categories (now Ambikly)"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-ambikly-categories-widget.php:138
-msgid ""
-"Keeps category widgets made with WooCommerce working. Use AE - Ambikly "
-"Categories for new ones."
+msgid "Keeps category widgets made with WooCommerce working. Use AE - Ambikly Categories for new ones."
 msgstr ""
 
 #: core/widgets/agency-ecommerce-ambikly-products-widget.php:24
@@ -1705,6 +1843,7 @@ msgstr ""
 
 #: core/widgets/agency-ecommerce-ambikly-products-widget.php:49
 #: core/widgets/agency-ecommerce-woo-products-widget.php:42
+#: template-parts/store-search.php:18
 msgid "Products"
 msgstr ""
 
@@ -1756,15 +1895,11 @@ msgid "AE - WOO Products (now Ambikly)"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-ambikly-products-widget.php:205
-msgid ""
-"Keeps product widgets made with WooCommerce working. Use AE - Ambikly "
-"Products for new ones."
+msgid "Keeps product widgets made with WooCommerce working. Use AE - Ambikly Products for new ones."
 msgstr ""
 
 #: core/widgets/agency-ecommerce-contact-widget.php:22
-msgid ""
-"Widget to display contact informations. This widgets is for footer or "
-"sidebar only"
+msgid "Widget to display contact informations. This widgets is for footer or sidebar only"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-contact-widget.php:24
@@ -1889,9 +2024,7 @@ msgid "Parallax Background"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-featured-slider-widget.php:22
-msgid ""
-"This widget will show slider on your website and it is compatible with "
-"Slider Widget Area"
+msgid "This widget will show slider on your website and it is compatible with Slider Widget Area"
 msgstr ""
 
 #: core/widgets/agency-ecommerce-featured-slider-widget.php:25
@@ -2073,7 +2206,7 @@ msgid "This option will work only if you disable carousel for this widget."
 msgstr ""
 
 #: core/widgets/class-agency-ecommerce-widget-base.php:237
-#. translators: 1: taxonomy
+#, php-format
 msgid "Taxonomy (%s) not found"
 msgstr ""
 
@@ -2093,16 +2226,44 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
+#: patterns/ambikly-categories.php
+msgctxt "Pattern title"
+msgid "Shop by category (Ambikly)"
+msgstr ""
+
+#: patterns/ambikly-categories.php
+#: patterns/ambikly-products.php
+msgctxt "Pattern description"
+msgid "From your Ambikly store."
+msgstr ""
+
 #: patterns/ambikly-categories.php:19
 msgid "Shop by category"
 msgstr ""
 
-#: patterns/ambikly-categories.php:21 patterns/ambikly-products.php:21
+#: patterns/ambikly-categories.php:21
+#: patterns/ambikly-products.php:21
+#: template-parts/store-404.php:31
 msgid "View all products"
+msgstr ""
+
+#: patterns/ambikly-products.php
+msgctxt "Pattern title"
+msgid "Featured products (Ambikly)"
 msgstr ""
 
 #: patterns/ambikly-products.php:19
 msgid "New in the shop"
+msgstr ""
+
+#: patterns/benefits.php
+msgctxt "Pattern title"
+msgid "Store benefits"
+msgstr ""
+
+#: patterns/benefits.php
+msgctxt "Pattern description"
+msgid "Four short promises in one row."
 msgstr ""
 
 #: patterns/benefits.php:20
@@ -2137,6 +2298,50 @@ msgstr ""
 msgid "Say how a customer reaches you."
 msgstr ""
 
+#: patterns/brands.php
+msgctxt "Pattern title"
+msgid "Brands in the shop"
+msgstr ""
+
+#: patterns/brands.php
+msgctxt "Pattern description"
+msgid "The names of the brands, in one row."
+msgstr ""
+
+#: patterns/brands.php:18
+msgid "Brands in the shop"
+msgstr ""
+
+#: patterns/brands.php:21
+msgid "First brand"
+msgstr ""
+
+#: patterns/brands.php:23
+msgid "Second brand"
+msgstr ""
+
+#: patterns/brands.php:25
+msgid "Third brand"
+msgstr ""
+
+#: patterns/brands.php:27
+msgid "Fourth brand"
+msgstr ""
+
+#: patterns/brands.php:29
+msgid "Fifth brand"
+msgstr ""
+
+#: patterns/call-to-action.php
+msgctxt "Pattern title"
+msgid "Call to action"
+msgstr ""
+
+#: patterns/call-to-action.php
+msgctxt "Pattern description"
+msgid "A dark band with one button."
+msgstr ""
+
 #: patterns/call-to-action.php:20
 msgid "Not sure which one to choose?"
 msgstr ""
@@ -2147,6 +2352,98 @@ msgstr ""
 
 #: patterns/call-to-action.php:28
 msgid "Contact us"
+msgstr ""
+
+#: patterns/comparison-table.php
+msgctxt "Pattern title"
+msgid "Comparison table"
+msgstr ""
+
+#: patterns/comparison-table.php
+msgctxt "Pattern description"
+msgid "Helps a customer choose between similar products."
+msgstr ""
+
+#: patterns/comparison-table.php:18
+msgid "Which one is right for you?"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Compare"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Everyday"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Plus"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Max"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Best for"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Light use"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Daily use"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Heavy use"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Size"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Small"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Medium"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Weight"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Write the weight"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Guarantee"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "One year"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Two years"
+msgstr ""
+
+#: patterns/comparison-table.php:20
+msgid "Five years"
+msgstr ""
+
+#: patterns/contact-details.php
+msgctxt "Pattern title"
+msgid "Contact details"
+msgstr ""
+
+#: patterns/contact-details.php
+msgctxt "Pattern description"
+msgid "Address, phone and email side by side."
 msgstr ""
 
 #: patterns/contact-details.php:20
@@ -2173,20 +2470,250 @@ msgstr ""
 msgid "Email address"
 msgstr ""
 
-#: patterns/hero.php:20 patterns/opening.php:18
+#: patterns/customer-quotes.php
+msgctxt "Pattern title"
+msgid "Customer quotes"
+msgstr ""
+
+#: patterns/customer-quotes.php
+msgctxt "Pattern description"
+msgid "What three customers wrote."
+msgstr ""
+
+#: patterns/customer-quotes.php:18
+msgid "What customers say"
+msgstr ""
+
+#: patterns/customer-quotes.php:23
+msgid "Paste what a customer wrote to you, in their own words."
+msgstr ""
+
+#: patterns/customer-quotes.php:24
+#: patterns/customer-quotes.php:31
+#: patterns/customer-quotes.php:38
+msgid "Name of the customer"
+msgstr ""
+
+#: patterns/customer-quotes.php:30
+msgid "Pick one that names the product and what it is like to use."
+msgstr ""
+
+#: patterns/customer-quotes.php:37
+msgid "Ask before you publish a name. A first name is enough."
+msgstr ""
+
+#: patterns/featured-product.php
+msgctxt "Pattern title"
+msgid "One product in focus"
+msgstr ""
+
+#: patterns/featured-product.php
+msgctxt "Pattern description"
+msgid "A photograph, the reasons to buy and a button."
+msgstr ""
+
+#: patterns/featured-product.php:27
+msgid "In focus"
+msgstr ""
+
+#: patterns/featured-product.php:29
+msgid "Name the product to push this month"
+msgstr ""
+
+#: patterns/featured-product.php:31
+msgid "Say who it is for and what it does better than the one it replaces."
+msgstr ""
+
+#: patterns/featured-product.php:34
+msgid "The first reason to buy it"
+msgstr ""
+
+#: patterns/featured-product.php:36
+msgid "The second, with a number in it"
+msgstr ""
+
+#: patterns/featured-product.php:38
+msgid "What comes in the box"
+msgstr ""
+
+#: patterns/featured-product.php:42
+msgid "See the product"
+msgstr ""
+
+#: patterns/hero.php
+msgctxt "Pattern title"
+msgid "Hero with photo"
+msgstr ""
+
+#: patterns/hero.php
+msgctxt "Pattern description"
+msgid "The opening of a landing page."
+msgstr ""
+
+#: patterns/hero.php:20
+#: patterns/opening.php:18
 msgid "Say what you sell in one line"
 msgstr ""
 
-#: patterns/hero.php:22 patterns/opening.php:20
+#: patterns/hero.php:22
+#: patterns/opening.php:20
 msgid "Add a sentence on what makes it worth buying here."
 msgstr ""
 
-#: patterns/hero.php:25 patterns/opening.php:23
+#: patterns/hero.php:25
+#: patterns/notice.php:20
+#: patterns/opening.php:23
 msgid "Shop now"
+msgstr ""
+
+#: patterns/how-it-works.php
+msgctxt "Pattern title"
+msgid "How it works"
+msgstr ""
+
+#: patterns/how-it-works.php
+msgctxt "Pattern description"
+msgid "Three numbered steps from order to doorstep."
+msgstr ""
+
+#: patterns/how-it-works.php:18
+msgid "How ordering works"
+msgstr ""
+
+#: patterns/how-it-works.php:22
+msgid "Choose"
+msgstr ""
+
+#: patterns/how-it-works.php:24
+msgid "Say how a customer finds the right size or model."
+msgstr ""
+
+#: patterns/how-it-works.php:29
+msgid "Order"
+msgstr ""
+
+#: patterns/how-it-works.php:31
+msgid "Name the ways to pay and what delivery costs."
+msgstr ""
+
+#: patterns/how-it-works.php:36
+msgid "Receive"
+msgstr ""
+
+#: patterns/how-it-works.php:38
+msgid "Say when it arrives and how to send it back."
+msgstr ""
+
+#: patterns/latest-posts.php
+msgctxt "Pattern title"
+msgid "Latest articles"
+msgstr ""
+
+#: patterns/latest-posts.php
+msgctxt "Pattern description"
+msgid "The three newest posts with their pictures."
+msgstr ""
+
+#: patterns/latest-posts.php:21
+msgid "From the journal"
+msgstr ""
+
+#: patterns/latest-posts.php:23
+msgid "Read all articles"
+msgstr ""
+
+#: patterns/linked-photos.php
+msgctxt "Pattern title"
+msgid "Two linked photographs"
+msgstr ""
+
+#: patterns/linked-photos.php
+msgctxt "Pattern description"
+msgid "Two collections side by side, each with a link."
+msgstr ""
+
+#: patterns/linked-photos.php:23
+msgid "First collection"
+msgstr ""
+
+#: patterns/linked-photos.php:25
+msgid "Shop the first collection"
+msgstr ""
+
+#: patterns/linked-photos.php:32
+msgid "Second collection"
+msgstr ""
+
+#: patterns/linked-photos.php:34
+msgid "Shop the second collection"
+msgstr ""
+
+#: patterns/notice.php
+msgctxt "Pattern title"
+msgid "Notice"
+msgstr ""
+
+#: patterns/notice.php
+msgctxt "Pattern description"
+msgid "One line across the page, with a link."
+msgstr ""
+
+#: patterns/notice.php:20
+msgid "Say what is new: a sale, holiday opening times, free delivery."
+msgstr ""
+
+#: patterns/opening.php
+msgctxt "Pattern title"
+msgid "Opening photo"
+msgstr ""
+
+#: patterns/opening.php
+msgctxt "Pattern description"
+msgid "A wide photo with a heading and two buttons on it. Choose a photo with a quiet left side."
 msgstr ""
 
 #: patterns/opening.php:26
 msgid "About us"
+msgstr ""
+
+#: patterns/page-about.php
+msgctxt "Pattern title"
+msgid "About page"
+msgstr ""
+
+#: patterns/page-about.php
+msgctxt "Pattern description"
+msgid "The story, how ordering works and what customers say. Use it with the Landing Page template."
+msgstr ""
+
+#: patterns/page-help.php
+msgctxt "Pattern title"
+msgid "Help page"
+msgstr ""
+
+#: patterns/page-help.php
+msgctxt "Pattern description"
+msgid "Ordering, questions and how to reach you. Use it with the Landing Page template."
+msgstr ""
+
+#: patterns/page-home.php
+msgctxt "Pattern title"
+msgid "Store home page"
+msgstr ""
+
+#: patterns/page-home.php
+msgctxt "Pattern description"
+msgid "A whole home page for a shop. Use it with the Landing Page template."
+msgstr ""
+
+#: patterns/photo-and-text.php
+msgctxt "Pattern title"
+msgid "Photo and text"
+msgstr ""
+
+#: patterns/photo-and-text.php
+msgctxt "Pattern description"
+msgid "A photograph beside a short text and a button."
 msgstr ""
 
 #: patterns/photo-and-text.php:25
@@ -2199,6 +2726,16 @@ msgstr ""
 
 #: patterns/photo-and-text.php:30
 msgid "Browse the shop"
+msgstr ""
+
+#: patterns/questions.php
+msgctxt "Pattern title"
+msgid "Questions and answers"
+msgstr ""
+
+#: patterns/questions.php
+msgctxt "Pattern description"
+msgid "Questions that open to show their answers."
 msgstr ""
 
 #: patterns/questions.php:18
@@ -2233,228 +2770,67 @@ msgstr ""
 msgid "Nothing Found"
 msgstr ""
 
-#: template-parts/content-none.php:28
 #. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:28
+#, php-format
 msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
 #: template-parts/content-none.php:41
-msgid ""
-"Sorry, but nothing matched your search terms. Please try again with some "
-"different keywords."
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
 #: template-parts/content-none.php:47
-msgid ""
-"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
-"searching can help."
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
-#: template-parts/content-page.php:28
 #. translators: %s: Name of current post.
+#: template-parts/content-page.php:28
+#, php-format
 msgid "Continue reading %s <span class=\"meta-nav\">&rarr;</span>"
 msgstr ""
 
-#: template-parts/content-page.php:32 template-parts/content.php:55
+#: template-parts/content-page.php:32
+#: template-parts/content.php:55
 msgid "Pages:"
 msgstr ""
 
-#: template-parts/content-page.php:44
 #. translators: %s: Name of current post
+#: template-parts/content-page.php:44
+#, php-format
 msgid "Edit %s"
 msgstr ""
 
-#: template-parts/content.php:44
 #. translators: %s: Name of current post. Only visible to screen readers
+#: template-parts/content.php:44
+#, php-format
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr ""
 
 #: template-parts/home-widgets.php:47
-msgid ""
-"No widgets found. Please add feature slider widget to Featured Slider "
-"Widget Area."
+msgid "No widgets found. Please add feature slider widget to Featured Slider Widget Area."
 msgstr ""
 
 #: template-parts/home-widgets.php:84
 msgid "No widgets found. Please add widgets to Home Page Widget Area."
 msgstr ""
 
-#. Theme URI of the plugin/theme
-msgid "https://mantrabrain.com/themes/agency-ecommerce/"
+#: template-parts/store-404.php:29
+msgid "From the shop"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"Agency Ecommerce is a powerful, dynamic and highly customized WordPress "
-"multipurpose WooCommerce compatible e-commerce theme. This theme is fully "
-"compatible with the Ambikly eCommerce plugin and with the most popular "
-"WordPress ecommerce plugin WooCommerce, and it is widget based theme and "
-"have many advanced widgets for online store. Sticky sidebars, header "
-"navigation, flexible header and footer, flexible sidebar options, "
-"WooCommerce cart and checkout template, advance slider widget, WooCommerce "
-"product and category widget are main feature of this theme. Besides that "
-"this theme is fully mobile responsive and fully translation ready with  a "
-"lot of customization options . You can make different type of online store "
-"using this theme, for example: fashion store, sport shop, baby store, "
-"jewelry store, kitchen online shop, food selling website, different type of "
-"toy store, digital product store, affiliate store and any kind of product "
-"selling site. You can check theme details and demo from here. ( Details:  "
-"https://mantrabrain.com/themes/agency-ecommerce/ ), ( Demo: "
-"https://demo.mantrabrain.com/agency-ecommerce/ )"
+#: template-parts/store-search.php:20
+msgid "Search in the shop"
 msgstr ""
 
-#. Author of the plugin/theme
-msgid "mantrabrain"
+#: template-parts/store-search.php:26
+msgid "Pages and articles"
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://www.mantrabrain.com/"
-msgstr ""
-
-#. Template Name of the plugin/theme
+#. Template Name of the theme
 msgid "Home Page Template"
 msgstr ""
 
-#. Template Name of the plugin/theme
+#. Template Name of the theme
 msgid "Landing Page (full width, no title)"
-msgstr ""
-
-#: comments.php:32
-#. translators: 1: number of comments, 2: post title
-msgctxt "comments title"
-msgid "%1$s thought on &ldquo;%2$s&rdquo;"
-msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/helper/helper-main.php:44
-#. translators: If there are characters in your language that are not supported
-#. by Open Sans, translate this to 'off'. Do not translate into your own
-#. language.
-msgctxt "Open Sans font: on or off"
-msgid "on"
-msgstr ""
-
-#: core/helper/helper-main.php:49
-#. translators: If there are characters in your language that are not supported
-#. by Playfair Display, translate this to 'off'. Do not translate into your own
-#. language.
-msgctxt "Playfair Display font: on or off"
-msgid "on"
-msgstr ""
-
-#: core/helper/helper-main.php:57
-#. translators: If there are characters in your language that are not supported
-#. by Instrument Sans, translate this to 'off'. Do not translate into your own
-#. language.
-msgctxt "Instrument Sans font: on or off"
-msgid "on"
-msgstr ""
-
-#: core/helper/helper-main.php:92
-msgctxt "page setting"
-msgid "Shop base"
-msgstr ""
-
-#: core/helper/helper-main.php:96
-msgctxt "page setting"
-msgid "Cart"
-msgstr ""
-
-#: core/helper/helper-main.php:100
-msgctxt "page setting"
-msgid "Checkout"
-msgstr ""
-
-#: core/helper/helper-main.php:104
-msgctxt "page setting"
-msgid "My account"
-msgstr ""
-
-#: core/helper/helper-main.php:293
-msgctxt "placeholder"
-msgid "Search Products &hellip;"
-msgstr ""
-
-#: core/helper/helper-main.php:322
-msgctxt "submit button"
-msgid "Search"
-msgstr ""
-
-#: core/template-tags.php:44 core/template-tags.php:85
-#. translators: used between list items, there is a space after the comma
-msgctxt "list item separator"
-msgid ", "
-msgstr ""
-
-#: core/tgmpa/class-tgm-plugin-activation.php:1138
-#: core/tgmpa/class-tgm-plugin-activation.php:3006
-msgctxt "plugin A *and* plugin B"
-msgid "and"
-msgstr ""
-
-#: core/tgmpa/class-tgm-plugin-activation.php:2392
-#. translators: 1: install status, 2: update status
-msgctxt "Install/Update Status"
-msgid "%1$s, %2$s"
-msgstr ""
-
-#: core/tgmpa/class-tgm-plugin-activation.php:2439
-#. translators: 1: number of plugins.
-msgctxt "plugins"
-msgid "All <span class=\"count\">(%s)</span>"
-msgid_plural "All <span class=\"count\">(%s)</span>"
-msgstr[0] ""
-msgstr[1] ""
-
-#: core/tgmpa/class-tgm-plugin-activation.php:2537
-msgctxt "as in: \"version nr unknown\""
-msgid "unknown"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:265
-msgctxt "breadcrumbs aria label"
-msgid "Breadcrumbs"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:738
-msgctxt "minute and hour archives time format"
-msgid "g:i a"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:755
-msgctxt "minute archives time format"
-msgid "i"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:772
-msgctxt "hour archives time format"
-msgid "g a"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:788
-#: core/vendor/breadcrumbs/breadcrumbs.php:817
-#: core/vendor/breadcrumbs/breadcrumbs.php:844
-#: core/vendor/breadcrumbs/breadcrumbs.php:871
-#: core/vendor/breadcrumbs/breadcrumbs.php:1211
-msgctxt "yearly archives date format"
-msgid "Y"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:789
-#: core/vendor/breadcrumbs/breadcrumbs.php:845
-#: core/vendor/breadcrumbs/breadcrumbs.php:1215
-msgctxt "monthly archives date format"
-msgid "F"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:790
-#: core/vendor/breadcrumbs/breadcrumbs.php:1219
-msgctxt "daily archives date format"
-msgid "j"
-msgstr ""
-
-#: core/vendor/breadcrumbs/breadcrumbs.php:818
-msgctxt "weekly archives date format"
-msgid "W"
 msgstr ""

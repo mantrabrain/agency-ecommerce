@@ -107,6 +107,9 @@ Source: https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash)
 * Fixed - A shared Customizer preview stopped with an error for visitors who were not signed in
 * Added - Shop list view for Ambikly with category, description and stock, and a clearer grid view
 * Added - Landing Page template and nine block patterns for home, about, contact and help pages
+* Added - Eight more block patterns: customer quotes, one product in focus, how it works, brands, comparison table, two linked photographs, latest articles and a notice
+* Added - Three whole pages to start from: store home page, about page and help page
+* Added - Ten block styles for buttons, lists, tables, quotes, images, groups and separators
 * Added - Opening photo pattern, and icons for the store benefits pattern
 * Improved - Product page of Ambikly on wide screens: photos on the left, buying options and the description next to them
 * Improved - In the Modern design keyboard focus is a clear ring in the text color, and a click with the mouse draws none
@@ -121,9 +124,11 @@ Source: https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash)
 * Fixed - The activate button for the demo importer on the theme options page
 * Fixed - The banner of the blog page showed the name of its first post
 * Fixed - PHP 8 error when a widget with a multiple choice was saved with nothing chosen
-* Improved - Header on phones and tablets, product details under the add to cart button, prices with a struck amount
-* Improved - Empty sidebars no longer leave a blank column; product widgets and sliders without products, and social icons without a link, are no longer shown to visitors
-* Improved - One main heading per page, labels for icon links, keyboard focus and reduced motion
+* Changed - A site that already uses the theme keeps its layout exactly. The layout corrections marked (layout) below apply to the Modern design, to new sites, and to Classic when Theme Options > Design Style > "Classic: use the layout corrections" is on
+* Improved - (layout) Header on phones and tablets, product details under the add to cart button, prices with a struck amount
+* Improved - (layout) Empty sidebars no longer leave a blank column; product widgets and sliders without products, and social icons without a link, are no longer shown to visitors
+* Improved - (layout) One main heading per page
+* Improved - Labels for icon links, keyboard focus and reduced motion
 * Added - With Ambikly in the Modern design, the site search shows matching products first, and the page not found offers categories and products
 * Fixed - The site's name showed through the cart and filter panels on phones
 * Added - Contact and plan comparison styles for the landing page sections
