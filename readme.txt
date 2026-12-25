@@ -1,7 +1,7 @@
 == Agency Ecommerce ==
 Contributors: mantrabrain
 Requires at least:  4.5
-Tested up to:       7.1
+Tested up to:       7.2
 Requires PHP:       5.4
 Version:            2.2.0
 Stable tag:         2.2.0
@@ -55,10 +55,10 @@ License: [MIT](http://opensource.org/licenses/MIT)
 (C) 2011, TGMPA (https://github.com/TGMPA/TGM-Plugin-Activation/), [GPLv2](https://www.gnu.org/licenses/gpl-2.0.html)
 
 - TRT Customizer Pro, 
-(C) 2016 Justin Tadlock (https://github.com/justintadlock/trt-customizer-pro), [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html
+(C) 2016 Justin Tadlock (https://github.com/justintadlock/trt-customizer-pro), [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
 
 - eCommerce Gem, 
-(C) 2020 ProDesigns (https://www.prodesigns.com/wordpress-themes/downloads/ecommerce-gem/), [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html
+(C) 2020 ProDesigns (https://www.prodesigns.com/wordpress-themes/downloads/ecommerce-gem/), [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
 
 - ET Line Icons
 Elegant Themes (https://github.com/pprince/etlinefont-bower), [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html)
@@ -69,30 +69,35 @@ Elegant Themes (https://github.com/pprince/etlinefont-bower), [GPLv3](https://ww
 == Images ==
 
 
-* Images used in the screenshot. None of them comes with the theme.
+* Images used in screenshot.png, from left to right and top to bottom. The photos themselves do not come with the theme.
+File: screenshot.png
 License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
 
-- Floor lamp near a wall, photo by David van Dijk, CC0 1.0 Universal
+- Floor lamp near a wall (the large photo at the top), photo by David van Dijk, CC0 1.0 Universal
 Source: https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg
 
-- Round table in a bright room, photo by Nirzar Pangarkar, CC0 1.0 Universal
+- Round table in a bright room (first category), photo by Nirzar Pangarkar, CC0 1.0 Universal
 Source: https://commons.wikimedia.org/wiki/File:Round_table_in_a_bright_room_(Unsplash).jpg
 
-- Flat lampshade, photo by chuttersnap, CC0 1.0 Universal
+- Flat lampshade (second category), photo by chuttersnap, CC0 1.0 Universal
 Source: https://commons.wikimedia.org/wiki/File:Flat_lampshade_(Unsplash).jpg
 
-- Copper tea kettles, photo by Athena Lam, CC0 1.0 Universal
+- Copper tea kettles (third category), photo by Athena Lam, CC0 1.0 Universal
 Source: https://commons.wikimedia.org/wiki/File:Copper_tea_kettles_(Unsplash).jpg
 
-- Potted Succulents, photo by Noom Peerapong, CC0 1.0 Universal
+- Potted Succulents (fourth category), photo by Noom Peerapong, CC0 1.0 Universal
 Source: https://commons.wikimedia.org/wiki/File:Potted_Succulents_(Unsplash).jpg
 
-- Large ceramic bottles, photo by Jessica Ruscello, CC0 1.0 Universal
+- Large ceramic bottles (fifth category), photo by Jessica Ruscello, CC0 1.0 Universal
 Source: https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg
 
 
-* Other Image
-- Copyright (C) 2019, mantrabrain, GPLv2](https://www.gnu.org/licenses/gpl-2.0.html)
+* Images that come with the theme
+- assets/images/envelope.png
+- assets/images/content-bg.png
+- assets/images/placeholder/agency-ecommerce-1400-653.jpg
+- assets/images/placeholder/agency-ecommerce-300-300.png
+Copyright (C) 2019, mantrabrain, [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Changelog ==
 
