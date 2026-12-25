@@ -748,8 +748,10 @@ class Agency_Ecommerce_About
 		<div class="mb-about-box pro">
 			<div class="mb-about-box-top"><span
 					class="dashicons dashicons-admin-plugins"></span> <?php _e('Agency Ecommerce Addons (Premium)', 'agency-ecommerce'); ?>
+				<?php if (!defined('AGENCY_ECOMMERCE_ADDONS_VERSION')) { // Nothing to sell to someone who has it. ?>
 				<a class="mb-about-upgrade" target="_blank"
 				   href="https://mantrabrain.com/themes/agency-ecommerce-addons/?ref=themepanel-upgradenow"><?php _e('Upgrade Now &rarr;', 'agency-ecommerce'); ?></a>
+				<?php } ?>
 			</div>
 			<div class="mb-about-box-content mb-about-modules">
 				<?php foreach ($modules as $m) { ?>

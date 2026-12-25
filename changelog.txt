@@ -23,6 +23,7 @@
 * Fixed - Grid and list view buttons on the shop page did nothing
 * Fixed - A custom primary color did not reach WooCommerce notices
 * Fixed - The RTL stylesheet was never loaded, and sliders were blank on RTL sites
+* Improved - The theme options page no longer offers the add-ons to a site that has them
 * Fixed - The activate button for the demo importer on the theme options page
 * Fixed - The banner of the blog page showed the name of its first post
 * Fixed - PHP 8 error when a widget with a multiple choice was saved with nothing chosen
