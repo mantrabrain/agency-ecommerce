@@ -143,7 +143,7 @@ if (!class_exists('Agency_Ecommerce_Woo_Products_Widget')) :
             $woo_products = new WP_Query($query_args);
 
             // No heading over an empty list for visitors.
-            if (!$woo_products->have_posts() && !current_user_can('edit_theme_options')) {
+            if (!$woo_products->have_posts() && agency_ecommerce_is_tidy() && !current_user_can('edit_theme_options')) {
                 return;
             }
 

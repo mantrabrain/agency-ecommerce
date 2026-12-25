@@ -228,7 +228,8 @@ if (!function_exists('agency_ecommerce_branding')) {
 	 * Print the logo, or the site's name, with its tagline.
 	 *
 	 * On the front page the site's name is the page's heading; everywhere
-	 * else that is the title of what the page shows.
+	 * else that is the title of what the page shows. Classic keeps the tags it
+	 * had before 2.2.0, which a site's own CSS may name.
 	 *
 	 * @param string $type logo-only, logo-desc or title-text.
 	 * @since 2.2.0
@@ -238,6 +239,10 @@ if (!function_exists('agency_ecommerce_branding')) {
 		static $heading_printed = false;
 
 		$is_heading = !$heading_printed && (is_page_template('templates/home-template.php') || (is_front_page() && is_home()));
+		$is_tidy = agency_ecommerce_is_tidy();
+		$is_heading = $is_heading && $is_tidy;
+		$name_tag = $is_tidy ? 'p' : 'h2';
+		$tagline_tag = $is_tidy ? 'p' : 'h3';
 		$has_logo = in_array($type, array('logo-only', 'logo-desc'), true);
 
 		if ($is_heading) {
@@ -256,7 +261,7 @@ if (!function_exists('agency_ecommerce_branding')) {
 
 			printf(
 				'<%1$s class="site-title"><a href="%2$s" rel="home">%3$s</a></%1$s>',
-				$is_heading ? 'h1' : 'p',
+				$is_heading ? 'h1' : $name_tag, // phpcs:ignore WordPress.Security.EscapeOutput -- One of three tags.
 				esc_url(home_url('/')),
 				esc_html(get_bloginfo('name'))
 			);
@@ -265,7 +270,7 @@ if (!function_exists('agency_ecommerce_branding')) {
 		$description = get_bloginfo('description', 'display');
 
 		if ('logo-only' !== $type && ($description || is_customize_preview())) {
-			echo '<p class="site-description">' . $description . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped by the 'display' filter.
+			echo '<' . $tagline_tag . ' class="site-description">' . $description . '</' . $tagline_tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput -- Escaped by the 'display' filter.
 		}
 	}
 }

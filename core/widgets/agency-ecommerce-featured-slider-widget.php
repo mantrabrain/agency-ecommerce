@@ -199,7 +199,7 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
             $right_slides = $hide_right_slider ? array() : $this->get_slides($valid_widget_instance, $instance, 'right');
 
             // Without products the site's owner sees sample slides; visitors see no slider.
-            if (empty($left_slides) && empty($right_slides) && !current_user_can('edit_theme_options')) {
+            if (empty($left_slides) && empty($right_slides) && agency_ecommerce_is_tidy() && !current_user_can('edit_theme_options')) {
                 return;
             }
 
@@ -304,7 +304,7 @@ if (!class_exists('Agency_Ecommerce_Featured_Slider_Widget')) :
                 $this->slide($slide, $settings);
             }
 
-            if (empty($slides) && current_user_can('edit_theme_options')) {
+            if (empty($slides) && (!agency_ecommerce_is_tidy() || current_user_can('edit_theme_options'))) {
                 for ($i = 0; $i < $samples; $i++) {
                     $this->default_slider_item($settings);
                 }

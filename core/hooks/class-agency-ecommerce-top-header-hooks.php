@@ -195,7 +195,7 @@ class Agency_Ecommerce_Top_Header_Hooks
 
             $icon_link = agency_ecommerce_get_option('social_icon_link_' . $num_icon);
 
-            if (empty($icon_link)) {
+            if (empty($icon_link) && agency_ecommerce_is_tidy()) {
                 continue;
             }
 

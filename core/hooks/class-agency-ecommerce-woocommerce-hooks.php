@@ -179,7 +179,16 @@ class Agency_Ecommerce_WooCommerce_Hooks
     public function woocommerce_sidebar()
     {
 
-        agency_ecommerce_add_sidebar();
+        if (agency_ecommerce_is_tidy()) {
+            agency_ecommerce_add_sidebar();
+            return;
+        }
+
+        $shop_layout = apply_filters('agency_ecommerce_filter_theme_global_layout', agency_ecommerce_get_option('shop_layout'));
+
+        if ('no-sidebar' !== $shop_layout) {
+            get_sidebar();
+        }
     }
 
     public function new_loop_shop_per_page($cols)

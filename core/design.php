@@ -69,6 +69,25 @@ if (!function_exists('agency_ecommerce_is_modern')) :
 
 endif;
 
+if (!function_exists('agency_ecommerce_is_tidy')) :
+
+    /**
+     * Whether the layout corrections of 2.2.0 apply: the header on phones, no
+     * blank columns, nothing shown for widgets that have no products.
+     *
+     * Modern always has them. A site on Classic looks as it did before 2.2.0
+     * until its owner turns them on.
+     *
+     * @return bool
+     * @since 2.2.0
+     */
+    function agency_ecommerce_is_tidy()
+    {
+        return agency_ecommerce_is_modern() || (bool) agency_ecommerce_get_option('classic_tidy');
+    }
+
+endif;
+
 if (!function_exists('agency_ecommerce_start_modern')) :
 
     /**
@@ -92,7 +111,7 @@ if (!function_exists('agency_ecommerce_start_modern')) :
             return;
         }
 
-        set_theme_mod('agency_ecommerce_theme_options', array('design_style' => 'modern'));
+        set_theme_mod('agency_ecommerce_theme_options', array('design_style' => 'modern', 'classic_tidy' => true));
     }
 
 endif;
@@ -113,6 +132,10 @@ if (!function_exists('agency_ecommerce_design_body_class')) :
             if ('modern' !== agency_ecommerce_design()) {
                 $classes[] = 'ae-' . sanitize_html_class(agency_ecommerce_design());
             }
+        }
+
+        if (agency_ecommerce_is_tidy()) {
+            $classes[] = 'ae-tidy';
         }
 
         if (is_page_template('templates/landing-template.php')) {

@@ -37,13 +37,13 @@ if (!is_page_template('templates/home-template.php')) {
 
     // The special menu stands open beside the slider. Without a slider it
     // would cover what comes next, so the stylesheet closes it.
-    $class .= '' === $slider && !current_user_can('edit_theme_options') ? ' ae-no-slider' : '';
+    $class .= '' === $slider && agency_ecommerce_is_tidy() && !current_user_can('edit_theme_options') ? ' ae-no-slider' : '';
     ?>
     <div class="<?php echo esc_attr($class); ?>">
         <div class="container">
             <?php if ('' !== $slider) {
                 echo $slider; // phpcs:ignore WordPress.Security.EscapeOutput -- Widget output.
-            } elseif (current_user_can('edit_theme_options')) {
+            } elseif (!agency_ecommerce_is_tidy() || current_user_can('edit_theme_options')) {
                 agency_ecommerce_widget_not_found_message(esc_html__('No widgets found. Please add feature slider widget to Featured Slider Widget Area.', 'agency-ecommerce'));
 
             } ?>

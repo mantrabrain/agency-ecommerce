@@ -112,7 +112,7 @@ if (!class_exists('Agency_Ecommerce_Woo_Categories_Widget')) :
             }
 
             // No heading over an empty list for visitors.
-            if (empty($terms) && !current_user_can('edit_theme_options')) {
+            if (empty($terms) && agency_ecommerce_is_tidy() && !current_user_can('edit_theme_options')) {
                 return;
             }
 

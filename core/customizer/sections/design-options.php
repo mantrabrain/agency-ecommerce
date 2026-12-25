@@ -24,3 +24,19 @@ $wp_customize->add_control('agency_ecommerce_theme_options[design_style]',
         'choices' => agency_ecommerce_designs(),
     )
 );
+
+// Setting classic_tidy.
+$wp_customize->add_setting('agency_ecommerce_theme_options[classic_tidy]',
+    array(
+        'default' => $default['classic_tidy'],
+        'sanitize_callback' => 'agency_ecommerce_sanitize_checkbox',
+    )
+);
+$wp_customize->add_control('agency_ecommerce_theme_options[classic_tidy]',
+    array(
+        'label' => esc_html__('Classic: use the layout corrections', 'agency-ecommerce'),
+        'description' => esc_html__('A shorter header on phones, no blank column beside an empty sidebar, and nothing shown for sliders, product widgets and social icons that have no content. Modern always has these.', 'agency-ecommerce'),
+        'section' => 'section_design',
+        'type' => 'checkbox',
+    )
+);

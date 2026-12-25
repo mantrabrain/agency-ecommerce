@@ -297,6 +297,12 @@ if (!function_exists('agency_ecommerce_primary_navigation_fallback')) {
     function agency_ecommerce_primary_navigation_fallback()
     {
 
+        // As before 2.2.0.
+        if (!agency_ecommerce_is_tidy()) {
+            agency_ecommerce_sample_menu('<ul id="main-menu" class="menu">');
+            return;
+        }
+
         // The site's own pages, until a menu is assigned.
         wp_page_menu(array(
             'show_home' => esc_html__('Home', 'agency-ecommerce'),
@@ -312,11 +318,37 @@ if (!function_exists('agency_ecommerce_primary_navigation_fallback')) {
 
 }
 
+if (!function_exists('agency_ecommerce_sample_menu')) {
+
+    /**
+     * The four sample links that stood in for a menu before 2.2.0.
+     *
+     * @param string $open The list's opening tag.
+     * @since 2.2.0
+     */
+    function agency_ecommerce_sample_menu($open)
+    {
+        echo wp_kses_post($open);
+        echo '<li><a href="' . esc_url(home_url('/')) . '" rel="home">' . esc_html__('Home', 'agency-ecommerce') . '</a></li>';
+        echo '<li><a target="_blank" href="#" rel="demo">' . esc_html__('Demo', 'agency-ecommerce') . '</a></li>';
+        echo '<li><a target="_blank" href="#" rel="docs">' . esc_html__('Docs', 'agency-ecommerce') . '</a></li>';
+        echo '<li><a target="_blank" href="#" rel="support">' . esc_html__('Support', 'agency-ecommerce') . '</a></li>';
+        echo '</ul>';
+    }
+
+}
+
 // Fallback Special Menu
 
 if (!function_exists('agency_ecommerce_special_navigation_fallback')) {
     function agency_ecommerce_special_navigation_fallback()
     {
+        // As before 2.2.0.
+        if (!agency_ecommerce_is_tidy()) {
+            agency_ecommerce_sample_menu('<ul id="special-menu" class="sub-menu special-sub-menu">');
+            return;
+        }
+
         $links = array();
         $platform = agency_ecommerce_store_platform();
 
@@ -458,7 +490,7 @@ if (!function_exists('agency_ecommerce_get_current_layout')) :
 
                 $current_layout = agency_ecommerce_get_option('woo_checkout_sidebar');
 
-            } elseif (is_shop() || (is_woocommerce() && 'no-sidebar' === $shop_layout)) {
+            } elseif (is_shop() || (agency_ecommerce_is_tidy() && is_woocommerce() && 'no-sidebar' === $shop_layout)) {
 
                 // Without a shop sidebar, products and categories have none either.
                 $current_layout = $shop_layout;
@@ -483,7 +515,7 @@ if (!function_exists('agency_ecommerce_get_current_layout')) :
         }
 
         // An empty sidebar would only leave a blank column.
-        if ('no-sidebar' !== $current_layout && !agency_ecommerce_sidebar_has_widgets(agency_ecommerce_current_sidebar())) {
+        if (agency_ecommerce_is_tidy() && 'no-sidebar' !== $current_layout && !agency_ecommerce_sidebar_has_widgets(agency_ecommerce_current_sidebar())) {
 
             $current_layout = 'no-sidebar';
         }

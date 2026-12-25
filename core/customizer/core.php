@@ -86,6 +86,7 @@ if (!function_exists('agency_ecommerce_build_default_theme_options')) :
 
 		// Design. Classic, so a site from before 2.2.0 keeps its look.
 		$defaults['design_style'] = 'classic';
+		$defaults['classic_tidy'] = false;
 
 		//primary color
 		$defaults['primary_color'] = '#0188cc';

@@ -115,6 +115,13 @@ if (!class_exists('Agency_Ecommerce_Assets')) :
 
             wp_style_add_data('agency-ecommerce-main-style', 'rtl', 'replace');
 
+            if (agency_ecommerce_is_tidy()) {
+
+                wp_enqueue_style('agency-ecommerce-tidy', get_template_directory_uri() . '/assets/css/tidy.css', array('agency-ecommerce-main-style'), agency_ecommerce_asset_version('assets/css/tidy.css'));
+
+                wp_style_add_data('agency-ecommerce-tidy', 'rtl', 'replace');
+            }
+
             wp_enqueue_style('agency-ecommerce-style', get_stylesheet_uri());
 
             wp_enqueue_script('agency-ecommerce-navigation', get_template_directory_uri() . '/assets/js/navigation' . $suffix . '.js', array(), AGENCY_ECOMMERCE_THEME_VERSION, true);
