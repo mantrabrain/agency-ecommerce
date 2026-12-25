@@ -143,6 +143,7 @@ Copyright (C) 2019, mantrabrain, [GPLv2 or later](https://www.gnu.org/licenses/g
 * Fixed - The text of light store buttons turned white on hover
 * Improved - Text stays readable while Google fonts load; the menu button on phones has a name for screen readers
 * Improved - The primary color is a CSS variable, --ae-primary; minified scripts are loaded unless SCRIPT_DEBUG is on
+* Product cards and category tiles keep their design with Ambikly 1.2.2
 
 = 2.1.4 | 2026/08/23 =
 * Update - Tested and verified against WordPress 7.1. Every WordPress function the theme calls was cross-checked against the 7.1 codebase; none are deprecated or removed.

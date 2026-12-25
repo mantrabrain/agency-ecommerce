@@ -939,6 +939,35 @@
     font-size: 15px;
   }
 
+  /* Ambikly 1.2.2 writes these with a doubled class, so they are said again
+     with the same weight. */
+  .ambikly-product-card__title.ambikly-product-card__title {
+    margin: 0;
+    min-height: 0;
+  }
+  .ambikly-product-card__price.ambikly-product-card__price {
+    font-size: 16px;
+    line-height: 1.7;
+    strong {
+      font-weight: 500;
+    }
+    del {
+      font-size: 15px;
+    }
+  }
+  .ambikly-category-grid:not(.ambikly-category-grid--list) .ambikly-category-grid__link {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    display: block;
+    padding: 0;
+    &:hover {
+      box-shadow: none;
+      transform: none;
+    }
+  }
+
   /* ---- WooCommerce products ---------------------------------- */
   ul.products li.product .ae-woo-block-wrap,
   .ae-carousel-wrap .product .ae-woo-block-wrap {
