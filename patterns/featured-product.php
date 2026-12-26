@@ -19,7 +19,7 @@ $ae_shop = agency_ecommerce_store_page_url('shop') ? agency_ecommerce_store_page
 <div class="wp-block-group alignfull ae-section ae-split ae-focus"><!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<figure class="wp-block-image"><img src="<?php echo esc_url(agency_ecommerce_pattern_image('kettles')); ?>" alt="<?php esc_attr_e('Copper kettles on a dark table', 'agency-ecommerce'); ?>"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 <!-- wp:column -->

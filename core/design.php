@@ -117,6 +117,104 @@ if (!function_exists('agency_ecommerce_start_modern')) :
 endif;
 add_action('after_switch_theme', 'agency_ecommerce_start_modern', 1);
 
+if (!function_exists('agency_ecommerce_start_from_preview')) :
+
+    /**
+     * The same for a site that activates the theme from the Live Preview: it
+     * gets the design the preview showed.
+     *
+     * Decided before the switch, because WordPress takes the old widgets out
+     * of the theme's settings during it. Written after the save, which would
+     * otherwise put the changes of the preview in place of it.
+     *
+     * @param WP_Customize_Manager $wp_customize Customizer.
+     * @since 2.2.1
+     */
+    function agency_ecommerce_start_from_preview($wp_customize)
+    {
+        if ($wp_customize->is_theme_active() || is_child_theme()) {
+            return;
+        }
+
+        $is_new = agency_ecommerce_is_new_here();
+        $start = array('design_style' => $is_new ? 'modern' : 'classic', 'classic_tidy' => $is_new);
+
+        add_action('switch_theme', function () use ($start) {
+            add_action('customize_save_after', function () use ($start) {
+                $saved = get_theme_mod('agency_ecommerce_theme_options', array());
+                set_theme_mod('agency_ecommerce_theme_options', array_merge($start, is_array($saved) ? $saved : array()));
+            });
+        });
+    }
+
+endif;
+add_action('customize_register', 'agency_ecommerce_start_from_preview');
+
+if (!function_exists('agency_ecommerce_pattern_image')) :
+
+    /**
+     * Address of a photo that comes with the theme, for its patterns.
+     *
+     * @param string $name File name without the ending.
+     * @return string
+     * @since 2.2.1
+     */
+    function agency_ecommerce_pattern_image($name)
+    {
+        return get_template_directory_uri() . '/assets/images/patterns/' . $name . '.jpg';
+    }
+
+endif;
+
+if (!function_exists('agency_ecommerce_starter_content')) :
+
+    /**
+     * A home page and a menu for a new, empty site. WordPress offers them in
+     * the Customizer, and nothing is saved until the owner publishes.
+     *
+     * @since 2.2.1
+     */
+    function agency_ecommerce_starter_content()
+    {
+        if (!is_customize_preview()) {
+            return;
+        }
+
+        ob_start();
+        foreach (array('hero', 'benefits', 'linked-photos', 'featured-product', 'photo-and-text', 'latest-posts', 'call-to-action') as $pattern) {
+            include get_template_directory() . '/patterns/' . $pattern . '.php';
+        }
+        $home = ob_get_clean();
+
+        add_theme_support('starter-content', array(
+            'posts' => array(
+                'home' => array(
+                    'post_type' => 'page',
+                    'post_title' => __('Home', 'agency-ecommerce'),
+                    'post_content' => $home,
+                    'template' => 'templates/landing-template.php',
+                ),
+                'about',
+                'contact',
+                'blog',
+            ),
+            'options' => array(
+                'show_on_front' => 'page',
+                'page_on_front' => '{{home}}',
+                'page_for_posts' => '{{blog}}',
+            ),
+            'nav_menus' => array(
+                'primary-menu' => array(
+                    'name' => __('Main menu', 'agency-ecommerce'),
+                    'items' => array('link_home', 'page_about', 'page_blog', 'page_contact'),
+                ),
+            ),
+        ));
+    }
+
+endif;
+add_action('after_setup_theme', 'agency_ecommerce_starter_content', 20);
+
 if (!function_exists('agency_ecommerce_design_body_class')) :
 
     /**

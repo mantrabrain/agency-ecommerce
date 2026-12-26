@@ -3,8 +3,8 @@ Contributors: mantrabrain
 Requires at least:  4.5
 Tested up to:       7.2
 Requires PHP:       5.4
-Version:            2.2.0
-Stable tag:         2.2.0
+Version:            2.2.1
+Stable tag:         2.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,24 @@ Source: https://commons.wikimedia.org/wiki/File:Potted_Succulents_(Unsplash).jpg
 Source: https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash).jpg
 
 
+* Photos in the block patterns
+License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+
+- assets/images/patterns/lamp.jpg: Floor lamp near a wall, photo by David van Dijk, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Floor_lamp_near_a_wall_(Unsplash).jpg
+
+- assets/images/patterns/kettles.jpg: Copper tea kettles, photo by Athena Lam, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Copper_tea_kettles_(Unsplash).jpg
+
+- assets/images/patterns/living-room.jpg: Living room, photo by Jarosław Ceborski, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Living_room_(Unsplash).jpg
+
+- assets/images/patterns/plants.jpg: Green living room corner, photo by Brina Blum, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Green_living_room_corner_(Unsplash).jpg
+
+- assets/images/patterns/pottery.jpg: Kala Ghoda pottery, photo by Shane Albuquerque, CC0 1.0 Universal
+Source: https://commons.wikimedia.org/wiki/File:Kala_Ghoda_pottery_(Unsplash).jpg
+
 * Images that come with the theme
 - assets/images/envelope.png
 - assets/images/content-bg.png
@@ -100,6 +118,13 @@ Source: https://commons.wikimedia.org/wiki/File:Large_ceramic_bottles_(Unsplash)
 Copyright (C) 2019, mantrabrain, [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)
 
 == Changelog ==
+
+= 2.2.1 | 2026/12/26 =
+* Fixed - The preview on WordPress.org and the Live Preview of a new site showed the Classic design, although a new site starts with Modern
+* Fixed - A site that activated the theme from the Live Preview could get another design than the preview showed
+* Improved - The block patterns with photos come with photos
+* Added - A home page and a menu for new, empty sites, offered in the Customizer
+* Improved - Product card and category tiles keep their design with Ambikly 1.2.2
 
 = 2.2.0 | 2026/12/25 =
 * Added - Ambikly eCommerce compatibility: header cart with drawer, product search, account link, breadcrumb, page banner, shop sidebar and matching colors
@@ -143,7 +168,6 @@ Copyright (C) 2019, mantrabrain, [GPLv2 or later](https://www.gnu.org/licenses/g
 * Fixed - The text of light store buttons turned white on hover
 * Improved - Text stays readable while Google fonts load; the menu button on phones has a name for screen readers
 * Improved - The primary color is a CSS variable, --ae-primary; minified scripts are loaded unless SCRIPT_DEBUG is on
-* Product cards and category tiles keep their design with Ambikly 1.2.2
 
 = 2.1.4 | 2026/08/23 =
 * Update - Tested and verified against WordPress 7.1. Every WordPress function the theme calls was cross-checked against the 7.1 codebase; none are deprecated or removed.

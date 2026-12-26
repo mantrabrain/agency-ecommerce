@@ -13,8 +13,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
-<!-- wp:cover {"dimRatio":0,"isDark":false,"align":"full","className":"ae-opening"} -->
-<div class="wp-block-cover alignfull is-light ae-opening"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1} -->
+<!-- wp:cover {"url":"<?php echo esc_url(agency_ecommerce_pattern_image('lamp')); ?>","dimRatio":0,"isDark":false,"align":"full","className":"ae-opening"} -->
+<div class="wp-block-cover alignfull is-light ae-opening"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url(agency_ecommerce_pattern_image('lamp')); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading"><?php esc_html_e('Say what you sell in one line', 'agency-ecommerce'); ?></h1>
 <!-- /wp:heading --><!-- wp:paragraph -->
 <p><?php esc_html_e('Add a sentence on what makes it worth buying here.', 'agency-ecommerce'); ?></p>

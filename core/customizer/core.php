@@ -69,6 +69,40 @@ if (!function_exists('agency_ecommerce_get_default_theme_options')) :
 
 endif;
 
+if (!function_exists('agency_ecommerce_is_new_here')) :
+
+	/**
+	 * Whether this is a preview on a site that never had the theme: that of
+	 * WordPress.org, or the Live Preview before the theme is activated.
+	 *
+	 * @return bool
+	 * @since 2.2.1
+	 */
+	function agency_ecommerce_is_new_here()
+	{
+		global $wp_customize;
+
+		// Nothing published and nothing set up yet, as WordPress.org tells its previews.
+		if (get_option('fresh_site')) {
+			return true;
+		}
+
+		if (!$wp_customize instanceof WP_Customize_Manager || $wp_customize->is_theme_active()) {
+			return false;
+		}
+
+		foreach (array_unique(array(get_stylesheet(), get_template())) as $theme) {
+			// WordPress notes in a preview that there is no additional CSS.
+			if (array_diff_key((array) get_option('theme_mods_' . $theme, array()), array('custom_css_post_id' => 1))) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+endif;
+
 if (!function_exists('agency_ecommerce_build_default_theme_options')) :
 
 	/**
@@ -84,9 +118,11 @@ if (!function_exists('agency_ecommerce_build_default_theme_options')) :
 
 		$defaults = array();
 
-		// Design. Classic, so a site from before 2.2.0 keeps its look.
-		$defaults['design_style'] = 'classic';
-		$defaults['classic_tidy'] = false;
+		// Design. Classic, so a site from before 2.2.0 keeps its look. A preview
+		// on a site that never had the theme shows what it would start with.
+		$is_new = agency_ecommerce_is_new_here();
+		$defaults['design_style'] = $is_new ? 'modern' : 'classic';
+		$defaults['classic_tidy'] = $is_new;
 
 		//primary color
 		$defaults['primary_color'] = '#0188cc';

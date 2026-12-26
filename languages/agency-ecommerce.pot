@@ -2,21 +2,21 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Agency Ecommerce 2.2.0\n"
+"Project-Id-Version: Agency Ecommerce 2.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/agency-ecommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-25T10:56:44+00:00\n"
+"POT-Creation-Date: 2026-12-26T03:07:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: agency-ecommerce\n"
 
 #. Theme Name of the theme
 #: style.css
-#: core/design.php:208
+#: core/design.php:306
 #: core/info/about/class-agency-ecommerce-about.php:360
 msgid "Agency Ecommerce"
 msgstr ""
@@ -160,47 +160,48 @@ msgstr ""
 msgid "Font Awesome"
 msgstr ""
 
-#: core/customizer/core.php:100
+#: core/customizer/core.php:136
 msgid "Login / Register"
 msgstr ""
 
-#: core/customizer/core.php:107
+#: core/customizer/core.php:143
 msgid "Search Products"
 msgstr ""
 
-#: core/customizer/core.php:108
+#: core/customizer/core.php:144
 #: core/helper/helper-main.php:300
 msgid "Select Category"
 msgstr ""
 
-#: core/customizer/core.php:126
+#: core/customizer/core.php:162
 #: core/customizer/sections/bottom-header-options.php:48
 msgid "Special Menu"
 msgstr ""
 
-#: core/customizer/core.php:131
+#: core/customizer/core.php:167
 msgid "Read More"
 msgstr ""
 
-#: core/customizer/core.php:162
+#: core/customizer/core.php:198
 msgid "Continue Shopping"
 msgstr ""
 
-#: core/customizer/core.php:165
+#: core/customizer/core.php:201
 msgid "Copyright &copy; All rights reserved."
 msgstr ""
 
-#: core/customizer/core.php:170
+#: core/customizer/core.php:206
+#: core/design.php:193
 #: core/template-functions.php:308
 #: core/template-functions.php:332
 msgid "Home"
 msgstr ""
 
-#: core/customizer/core.php:178
+#: core/customizer/core.php:214
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
-#: core/customizer/core.php:180
+#: core/customizer/core.php:216
 msgid "It looks like nothing was found at this location. Maybe try a search?"
 msgstr ""
 
@@ -768,44 +769,48 @@ msgstr ""
 msgid "Classic"
 msgstr ""
 
-#: core/design.php:231
+#: core/design.php:208
+msgid "Main menu"
+msgstr ""
+
+#: core/design.php:329
 msgid "Text link"
 msgstr ""
 
-#: core/design.php:232
+#: core/design.php:330
 msgid "Ticks"
 msgstr ""
 
-#: core/design.php:233
+#: core/design.php:331
 msgid "Lines, no bullets"
 msgstr ""
 
-#: core/design.php:234
+#: core/design.php:332
 msgid "Thin lines"
 msgstr ""
 
-#: core/design.php:235
+#: core/design.php:333
 #: patterns/comparison-table.php:20
 msgid "Large"
 msgstr ""
 
-#: core/design.php:236
+#: core/design.php:334
 msgid "Portrait"
 msgstr ""
 
-#: core/design.php:237
+#: core/design.php:335
 msgid "Square"
 msgstr ""
 
-#: core/design.php:238
+#: core/design.php:336
 msgid "Soft panel"
 msgstr ""
 
-#: core/design.php:239
+#: core/design.php:337
 msgid "Thin frame"
 msgstr ""
 
-#: core/design.php:240
+#: core/design.php:338
 msgid "Short"
 msgstr ""
 
@@ -862,26 +867,26 @@ msgctxt "placeholder"
 msgid "Search Products &hellip;"
 msgstr ""
 
-#: core/helper/helper-main.php:328
+#: core/helper/helper-main.php:329
 msgctxt "submit button"
 msgid "Search"
 msgstr ""
 
-#: core/helper/helper-main.php:420
-#: core/helper/helper-main.php:469
+#: core/helper/helper-main.php:431
+#: core/helper/helper-main.php:480
 msgid "View your shopping cart"
 msgstr ""
 
-#: core/helper/helper-main.php:496
+#: core/helper/helper-main.php:507
 msgid "View your wishlist"
 msgstr ""
 
-#: core/helper/helper-main.php:557
+#: core/helper/helper-main.php:568
 msgid "No widgets found. Please add widgets to this widget area."
 msgstr ""
 
 #. translators: 1: link to WP admin new post page.
-#: core/helper/helper-main.php:567
+#: core/helper/helper-main.php:578
 #, php-format
 msgid "<a href=\"%1$s\">Get started here</a>."
 msgstr ""
@@ -1168,7 +1173,7 @@ msgstr ""
 msgid "Agency Ecommerce Addons (Premium)"
 msgstr ""
 
-#: core/info/about/class-agency-ecommerce-about.php:752
+#: core/info/about/class-agency-ecommerce-about.php:753
 msgid "Upgrade Now &rarr;"
 msgstr ""
 
@@ -2512,6 +2517,10 @@ msgctxt "Pattern description"
 msgid "A photograph, the reasons to buy and a button."
 msgstr ""
 
+#: patterns/featured-product.php:22
+msgid "Copper kettles on a dark table"
+msgstr ""
+
 #: patterns/featured-product.php:27
 msgid "In focus"
 msgstr ""
@@ -2564,6 +2573,10 @@ msgstr ""
 #: patterns/notice.php:20
 #: patterns/opening.php:23
 msgid "Shop now"
+msgstr ""
+
+#: patterns/hero.php:31
+msgid "Black floor lamp against a pale green wall"
 msgstr ""
 
 #: patterns/how-it-works.php
@@ -2714,6 +2727,10 @@ msgstr ""
 #: patterns/photo-and-text.php
 msgctxt "Pattern description"
 msgid "A photograph beside a short text and a button."
+msgstr ""
+
+#: patterns/photo-and-text.php:20
+msgid "Bright living room with a chair and plants"
 msgstr ""
 
 #: patterns/photo-and-text.php:25

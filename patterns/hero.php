@@ -28,7 +28,7 @@ if (!defined('ABSPATH')) {
 <!-- /wp:column -->
 <!-- wp:column {"className":"ae-hero__media"} -->
 <div class="wp-block-column ae-hero__media"><!-- wp:image -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<figure class="wp-block-image"><img src="<?php echo esc_url(agency_ecommerce_pattern_image('lamp')); ?>" alt="<?php esc_attr_e('Black floor lamp against a pale green wall', 'agency-ecommerce'); ?>"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>

@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
 <div class="wp-block-group alignfull ae-section ae-split"><!-- wp:columns -->
 <div class="wp-block-columns"><!-- wp:column -->
 <div class="wp-block-column"><!-- wp:image -->
-<figure class="wp-block-image"><img alt=""/></figure>
+<figure class="wp-block-image"><img src="<?php echo esc_url(agency_ecommerce_pattern_image('living-room')); ?>" alt="<?php esc_attr_e('Bright living room with a chair and plants', 'agency-ecommerce'); ?>"/></figure>
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 <!-- wp:column -->
