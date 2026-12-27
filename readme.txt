@@ -125,6 +125,8 @@ Copyright (C) 2019, mantrabrain, [GPLv2 or later](https://www.gnu.org/licenses/g
 * Improved - The block patterns with photos come with photos
 * Added - A home page and a menu for new, empty sites, offered in the Customizer
 * Improved - Product card and category tiles keep their design with Ambikly 1.2.2
+* Fixed - Headings of block widgets, such as Archives and Categories, were dark on the dark footer
+* Improved - Tested with Ambikly 1.2.4
 
 = 2.2.0 | 2026/12/25 =
 * Added - Ambikly eCommerce compatibility: header cart with drawer, product search, account link, breadcrumb, page banner, shop sidebar and matching colors
